@@ -23,7 +23,7 @@
 
     <!-- Lapisan Kemunculan Mengejut / Jumpscare Terkawal (Phase 09) -->
     <div id="jumpscare-overlay" class="jumpscare-overlay" aria-hidden="true" hidden>
-      <img id="jumpscare-image" class="jumpscare-overlay__img" src="./assets/images/characters/entity_jumpscare.jpg" alt="">
+      <img id="jumpscare-image" class="jumpscare-overlay__img" src="./assets/images/characters/entity_jumpscare.jpg" alt="" onerror="this.src='./assets/images/characters/entity_jumpscare.svg';this.onerror=null;">
       <p id="jumpscare-caption" class="jumpscare-overlay__caption"></p>
     </div>
 
@@ -42,7 +42,7 @@
       <section class="screen screen--menu screen--active" data-screen="main-menu" aria-labelledby="menu-game-title">
         <div class="menu-top-bar">
           <span id="menu-studio-label" class="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</span>
-          <span id="menu-version-badge" class="version-pill">v0.2.0-development</span>
+          <span id="menu-version-badge" class="version-pill">v1.0.0</span>
         </div>
 
         <header class="menu-hero">
@@ -903,7 +903,7 @@
             </div>
             <div class="dossier-list__row">
               <dt>Versi</dt>
-              <dd id="credits-version">v0.2.0-development</dd>
+              <dd id="credits-version">v1.0.0</dd>
             </div>
             <div class="dossier-list__row">
               <dt>Bahasa Utama</dt>
@@ -911,8 +911,12 @@
             </div>
           </dl>
 
-          <h3 class="explore-section__title" style="margin-top:0.9rem;">Kredit Audio &amp; Kesan Bunyi</h3>
+          <h3 class="explore-section__title" style="margin-top:0.9rem;">Kredit Visual &amp; Audio</h3>
           <dl class="dossier-list">
+            <div class="dossier-list__row">
+              <dt>Ilustrasi Latar, Watak &amp; Item</dt>
+              <dd>Karya janaan AI khusus (diarahkan &amp; dioptimumkan oleh Starless Studio) bersama aset vektor SVG asli sebagai sandaran</dd>
+            </div>
             <div class="dossier-list__row">
               <dt>Muzik Latar Asli</dt>
               <dd>Starless Studio (main_menu, climax_rooftop, ending_melancholy)</dd>
@@ -928,6 +932,10 @@
             <div class="dossier-list__row">
               <dt>SFX &amp; Suasana Tambahan</dt>
               <dd>Pencipta Audio Bebas Hak Cipta (Royalty-Free / CC0 — Pixabay, Freesound &amp; Mixkit)</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Tipografi</dt>
+              <dd>Fon sistem piawai pelayar (Georgia, Palatino, Segoe UI, system-ui — sifar kebergantungan luaran)</dd>
             </div>
           </dl>
 

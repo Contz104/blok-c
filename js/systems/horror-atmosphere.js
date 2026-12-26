@@ -98,6 +98,7 @@ export class HorrorAtmosphereSystem {
     this._activeSfxCount = 0;
     this._activeAmbientProfile = null;
     this._activeMusicContext = "menu";
+    this._isClimaxChapter = false;
     this._fxTimers = new Map();
     this._lastVisualEffect = null;
     this._lastAudioCue = null;
@@ -175,8 +176,21 @@ export class HorrorAtmosphereSystem {
       this.playAudioCue("ui_click");
     });
 
+    this._eventBus.on(EVENTS.NEW_GAME_STARTED, () => {
+      this._lastJumpscareAt = 0;
+      this._isClimaxChapter = false;
+      this.setMusicContext("none");
+    });
+
+    this._eventBus.on(EVENTS.SAVE_LOADED, ({ chapterId } = {}) => {
+      this._lastJumpscareAt = 0;
+      this._isClimaxChapter = chapterId === "chapter_07";
+      this.setMusicContext(this._isClimaxChapter ? "climax" : "none");
+    });
+
     this._eventBus.on(EVENTS.CHAPTER_CHANGED, ({ currentChapter } = {}) => {
-      if (currentChapter === "chapter_07") {
+      this._isClimaxChapter = currentChapter === "chapter_07";
+      if (this._isClimaxChapter) {
         this.setMusicContext("climax");
       } else {
         this.setMusicContext("none");
@@ -193,7 +207,7 @@ export class HorrorAtmosphereSystem {
       } else if (to === "gameplay") {
         const loc = this._locationFoundation.getCurrentLocation();
         if (loc) this.setAmbientProfile(loc.id);
-        this.setMusicContext("none");
+        this.setMusicContext(this._isClimaxChapter ? "climax" : "none");
       }
     });
   }
@@ -439,7 +453,7 @@ export class HorrorAtmosphereSystem {
       try {
         const audioEl = new Audio(trackPath);
         audioEl.loop = true;
-        audioEl.preload = "auto";
+        audioEl.preload = "metadata";
         audioEl.volume = Math.min(1, Math.max(0, vol * 0.42));
         this._ambientAudioEl = audioEl;
         this._ambientTrackPath = trackPath;
@@ -499,6 +513,8 @@ export class HorrorAtmosphereSystem {
       try {
         this._ambientAudioEl.pause();
         this._ambientAudioEl.currentTime = 0;
+        this._ambientAudioEl.removeAttribute("src");
+        this._ambientAudioEl.load();
       } catch {
         // Abaikan jika elemen audio sudah dilepaskan
       }
@@ -548,7 +564,7 @@ export class HorrorAtmosphereSystem {
       try {
         const audioEl = new Audio(trackPath);
         audioEl.loop = true;
-        audioEl.preload = "auto";
+        audioEl.preload = "metadata";
         audioEl.volume = Math.min(1, Math.max(0, vol * 0.65));
         this._musicAudioEl = audioEl;
         this._musicAudioContextKey = this._activeMusicContext;
@@ -604,6 +620,8 @@ export class HorrorAtmosphereSystem {
       try {
         this._musicAudioEl.pause();
         this._musicAudioEl.currentTime = 0;
+        this._musicAudioEl.removeAttribute("src");
+        this._musicAudioEl.load();
       } catch {
         // Abaikan jika elemen audio sudah dilepaskan
       }
@@ -664,9 +682,14 @@ export class HorrorAtmosphereSystem {
     const sfxVol = this.getEffectiveVolume("sfx");
     if (sfxVol <= 0) {
       for (const el of this._activeSfxElements) {
-        try { el.pause(); } catch { /* ignore */ }
+        try {
+          el.pause();
+          el.removeAttribute("src");
+          el.load();
+        } catch { /* ignore */ }
       }
       this._activeSfxElements.clear();
+      this._activeSfxCount = 0;
     }
   }
 
@@ -707,12 +730,21 @@ export class HorrorAtmosphereSystem {
         el.volume = Math.min(1, Math.max(0, volume * levelScale));
         this._activeSfxElements.add(el);
 
+        let released = false;
+        let timeoutId = null;
         const release = () => {
+          if (released) return;
+          released = true;
+          if (timeoutId !== null && typeof window !== "undefined") {
+            window.clearTimeout(timeoutId);
+            timeoutId = null;
+          }
           this._activeSfxElements.delete(el);
           this._activeSfxCount = Math.max(0, this._activeSfxCount - 1);
         };
         el.addEventListener("ended", release, { once: true });
         el.addEventListener("error", () => {
+          if (released) return;
           release();
           this._synthesizeProceduralCue(cueName, intensity === "reduced" ? volume * 0.14 : volume * 0.24);
         }, { once: true });
@@ -725,8 +757,8 @@ export class HorrorAtmosphereSystem {
             : 6000;
 
         if (typeof window !== "undefined") {
-          window.setTimeout(() => {
-            if (this._activeSfxElements.has(el)) {
+          timeoutId = window.setTimeout(() => {
+            if (!released) {
               try { el.pause(); } catch { /* ignore */ }
               release();
             }
@@ -736,6 +768,7 @@ export class HorrorAtmosphereSystem {
         const p = el.play();
         if (p && typeof p.catch === "function") {
           p.catch(() => {
+            if (released) return;
             release();
             this._synthesizeProceduralCue(cueName, intensity === "reduced" ? volume * 0.14 : volume * 0.24);
           });

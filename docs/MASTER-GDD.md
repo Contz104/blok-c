@@ -1174,3 +1174,38 @@ Semua aset visual utama (100%) kini lengkap dalam format `.jpg` foto-realistik y
 - **Kesan Teks Seram Mengikut Huruf (`textEffect`):** Menyokong `tremble` (getaran panik per huruf), `blood` (merah darah bercahaya), dan `blood_drip` (huruf bergetar merah darah dengan titisan darah animasi) pada momen terpilih dalam Chapter 01, 03, 04, 06, dan 07.
 - **Lapisan Jumpscare Terkawal (`#jumpscare-overlay`):** Muncul secara singkat (`~720ms`) dan hilang automatik tanpa menyekat kawalan apabila pemain mengambil risiko tertentu (contoh: menghampiri entiti secara dekat di Chapter 03 atau menyiasat peristiwa entiti/cermin tandas).
 - **Aksesibiliti & Prestasi:** Mod `Tahap Seram: Dikurangkan`, `Kesan Skrin: Mati`, dan `prefers-reduced-motion: reduce` melumpuhkan getaran huruf, titisan darah, kilatan jumpscare, serta gegaran skrin secara automatik sambil mengekalkan keterbacaan penuh. Disahkan `0` *horizontal overflow* merentasi 4 saiz skrin (Desktop `1280x900`, Tablet `768x1024`, Portrait `375x812`, Landscape `812x375`).
+
+---
+
+# 22. PHASE 10 — PENGUJIAN AKHIR, PENGOPTIMUMAN & PENERBITAN RASMI v1.0.0
+
+## 22.1 Keputusan Rasmi Struktur Pengakhiran Akhir (v1.0.0)
+
+Bagi mengekalkan konsistensi penuh antara konsep asal Master GDD dan keperluan Phase 08 tanpa penduaan atau percanggahan syarat, **BLOK C v1.0.0 secara rasmi dan sengaja melaksanakan 5 pengakhiran**:
+
+- **4 Pengakhiran Utama (`main`):**
+  1. `together_again` — **TOGETHER AGAIN** (keutamaan keselamatan & persahabatan bersama Farid).
+  2. `the_forgotten` — **THE FORGOTTEN** (meninggalkan BLOK C tanpa merungkai misteri 2009 atau mengabaikan sahabat).
+  3. `the_truth` — **THE TRUTH** (mendedahkan kebenaran kes Hafizuddin bin Salleh kepada umum).
+  4. `last_night` — **LAST NIGHT** (pengakhiran utama gelap berciri rahsia apabila pemain mengetahui kebenaran 2009 tetapi memilih menyembunyikan atau menguncinya semula).
+- **1 Pengakhiran Rahsia Tambahan (`secret` — Pilihan):**
+  5. `secret_letter_delivered` — **SURAT YANG TIBA** (pengakhiran tersembunyi `???` bagi penyiasatan paling menyeluruh merangkumi surat 13 Ogos 2009, rakaman kaset, bukti sejarah tambahan, kepercayaan & keselamatan Farid yang tinggi, serta keputusan membantu roh dan mendedahkan kebenaran). Ia tidak menggantikan mana-mana 4 pengakhiran utama dan tiada spoiler syarat didedahkan dalam UI biasa atau `README.md`.
+
+## 22.2 Jadual Atribusi & Lesen Aset (v1.0.0)
+
+| Kategori Aset | Bilangan & Fail | Sumber / Pencipta | Status Lesen / Nota |
+| :--- | :--- | :--- | :--- |
+| Kod Sumber, Naratif & Struktur Data | HTML, CSS, JS, JSON (21 modul teras, 7 fail cerita) | Starless Studio (Contz) | Karya asli projek BLOK C |
+| Aset Vektor Sandaran (SVG) | 20 fail `.svg` (menu, 7 lokasi, 5 watak, jumpscare, 6 item) | Starless Studio (Contz) | Karya asli sebagai *fallback* tahan ralat |
+| Imej Foto-Realistik (JPG) | 20 fail `.jpg` (`main_menu.jpg`, 7 lokasi, 5 watak, jumpscare, 6 item) | Karya janaan AI khusus (diarahkan & dioptimumkan Starless Studio) | Dioptimumkan web tanpa tera air |
+| Muzik Latar Asli (WAV) | 3 fail (`main_menu.wav`, `climax_rooftop.wav`, `ending_melancholy.wav`) | Starless Studio | Gubahan & sintesis asli gelung lancar |
+| Audio Suara Seram (MP3) | `ghost_laugh_malay.mp3` | `sweety's thoughts..` | *Copyright-Free Horror Sounds* (atribusi dalam Kredit & README) |
+| Audio Violin Stinger (MP3) | `stinger.mp3` | `Proxima NT` | *Horror/Dramatic Hit & Violin Stinger* (atribusi dalam Kredit & README) |
+| SFX & Suasana Tambahan (MP3) | 15 fail (`ambient/*.mp3`, `sfx/*.mp3`) | Pencipta Audio Bebas Hak Cipta (Pixabay, Freesound, Mixkit) | *Royalty-Free / CC0* |
+| Tipografi / Fon | Tiada fail fon luaran | Fon sistem piawai pelayar (`Georgia`, `Palatino`, `Segoe UI`, `system-ui`) | Sifar kebergantungan CDN / lesen luaran |
+
+## 22.3 Ringkasan Pembaikan, Pengoptimuman & Pengesahan v1.0.0
+
+- **Konfigurasi Produksi:** `js/core/config.js` ditetapkan kepada `version: "1.0.0"`, `projectStatus: "Release v1.0.0"`, `mode: "production"`, `currentPhase: 10`, `debugLogging: false`, dan `exposeDebugInterface: false`.
+- **Pembaikan & Pengoptimuman Utama:** Pembersihan *jumpscare overlay* & *cooldown* semasa `Permainan Baharu`/tukar skrin, pengawal `released` anti-ganda SFX & pelepasan memori media audio, pemeliharaan muzik `climax` Chapter 07 selepas keluar dari menu, pembuangan kod legasi tidak digunakan dalam `menu-ui.js`, pemampatan `main_menu.jpg` (`699.9 KB` → `132.1 KB`), serta sandaran SVG `#jumpscare-image`.
+- **Pengesahan Kualiti (QA):** `93/93` ujian fungsi/cerita/kebebasan pemain/5 pengakhiran/simpanan/muat semula + `4/4` ujian buka semula pelayar dalam Chrome Headless (`0` ralat), `24/24` semakan 4 saiz skrin (`0px` *overflow*), `20/20` imej foto-realistik sah, ujian Microsoft Edge Headless, audit laluan relatif (`0` 404 / `0` ketidakpadanan huruf besar/kecil), dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).

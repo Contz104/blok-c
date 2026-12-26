@@ -4,6 +4,32 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [1.0.0] — Final Release (2026-12-27)
+
+Keluaran rasmi pertama **BLOK C** oleh **Starless Studio (Contz)** — menandakan penyiapan penuh kesemua **10 Fasa / 50 Milestone** bagi permainan seram supernatural Malaysia untuk pelayar web desktop dan mudah alih.
+
+### Ringkasan Sistem Utama Terbina (v1.0.0)
+- **Asas Modular & UI Responsif:** 21 modul teras ES Modules di bawah `GameEngine` dengan reka bentuk *portrait text-adventure* gelap yang dioptimumkan untuk desktop, tablet, dan mudah alih (portrait & landscape, `0px` *horizontal overflow*).
+- **Kandungan Cerita Penuh (7 Chapter):** `CHAPTER 01 — THE DISTURBANCE` hingga `CHAPTER 07 — BLOK C` dalam Bahasa Melayu Malaysia semula jadi dengan 12 adegan termasuk 4 adegan laluan alternatif (`ch01_refused_night`, `ch02_solo_unease`, `ch04_isolated_night`, `ch07_blok_c_alone`).
+- **Kebebasan Pemain (*Player Freedom*):** Pilihan bebas membantu, menolak, mengabaikan gangguan, menipu, menyembunyikan bukti, meninggalkan watak, atau melangkau objektif pilihan — lengkap dengan sejarah keputusan, akibat tertunda, dan tanpa *Game Over* rawak.
+- **Penerokaan, Inventori & Jurnal Bukti:** 7 lokasi asrama Malaysia (termasuk 1 lokasi tersembunyi), 19 objek interaktif dengan 8 jenis tindakan, 6 item kontekstual, 10 bukti merentasi 5 kategori, dan Jurnal Penyiasatan tanpa spoiler.
+- **Sistem Status, Ketakutan & Seram:** Status Pemain (`Keadaan`, `Ketakutan`, `Fokus`, `Tarik Nafas`), 4 tahap ketakutan, 7 kategori peristiwa paranormal, kesan teks seram berdarah, jumpscare terkawal, serta tetapan *Tahap Seram: Dikurangkan / Biasa* dan sokongan `prefers-reduced-motion`.
+- **Sistem Simpanan & Pengakhiran:** Autosave pada titik semak stabil, 3 slot simpanan manual dengan pengesahan tindih & padam, perlindungan fail rosak/tidak serasi, serta **4 Pengakhiran Utama** (`Together Again`, `The Forgotten`, `The Truth`, `Last Night`) + **1 Pengakhiran Rahsia Pilihan** (`Surat Yang Tiba`) bersama *Koleksi Pengakhiran* kekal dalam `LocalStorage`.
+- **Aset Visual & Audio Lengkap:** 20 imej foto-realistik (bersama sandaran SVG), 3 trek muzik latar asli `.wav`, 5 fail suasana lokasi `.mp3`, dan 12 fail SFX seram/interaksi `.mp3` dengan atribusi penuh.
+
+### Pembaikan Pepijat & Pengoptimuman Prestasi (Phase 10)
+- **Pembersihan Jumpscare & Cooldown (`js/systems/horror-atmosphere.js`, `js/ui/horror-ui.js`):** Menetapkan semula `_lastJumpscareAt` semasa `Permainan Baharu` dan `Muatkan Simpanan` serta menyembunyikan `#jumpscare-overlay` secara automatik apabila menukar skrin keluar dari `gameplay` supaya lapisan jumpscare tidak pernah tertinggal.
+- **Pengurusan Memori & Anti-Ganda Audio (`js/systems/horror-atmosphere.js`):** Menambah pengawal `released` pada `playAudioCue()` bagi mengelakkan pengurangan ganda pembilang SFX dan sintesis *fallback* berganda, melepaskan sumber media (`removeAttribute("src")` + `load()`) apabila menukar muzik/suasana, menggunakan `preload="metadata"` bagi audio berterusan, serta memelihara muzik `climax` Chapter 07 apabila pemain kembali ke gameplay dari Tetapan/Inventori/Simpanan.
+- **Pembersihan Kod Tidak Digunakan (`js/ui/menu-ui.js`):** Membuang kaedah legasi Phase 02 yang tidak lagi digunakan (`formatSaveTimestamp`, `_bindLoadScreenActions`, `renderLoadGameList`, rujukan `_locations`) selepas `SaveUI` mengambil alih skrin Muatkan Permainan.
+- **Pengoptimuman Imej Menu Utama (`assets/images/backgrounds/main_menu.jpg`):** Mengoptimumkan saiz latar Menu Utama daripada `699.9 KB` (`1344×756`) kepada `132.1 KB` (`1280×720`, kualiti 82 — penjimatan **81%** untuk muatan awal yang jauh lebih pantas di GitHub Pages dan mudah alih).
+- **Penyelarasan Identiti & Sandaran (`index.html`, `js/core/config.js`):** Menetapkan versi rasmi produksi `1.0.0` (`mode: "production"`, `currentPhase: 10`, `debugLogging: false`, `exposeDebugInterface: false`), menaik taraf teks statik versi dalam `index.html`, menambah sandaran `.svg` pada `#jumpscare-image`, dan melengkapkan atribusi visual, audio, serta fon pada skrin Kredit.
+
+### Pengesahan & Penerbitan (Phase 10)
+- Lulus **93/93** ujian fungsi, cerita 7 chapter, kebebasan pemain, kesemua 5 pengakhiran, simpanan/muat semula dalam Google Chrome Headless serta **4/4** ujian pengekalan data selepas tutup & buka semula pelayar (`0` ralat konsol/halaman).
+- Lulus **24/24** semakan responsif 4 saiz skrin (`1280×900`, `768×1024`, `375×812`, `812×375` — `0px` *horizontal overflow*), **20/20** penyahkodan imej foto-realistik, ujian Microsoft Edge Headless, audit laluan relatif (`0` fail hilang, `0` ketidakpadanan huruf besar/kecil), audit Bahasa Melayu Malaysia (`BM_AUDIT_CLEAN`), serta pengesahan laman langsung GitHub Pages.
+
+---
+
 ## [0.9.0-development] — Phase 09: Audio & Visual Polish (2026-12-27)
 
 ### Milestone 01 & 02 — Background Art, Character Portraits & Item Icons

@@ -21,7 +21,7 @@
 | Phase 07 | Main Story Content | 5 / 5 | Completed |
 | Phase 08 | Ending & Save Systems | 5 / 5 | Completed |
 | Phase 09 | Audio & Visual Polish | 5 / 5 | Completed |
-| Phase 10 | Testing & Release | 0 / 5 | Pending |
+| Phase 10 | Testing & Release | 5 / 5 | Completed |
 
 ---
 
@@ -177,10 +177,10 @@
 
 ## PHASE 10 — TESTING & RELEASE
 
-**Objective:** Memastikan BLOK C stabil dan bersedia untuk diterbitkan.
+**Objective:** Memastikan BLOK C stabil, dioptimumkan, disahkan menyeluruh, dan diterbitkan secara rasmi sebagai v1.0.0.
 
-- [ ] **MILESTONE 01 — Functional Testing:** Main menu, dialogue, exploration, inventory, evidence, player status.
-- [ ] **MILESTONE 02 — Story & Ending Testing:** Tujuh chapter, branching dialogue, Friend Trust & Safety, semua ending termasuk secret ending.
-- [ ] **MILESTONE 03 — Bug Fixing & Performance:** Pembaikan ralat JS, interaksi rosak, isu save, isu UI & pengoptimuman prestasi.
-- [ ] **MILESTONE 04 — Deployment:** Penyediaan repositori GitHub, GitHub Pages, semakan relative paths & ujian deployment sebenar.
-- [ ] **MILESTONE 05 — Final Release v1.0.0:** Lengkapkan README, Credits, Changelog, pengesahan akhir & penetapan versi v1.0.0.
+- [x] **MILESTONE 01 — Functional Testing:** Pengujian menyeluruh semua 21 modul teras dan semua skrin UI (Menu Utama, New Game, Continue, Load Game, Save Game, Settings, Credits, Exit, Story Engine, Exploration, Inventory, Evidence, Journal, Player Status, Fear, Paranormal Events, Relationship, Save/Reload/Reopen) dalam Chrome Headless (`93/93` ujian + `4/4` ujian buka semula pelayar, `0` ralat konsol/halaman).
+- [x] **MILESTONE 02 — Story & Ending Testing:** Pengesahan lengkap kesemua 7 chapter, kesemua 10 gaya tingkah laku *Player Freedom*, konsistensi struktur akhir (**4 Pengakhiran Utama + 1 Pengakhiran Rahsia Pilihan**), dan kebolehcapaian kesemua 5 pengakhiran serta ketekalan `Koleksi Pengakhiran`.
+- [x] **MILESTONE 03 — Bug Fixing & Performance:** Pembaikan pepijat *jumpscare cooldown* & pembersihan overlay semasa tukar skrin/`Permainan Baharu`, perlindungan `release()` anti-ganda SFX & pelepasan memori buffer audio, pemeliharaan muzik `climax` Chapter 07 selepas kembali dari menu, pembuangan kod lama tidak digunakan dalam `menu-ui.js`, pembaikan sandaran SVG jumpscare & label versi statik `index.html`, serta pemampatan `main_menu.jpg` (`699.9 KB` → `132.1 KB`).
+- [x] **MILESTONE 04 — Deployment:** Pengesahan laluan relatif peka huruf besar/kecil (`0` fail hilang, `0` ketidakpadanan huruf, `0` laluan tempatan/rahsia terdedah), penolakan ke cabang `main`, aliran kerja GitHub Actions Pages hijau, dan pengesahan langsung laman `https://contz104.github.io/blok-c/`.
+- [x] **MILESTONE 05 — Final Release v1.0.0:** Penetapan konfigurasi rasmi produksi `v1.0.0` (`mode: "production"`, `debugLogging: false`, `exposeDebugInterface: false`), pengemaskinian penuh `README.md`, `docs/MASTER-GDD.md`, `docs/DEVELOPMENT-ROADMAP.md` (`50/50` milestone selesai), `docs/CHANGELOG.md`, kredit atribusi aset lengkap, dan semakan akhir Bahasa Melayu (`BM_AUDIT_CLEAN`).

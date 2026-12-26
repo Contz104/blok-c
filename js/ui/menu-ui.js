@@ -1,10 +1,10 @@
 /**
- * BLOK C — Antaramuka Menu Utama, Permainan Baharu, Muatkan & Kredit (Phase 02 / Milestone 01–03)
+ * BLOK C — Antaramuka Menu Utama, Permainan Baharu & Kredit (Phase 02 / Milestone 01–03)
  * Developer: Starless Studio
  * Creator: Contz
  *
- * Mengurus semua interaksi menu utama, borang nama protagonis, semakan simpanan
- * sebenar (tanpa data palsu), kredit rasmi, dan skrin keluar yang serasi pelayar.
+ * Mengurus semua interaksi menu utama, borang nama protagonis, status Sambung Permainan,
+ * kredit rasmi, dan skrin keluar yang serasi pelayar.
  */
 
 import { EVENTS } from "../core/event-bus.js";
@@ -13,23 +13,6 @@ import { GAME_STATES } from "../core/state-manager.js";
 const NAME_MIN_LENGTH = 2;
 const NAME_MAX_LENGTH = 24;
 const VALID_NAME_PATTERN = /^[A-Za-z0-9\u00C0-\u024F\s'._-]+$/;
-
-function formatSaveTimestamp(isoString) {
-  if (!isoString) return "Tarikh tidak direkodkan";
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return "Tarikh tidak sah";
-  try {
-    return date.toLocaleString("ms-MY", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-  } catch {
-    return date.toISOString();
-  }
-}
 
 export class MenuUI {
   /**
@@ -43,7 +26,6 @@ export class MenuUI {
     this._stateManager = engine.getModule("state");
     this._saveInspector = engine.getModule("saves");
     this._saveSystem = engine.getModule("saveSystem");
-    this._locations = engine.getModule("locations");
     this._story = engine.getModule("story");
     this._storyEngine = engine.getModule("storyEngine");
   }
@@ -255,114 +237,6 @@ export class MenuUI {
       errEl.hidden = true;
     }
     input?.removeAttribute("aria-invalid");
-  }
-
-  _bindLoadScreenActions() {
-    const refreshBtn = document.getElementById("btn-refresh-saves");
-    refreshBtn?.addEventListener("click", () => {
-      this.renderLoadGameList();
-      this.refreshContinueState();
-      const statusEl = document.getElementById("load-status-message");
-      if (statusEl) {
-        statusEl.textContent = "Senarai simpanan telah disemak semula.";
-      }
-    });
-  }
-
-  /**
-   * Memaparkan maklumat simpanan sebenar dari LocalStorage tanpa sebarang slot rekaan.
-   */
-  renderLoadGameList() {
-    const listContainer = document.getElementById("load-slots-container");
-    const statusEl = document.getElementById("load-status-message");
-    if (!listContainer) return;
-
-    const report = this._saveInspector.inspectAll();
-    listContainer.innerHTML = "";
-
-    if (!report.storageAvailable) {
-      const notice = document.createElement("div");
-      notice.className = "empty-panel empty-panel--warn";
-      notice.innerHTML = `
-        <p class="empty-panel__title">LocalStorage tidak dapat diakses</p>
-        <p class="empty-panel__text">Pelayar ini menyekat akses penyimpanan tempatan. Sila benarkan storan pelayar untuk memuatkan fail simpanan.</p>
-      `;
-      listContainer.appendChild(notice);
-      if (statusEl) statusEl.textContent = "Akses storan tempatan disekat.";
-      return;
-    }
-
-    if (report.validSaves.length === 0 && report.corruptSlots.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty-panel";
-      empty.innerHTML = `
-        <p class="empty-panel__title">Belum ada fail simpanan ditemui</p>
-        <p class="empty-panel__text">Tiada rekod simpanan permainan pada pelayar ini buat masa sekarang. Fail simpanan sebenar akan dipaparkan di sini selepas permainan disimpan.</p>
-      `;
-      listContainer.appendChild(empty);
-      if (statusEl) statusEl.textContent = "0 fail simpanan ditemui dalam LocalStorage.";
-      return;
-    }
-
-    for (const save of report.validSaves) {
-      const chapter = this._story.getChapter(save.chapterId);
-      const location = this._locations.getLocation(save.locationId);
-
-      const card = document.createElement("article");
-      card.className = "save-card";
-
-      const info = document.createElement("div");
-      info.className = "save-card__info";
-
-      const title = document.createElement("h3");
-      title.className = "save-card__title";
-      title.textContent = `${save.label} — ${save.playerName}`;
-
-      const meta = document.createElement("p");
-      meta.className = "save-card__meta";
-      meta.textContent = `${chapter ? `${chapter.code}: ${chapter.title}` : save.chapterId} • ${location ? location.name : save.locationId}`;
-
-      const time = document.createElement("p");
-      time.className = "save-card__time";
-      time.textContent = `Disimpan: ${formatSaveTimestamp(save.savedAt)}`;
-
-      info.append(title, meta, time);
-
-      const loadBtn = document.createElement("button");
-      loadBtn.type = "button";
-      loadBtn.className = "btn btn--primary btn--sm";
-      loadBtn.textContent = "Muatkan";
-      loadBtn.addEventListener("click", () => {
-        this._restoreSaveRecord(save);
-      });
-
-      card.append(info, loadBtn);
-      listContainer.appendChild(card);
-    }
-
-    for (const corrupt of report.corruptSlots) {
-      const warnCard = document.createElement("article");
-      warnCard.className = "save-card save-card--corrupt";
-
-      const info = document.createElement("div");
-      info.className = "save-card__info";
-
-      const title = document.createElement("h3");
-      title.className = "save-card__title";
-      title.textContent = `${corrupt.label} — Tidak Dapat Dibaca`;
-
-      const reason = document.createElement("p");
-      reason.className = "save-card__meta";
-      reason.textContent = `${corrupt.reason} Data asal tidak dipadam.`;
-
-      info.append(title, reason);
-      warnCard.append(info);
-      listContainer.appendChild(warnCard);
-    }
-
-    if (statusEl) {
-      statusEl.textContent = `${report.validSaves.length} fail simpanan sah ditemui.`;
-    }
   }
 
   _bindGlobalBackButtons() {

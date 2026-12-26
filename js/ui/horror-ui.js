@@ -90,7 +90,14 @@ export class HorrorUI {
       this.showJumpscareOverlay(payload);
     });
 
+    this._eventBus.on(EVENTS.NEW_GAME_STARTED, () => {
+      this._hideJumpscareOverlay();
+    });
+
     this._eventBus.on(EVENTS.SCREEN_CHANGED, ({ to }) => {
+      if (to !== "gameplay") {
+        this._hideJumpscareOverlay();
+      }
       if (to === "gameplay") {
         this.syncStatusBar();
         const active = this._events.getActiveEvent();
@@ -201,8 +208,18 @@ export class HorrorUI {
 
     const duration = Number(payload.durationMs) || 720;
     this._jumpscareTimer = window.setTimeout(() => {
-      overlay.hidden = true;
-      this._jumpscareTimer = null;
+      this._hideJumpscareOverlay();
     }, duration);
+  }
+
+  _hideJumpscareOverlay() {
+    if (this._jumpscareTimer) {
+      window.clearTimeout(this._jumpscareTimer);
+      this._jumpscareTimer = null;
+    }
+    const overlay = document.getElementById("jumpscare-overlay");
+    if (overlay) {
+      overlay.hidden = true;
+    }
   }
 }
