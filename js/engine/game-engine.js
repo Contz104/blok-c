@@ -219,6 +219,14 @@ export class GameEngine {
         locationFoundation
       });
 
+      consequenceSystem.bindStoryServices({
+        fearSystem,
+        playerStatus: playerStatusSystem,
+        evidenceSystem,
+        inventorySystem,
+        horrorAtmosphere
+      });
+
       const paranormalEventSystem = new EventSystem({
         config: this._config,
         eventBus: this._eventBus,

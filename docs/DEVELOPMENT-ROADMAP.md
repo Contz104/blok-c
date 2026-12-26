@@ -18,7 +18,7 @@
 | Phase 04 | Exploration System | 5 / 5 | Completed |
 | Phase 05 | Inventory & Evidence | 5 / 5 | Completed |
 | Phase 06 | Player & Horror Systems | 5 / 5 | Completed |
-| Phase 07 | Main Story Content | 0 / 5 | Pending |
+| Phase 07 | Main Story Content | 5 / 5 | Completed |
 | Phase 08 | Ending & Save Systems | 0 / 5 | Pending |
 | Phase 09 | Audio & Visual Polish | 0 / 5 | Pending |
 | Phase 10 | Testing & Release | 0 / 5 | Pending |
@@ -141,13 +141,13 @@
 
 ## PHASE 07 — MAIN STORY CONTENT
 
-**Objective:** Memasukkan keseluruhan kandungan cerita.
+**Objective:** Memasukkan keseluruhan kandungan cerita utama bagi kesemua 7 chapter bersepadu dengan sistem Phase 01–06 serta prinsip Player Freedom.
 
-- [ ] **MILESTONE 01 — Chapter 01 & 02:** The Disturbance & Something Is Watching.
-- [ ] **MILESTONE 02 — Chapter 03 & 04:** The First Encounter & It Follows You (Friend Trust, Friend Safety, branching events).
-- [ ] **MILESTONE 03 — Chapter 05:** The Forgotten Student (rekod lama, gambar, objek, identiti entiti).
-- [ ] **MILESTONE 04 — Chapter 06:** The Unfinished Past (sejarah entiti, pendedahan lore, hubungan bukti).
-- [ ] **MILESTONE 05 — Chapter 07:** BLOK C (kemuncak cerita, keputusan akhir, hubungan dengan ending system).
+- [x] **MILESTONE 01 — Chapter 01 & 02:** `js/data/story/chapter-01.json` (`ch01_dorm_disturbance`, `ch01_corridor_check`, `ch01_refused_night`) dan `js/data/story/chapter-02.json` (`ch02_corridor_watch`, `ch02_solo_unease`) dengan kebebasan penuh membantu/menolak/mengabaikan serta petunjuk awal koridor.
+- [x] **MILESTONE 02 — Chapter 03 & 04:** `js/data/story/chapter-03.json` (`ch03_first_encounter` dengan 5 reaksi bebas & kenaikan Fear) dan `js/data/story/chapter-04.json` (`ch04_it_follows`, `ch04_isolated_night` dengan pengaktifan akibat tertunda `dc_farid_distant_ch04` / `dc_farid_hostile_ch04` serta pilihan kepercayaan & keselamatan Farid).
+- [x] **MILESTONE 03 — Chapter 05:** `js/data/story/chapter-05.json` (`ch05_warden_office`) — penemuan rekod 2009 Hafizuddin bin Salleh, konfrontasi bersyarat bukti bersama Cikgu Razak, serta sokongan pemain yang terlepas bukti pilihan.
+- [x] **MILESTONE 04 — Chapter 06:** `js/data/story/chapter-06.json` (`ch06_storeroom_truth`) — pendedahan sejarah sebenar & motif manusiawi Hafizuddin di Bilik Stor Lama dan Bilik Lama Terkunci dengan 4 pendirian bebas pemain.
+- [x] **MILESTONE 05 — Chapter 07:** `js/data/story/chapter-07.json` (`ch07_blok_c_rooftop`, `ch07_blok_c_alone`) — kemuncak di Bumbung Asrama, nasib Farid berdasarkan kepercayaan & keselamatan, keputusan akhir penentu 7 dimensi Persediaan Ending (Phase 08), serta pengesahan penuh 2 laluan lengkap Ch01–Ch07 dalam Chrome & Edge (`0` ralat, `0` *overflow*, `BM_AUDIT_CLEAN`).
 
 ---
 

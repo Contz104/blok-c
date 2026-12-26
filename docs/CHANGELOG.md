@@ -4,6 +4,21 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.7.0-development] — Phase 07: Main Story Content (2026-12-26)
+
+### Milestone 01–05 — Kandungan Cerita Utama 7 Chapter Penuh & Integrasi Sistem
+- Membina tujuh fail cerita modular dalam Bahasa Melayu Malaysia semula jadi: `js/data/story/chapter-01.json` hingga `js/data/story/chapter-07.json` (jumlah 12 scene rasmi termasuk laluan alternatif `ch01_refused_night`, `ch02_solo_unease`, `ch04_isolated_night`, dan `ch07_blok_c_alone`), dimuatkan secara selari melalui manifest `js/data/dialogues.json` dan `DialogueEngine._loadMainDialogues()`.
+- Menaik taraf `js/data/chapters.json` (schemaVersion 4) supaya kesemua 7 chapter berstatus `playable` dengan `startingSceneId`, `alternativeScenes`, dan syarat pembukaan bebas jalan buntu bagi semua gaya permainan (heroik, berhati-hati, skeptikal, merahsiakan bukti, atau mementingkan diri sendiri).
+- Melengkapkan pautan `ConsequenceSystem.bindStoryServices()` kepada `FearSystem`, `PlayerStatusSystem`, `EvidenceSystem`, `InventorySystem`, dan `HorrorAtmosphereSystem` supaya dialog & pilihan cerita utama mengemas kini ketakutan, fokus, bukti, nota jurnal, serta kesan seram secara langsung.
+- Memperluas `js/systems/story-flags.js` kepada 28 Story Flags berdokumentasi (termasuk flag konfrontasi Warden, perkongsian kebenaran dengan Farid, dan keputusan akhir Chapter 07 untuk Persediaan Ending Phase 08).
+- Menambah butang peralihan chapter lancar pada panel tamat chapter (`#btn-complete-next-chapter` + ringkasan Persediaan Ending selepas Chapter 07), butang teruskan cerita dalam mod penerokaan (`#btn-explore-continue-story`), dan butang `Mainkan CHAPTER XX` pada skrin Status 7 Chapter.
+- **Pembaikan Isu Dikesan Semasa Pengujian:**
+  - Menambah `flex-shrink: 0` pada `.choice-btn` dalam `css/gameplay.css` supaya senarai 5 pilihan pada kemuncak Chapter 07 tidak mengecil atau memotong teks petunjuk.
+  - Menambah kelegaan terkawal tahap Fear semasa peralihan chapter dalam `js/systems/fear-system.js` (memetakan payload tepat `{ previousChapter, currentChapter }` daripada `EVENTS.CHAPTER_CHANGED`) supaya ketakutan kekal seimbang sepanjang 7 chapter.
+- **Pengesahan:** 4/4 kumpulan ujian automatik Chrome Headless lulus (`passed: true`, 0 ralat konsol/halaman) merangkumi 2 laluan lengkap Ch01–Ch07 (Laluan Sekutu + Penerokaan & Laluan Bukan Hero/Abaikan Bukti dengan akibat tertunda `dc_farid_hostile_ch04`), semakan Microsoft Edge (`EDGE_BOOT_OK=True`), 0 *horizontal overflow* (Desktop `1280x900`, Portrait `375x812`, Landscape `812x375`), semakan visual tangkapan skrin, dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+
+---
+
 ## [0.6.0-development] — Phase 06: Player & Horror Systems (2026-12-26)
 
 ### Milestone 04 & 05 — Horror Atmosphere, UI & Verification

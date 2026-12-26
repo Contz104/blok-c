@@ -30,6 +30,7 @@ export class ExplorationUI {
     this._exploration = engine.getModule("exploration");
     this._interaction = engine.getModule("interaction");
     this._dialogue = engine.getModule("dialogue");
+    this._storyEngine = engine.getModule("storyEngine");
     this._mode = "dialogue"; // "dialogue" | "explore"
   }
 
@@ -45,6 +46,14 @@ export class ExplorationUI {
     const dockChapters = document.getElementById("dock-btn-chapters");
     const btnPrevLoc = document.getElementById("btn-explore-prev-location");
     const btnCloseDoc = document.getElementById("btn-close-document");
+    const btnExploreStory = document.getElementById("btn-explore-continue-story");
+
+    btnExploreStory?.addEventListener("click", () => {
+      const nextPlayable = this._storyEngine?.getNextPlayableChapter();
+      if (nextPlayable) {
+        this._storyEngine.goToChapter(nextPlayable.chapter.id, { startOpeningScene: true });
+      }
+    });
 
     btnStartExplore?.addEventListener("click", () => {
       this.enterExplorationMode();
@@ -173,7 +182,22 @@ export class ExplorationUI {
 
     this._renderObjects(loc.id);
     this._renderNavigationOptions(loc.id);
+    this._syncStoryCta();
     this._syncDockBadges();
+  }
+
+  _syncStoryCta() {
+    const ctaWrap = document.getElementById("explore-story-cta");
+    const ctaBtn = document.getElementById("btn-explore-continue-story");
+    if (!ctaWrap || !ctaBtn || !this._storyEngine) return;
+
+    const nextPlayable = this._storyEngine.getNextPlayableChapter();
+    if (nextPlayable) {
+      ctaWrap.hidden = false;
+      ctaBtn.textContent = `Teruskan Cerita: ${nextPlayable.chapter.code} — ${nextPlayable.chapter.title}`;
+    } else {
+      ctaWrap.hidden = true;
+    }
   }
 
   _renderObjects(locationId) {

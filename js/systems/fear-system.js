@@ -31,6 +31,17 @@ export class FearSystem {
 
   init() {
     this._syncDocumentFearLevel();
+    if (!this._boundChapterRelief) {
+      this._eventBus?.on(EVENTS.CHAPTER_CHANGED, ({ previousChapter, currentChapter } = {}) => {
+        if (previousChapter && currentChapter && previousChapter !== currentChapter && this.getFear() > 45) {
+          this.decreaseFear(15, {
+            source: "chapter_transition",
+            reason: "Peralihan ke babak baharu memberi ruang seketika untuk menenangkan fikiran."
+          });
+        }
+      });
+      this._boundChapterRelief = true;
+    }
     return this.getSnapshot();
   }
 

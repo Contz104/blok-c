@@ -78,7 +78,28 @@ export class DialogueEngine {
       throw new Error(`Gagal memuatkan data dialog (${path}): HTTP ${res.status}`);
     }
     const payload = await res.json();
-    this._mainScenes = this._parseDialoguePack(payload);
+    const combinedScenes = Array.isArray(payload?.scenes) ? [...payload.scenes] : [];
+
+    // Sokong pemuatan fail cerita modular mengikut chapter (Phase 07)
+    if (Array.isArray(payload?.chapterFiles) && payload.chapterFiles.length > 0) {
+      const chapterPayloads = await Promise.all(
+        payload.chapterFiles.map(async (filePath) => {
+          const chapterRes = await fetch(filePath, { cache: "no-store" });
+          if (!chapterRes.ok) {
+            throw new Error(`Gagal memuatkan fail cerita chapter (${filePath}): HTTP ${chapterRes.status}`);
+          }
+          return chapterRes.json();
+        })
+      );
+
+      for (const chPayload of chapterPayloads) {
+        if (chPayload && Array.isArray(chPayload.scenes)) {
+          combinedScenes.push(...chPayload.scenes);
+        }
+      }
+    }
+
+    this._mainScenes = this._parseDialoguePack({ scenes: combinedScenes });
     this._scenes = new Map(this._mainScenes);
   }
 

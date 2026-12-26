@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "project": "BLOK C",
-  "description": "Struktur tujuh chapter utama BLOK C dengan syarat laluan alternatif (Player Freedom) dan sokongan scene alternatif.",
+  "description": "Struktur lengkap tujuh chapter utama BLOK C dengan scene boleh dimainkan penuh, laluan alternatif (Player Freedom), dan syarat pembukaan fleksibel (Phase 07).",
   "chapters": [
     {
       "id": "chapter_01",
@@ -16,7 +16,7 @@
       "nextChapterId": "chapter_02",
       "requiredFlags": [],
       "unlockConditions": null,
-      "status": "playable_slice"
+      "status": "playable"
     },
     {
       "id": "chapter_02",
@@ -25,9 +25,19 @@
       "title": "SOMETHING IS WATCHING",
       "summary": "Pemain mula meneroka kawasan asrama dan menemui petunjuk pertama. Pemain bebas menentukan kawasan dan bukti yang ingin disiasat.",
       "startingLocationId": "corridor",
-      "startingSceneId": null,
-      "alternativeScenes": [],
-      "sceneIds": [],
+      "startingSceneId": "ch02_corridor_watch",
+      "alternativeScenes": [
+        {
+          "sceneId": "ch02_solo_unease",
+          "conditions": {
+            "anyOf": [
+              { "flags": { "refusedFriend": true } },
+              { "flags": { "abandonedFriend": true } }
+            ]
+          }
+        }
+      ],
+      "sceneIds": ["ch02_corridor_watch", "ch02_solo_unease"],
       "nextChapterId": "chapter_03",
       "requiredFlags": [],
       "unlockConditions": {
@@ -39,7 +49,7 @@
           { "flags": { "avoidedInvestigation": true } }
         ]
       },
-      "status": "structured"
+      "status": "playable"
     },
     {
       "id": "chapter_03",
@@ -48,9 +58,9 @@
       "title": "THE FIRST ENCOUNTER",
       "summary": "Protagonis mengalami gangguan paranormal secara langsung. Tindakan terdahulu mempengaruhi reaksi watak dan keadaan semasa.",
       "startingLocationId": "corridor",
-      "startingSceneId": null,
+      "startingSceneId": "ch03_first_encounter",
       "alternativeScenes": [],
-      "sceneIds": [],
+      "sceneIds": ["ch03_first_encounter"],
       "nextChapterId": "chapter_04",
       "requiredFlags": [],
       "unlockConditions": {
@@ -62,7 +72,7 @@
           { "flags": { "avoidedInvestigation": true } }
         ]
       },
-      "status": "structured"
+      "status": "playable"
     },
     {
       "id": "chapter_04",
@@ -71,9 +81,19 @@
       "title": "IT FOLLOWS YOU",
       "summary": "Gangguan semakin tertumpu kepada protagonis. Keputusan terdahulu menentukan sama ada sahabat masih bersama, menjauhkan diri atau berada dalam keadaan berbeza.",
       "startingLocationId": "dormitory",
-      "startingSceneId": null,
-      "alternativeScenes": [],
-      "sceneIds": [],
+      "startingSceneId": "ch04_it_follows",
+      "alternativeScenes": [
+        {
+          "sceneId": "ch04_isolated_night",
+          "conditions": {
+            "anyOf": [
+              { "flags": { "abandonedFriend": true } },
+              { "friendTrust": { "max": 34 } }
+            ]
+          }
+        }
+      ],
+      "sceneIds": ["ch04_it_follows", "ch04_isolated_night"],
       "nextChapterId": "chapter_05",
       "requiredFlags": [],
       "unlockConditions": {
@@ -84,7 +104,7 @@
           { "branches": ["solo_survivor_path"] }
         ]
       },
-      "status": "structured"
+      "status": "playable"
     },
     {
       "id": "chapter_05",
@@ -93,9 +113,9 @@
       "title": "THE FORGOTTEN STUDENT",
       "summary": "Pemain menemui rekod lama, gambar dan dokumen berkaitan bekas pelajar, atau memilih untuk mengabaikan sebahagian maklumat.",
       "startingLocationId": "warden_office",
-      "startingSceneId": null,
+      "startingSceneId": "ch05_warden_office",
       "alternativeScenes": [],
-      "sceneIds": [],
+      "sceneIds": ["ch05_warden_office"],
       "nextChapterId": "chapter_06",
       "requiredFlags": [],
       "unlockConditions": {
@@ -106,7 +126,7 @@
           { "branches": ["alternative_records_path"] }
         ]
       },
-      "status": "structured"
+      "status": "playable"
     },
     {
       "id": "chapter_06",
@@ -115,9 +135,9 @@
       "title": "THE UNFINISHED PAST",
       "summary": "Sejarah, identiti dan sebab roh bekas pelajar masih berada di asrama mula didedahkan mengikut bukti dan keputusan terdahulu.",
       "startingLocationId": "old_storeroom",
-      "startingSceneId": null,
+      "startingSceneId": "ch06_storeroom_truth",
       "alternativeScenes": [],
-      "sceneIds": [],
+      "sceneIds": ["ch06_storeroom_truth"],
       "nextChapterId": "chapter_07",
       "requiredFlags": [],
       "unlockConditions": {
@@ -129,7 +149,7 @@
           { "branches": ["incomplete_truth_path"] }
         ]
       },
-      "status": "structured"
+      "status": "playable"
     },
     {
       "id": "chapter_07",
@@ -138,9 +158,19 @@
       "title": "BLOK C",
       "summary": "Kemuncak cerita. Keputusan terakhir menentukan nasib protagonis, sahabat baik dan misteri BLOK C berdasarkan keseluruhan tindakan sepanjang permainan.",
       "startingLocationId": "rooftop",
-      "startingSceneId": null,
-      "alternativeScenes": [],
-      "sceneIds": [],
+      "startingSceneId": "ch07_blok_c_rooftop",
+      "alternativeScenes": [
+        {
+          "sceneId": "ch07_blok_c_alone",
+          "conditions": {
+            "allOf": [
+              { "flags": { "abandonedFriend": true } },
+              { "friendTrust": { "max": 34 } }
+            ]
+          }
+        }
+      ],
+      "sceneIds": ["ch07_blok_c_rooftop", "ch07_blok_c_alone"],
       "nextChapterId": null,
       "requiredFlags": [],
       "unlockConditions": {
@@ -152,7 +182,7 @@
           { "branches": ["desperate_escape_path"] }
         ]
       },
-      "status": "structured"
+      "status": "playable"
     }
   ]
 }

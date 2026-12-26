@@ -56,6 +56,7 @@ export class DialogueUI {
     const btnChapters = document.getElementById("btn-gameplay-chapters");
     const btnMenu = document.getElementById("btn-gameplay-menu");
     const btnCompleteChapters = document.getElementById("btn-complete-chapters");
+    const btnCompleteNext = document.getElementById("btn-complete-next-chapter");
     const dialogueBox = document.getElementById("dialogue-current-card");
 
     btnContinue?.addEventListener("click", () => {
@@ -80,6 +81,13 @@ export class DialogueUI {
     btnCompleteChapters?.addEventListener("click", () => {
       this.renderChaptersOverview();
       this._navigation.navigateTo("chapters-overview");
+    });
+
+    btnCompleteNext?.addEventListener("click", () => {
+      const nextPlayable = this._storyEngine.getNextPlayableChapter();
+      if (nextPlayable) {
+        this._storyEngine.goToChapter(nextPlayable.chapter.id, { startOpeningScene: true });
+      }
     });
 
     btnMenu?.addEventListener("click", () => {
@@ -537,17 +545,28 @@ export class DialogueUI {
     const trustEl = document.getElementById("complete-trust-val");
     const safetyEl = document.getElementById("complete-safety-val");
     const nextEl = document.getElementById("complete-next-chapter");
+    const nextBtn = document.getElementById("btn-complete-next-chapter");
+    const endingRow = document.getElementById("complete-ending-row");
+    const endingVal = document.getElementById("complete-ending-summary");
+
+    const nextPlayable = this._storyEngine.getNextPlayableChapter();
+    const isFinalChapterDone = completedChapter?.id === "chapter_07"
+      && completedChapter?.status === CHAPTER_STATUS.COMPLETED;
 
     if (titleEl) {
-      titleEl.textContent = completedChapter
-        ? `${completedChapter.code} Selesai`
-        : "Babak Selesai";
+      titleEl.textContent = isFinalChapterDone
+        ? "CHAPTER 07 — Kemuncak BLOK C Selesai"
+        : (completedChapter ? `${completedChapter.code} Selesai` : "Babak Selesai");
     }
 
     if (descEl) {
-      descEl.textContent = nextChapter && nextChapter.status === CHAPTER_STATUS.ACTIVE
-        ? `${nextChapter.code} — ${nextChapter.title} telah dibuka berdasarkan keputusan kau. Kau kini boleh meneroka kawasan asrama BLOK C secara bebas.`
-        : "Perkembangan cerita telah direkodkan dalam state permainan.";
+      if (isFinalChapterDone) {
+        descEl.textContent = "Semua tujuh chapter cerita utama BLOK C telah diselesaikan. Semua keputusan, bukti, kepercayaan Farid dan pilihan akhir telah direkodkan sebagai asas Sistem Ending (Phase 08).";
+      } else if (nextChapter && nextChapter.status === CHAPTER_STATUS.ACTIVE) {
+        descEl.textContent = `${nextChapter.code} — ${nextChapter.title} telah dibuka berdasarkan keputusan kau. Kau boleh teruskan cerita sekarang atau meneroka kawasan asrama BLOK C secara bebas terlebih dahulu.`;
+      } else {
+        descEl.textContent = "Perkembangan cerita telah direkodkan dalam state permainan.";
+      }
     }
 
     if (trustEl) trustEl.textContent = `${rel.friend_trust}/100 (${rel.trustTier})`;
@@ -555,7 +574,29 @@ export class DialogueUI {
     if (nextEl) {
       nextEl.textContent = nextChapter
         ? `${nextChapter.code} — ${nextChapter.title} (${STATUS_LABELS[nextChapter.status]})`
-        : "Tamat";
+        : "Cerita Utama Selesai (Sedia untuk Ending Phase 08)";
+    }
+
+    if (nextBtn) {
+      if (nextPlayable && !isFinalChapterDone) {
+        nextBtn.hidden = false;
+        nextBtn.textContent = `Teruskan ke ${nextPlayable.chapter.code} — ${nextPlayable.chapter.title}`;
+      } else {
+        nextBtn.hidden = true;
+      }
+    }
+
+    if (endingRow && endingVal) {
+      if (isFinalChapterDone) {
+        const prep = this._storyEngine.getEndingPreparation();
+        const topEnding = prep?.branchingConditions?.endingTendencies?.[0]?.endingId || "ditentukan";
+        const evCount = prep?.evidenceDiscovery?.count ?? 0;
+        const route = prep?.branchingConditions?.activeRoute || "undecided";
+        endingVal.textContent = `Laluan: ${route} • Bukti: ${evCount} • Arah Ending: ${topEnding}`;
+        endingRow.hidden = false;
+      } else {
+        endingRow.hidden = true;
+      }
     }
 
     completePanel.hidden = false;
@@ -659,6 +700,20 @@ export class DialogueUI {
         req.className = "chapter-card__req";
         req.textContent = check.reasons[0] || "Belum dibuka.";
         card.appendChild(req);
+      } else if (ch.status === CHAPTER_STATUS.ACTIVE) {
+        const startSceneId = this._storyEngine.resolveChapterStartingScene(ch.id);
+        if (startSceneId && this._dialogueEngine.getScene(startSceneId)) {
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "explore-action-btn explore-action-btn--accent chapter-card__action";
+          playBtn.dataset.playChapter = ch.id;
+          playBtn.textContent = `Mainkan ${ch.code}`;
+          playBtn.addEventListener("click", () => {
+            this._navigation.navigateTo("gameplay");
+            this._storyEngine.goToChapter(ch.id, { startOpeningScene: true });
+          });
+          card.appendChild(playBtn);
+        }
       }
 
       container.appendChild(card);

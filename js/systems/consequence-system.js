@@ -23,6 +23,27 @@ export class ConsequenceSystem {
     this._playerFreedom = playerFreedom;
     this._storyFoundation = storyFoundation;
     this._boundListeners = false;
+
+    // Pautan perkhidmatan permainan (Phase 05–07) disuntik oleh GameEngine
+    this._fearSystem = null;
+    this._playerStatus = null;
+    this._evidenceSystem = null;
+    this._inventorySystem = null;
+    this._horrorAtmosphere = null;
+  }
+
+  bindStoryServices({
+    fearSystem = null,
+    playerStatus = null,
+    evidenceSystem = null,
+    inventorySystem = null,
+    horrorAtmosphere = null
+  } = {}) {
+    this._fearSystem = fearSystem;
+    this._playerStatus = playerStatus;
+    this._evidenceSystem = evidenceSystem;
+    this._inventorySystem = inventorySystem;
+    this._horrorAtmosphere = horrorAtmosphere;
   }
 
   init() {
@@ -196,6 +217,70 @@ export class ConsequenceSystem {
       this._stateManager.setCurrentLocation(effects.setLocation);
     }
 
+    if (Number.isFinite(effects.fearDelta) && effects.fearDelta !== 0 && this._fearSystem) {
+      if (effects.fearDelta > 0) {
+        this._fearSystem.increaseFear(effects.fearDelta, {
+          source: "story_event",
+          reason: effects.fearReason || "Gangguan cerita utama"
+        });
+      } else {
+        this._fearSystem.decreaseFear(Math.abs(effects.fearDelta), {
+          source: "story_event",
+          reason: effects.fearReason || "Keadaan menjadi lebih tenang"
+        });
+      }
+    }
+
+    if (Number.isFinite(effects.focusDelta) && effects.focusDelta !== 0 && this._playerStatus) {
+      this._playerStatus.adjustFocus(effects.focusDelta, effects.focusReason || "");
+    }
+
+    if (Number.isFinite(effects.conditionDelta) && effects.conditionDelta !== 0 && this._playerStatus) {
+      this._playerStatus.adjustCondition(effects.conditionDelta, effects.conditionReason || "");
+    }
+
+    if (effects.visualEffect && this._horrorAtmosphere) {
+      this._horrorAtmosphere.triggerVisualEffect(effects.visualEffect);
+    }
+
+    if (effects.audioCue && this._horrorAtmosphere) {
+      this._horrorAtmosphere.playAudioCue(effects.audioCue);
+    }
+
+    if (effects.addItem && this._inventorySystem) {
+      const itemsToAdd = Array.isArray(effects.addItem) ? effects.addItem : [effects.addItem];
+      for (const itemSpec of itemsToAdd) {
+        const res = this._inventorySystem.addItem(itemSpec);
+        if (res?.added && res.item?.name) {
+          feedback.push(`Item diperoleh: ${res.item.name}.`);
+        }
+      }
+    }
+
+    if (effects.collectEvidence && this._evidenceSystem) {
+      const evList = Array.isArray(effects.collectEvidence)
+        ? effects.collectEvidence
+        : [effects.collectEvidence];
+      for (const evSpec of evList) {
+        const res = this._evidenceSystem.collectEvidence(evSpec);
+        if (res?.added && res.evidence?.name) {
+          feedback.push(`Bukti direkodkan: ${res.evidence.name}.`);
+        }
+      }
+    }
+
+    if (effects.addJournalNote && this._evidenceSystem) {
+      const notes = Array.isArray(effects.addJournalNote)
+        ? effects.addJournalNote
+        : [effects.addJournalNote];
+      for (const note of notes) {
+        const res = this._evidenceSystem.addNote(note);
+        if (res?.added && res.note?.title) {
+          feedback.push(`Nota jurnal: ${res.note.title}.`);
+        }
+      }
+    }
+
     if (effects.locationAccess && typeof effects.locationAccess === "object") {
       for (const [locId, allowed] of Object.entries(effects.locationAccess)) {
         this.setLocationAccessOverride(locId, Boolean(allowed));
@@ -233,6 +318,20 @@ export class ConsequenceSystem {
 
       if (f.endingWeight && typeof f.endingWeight === "object") {
         this._playerFreedom.adjustEndingWeights(f.endingWeight);
+      }
+
+      if (f.disqualifyEnding) {
+        const list = Array.isArray(f.disqualifyEnding) ? f.disqualifyEnding : [f.disqualifyEnding];
+        for (const eid of list) {
+          this._playerFreedom.disqualifyEnding(eid);
+        }
+      }
+
+      if (f.endingHint) {
+        const list = Array.isArray(f.endingHint) ? f.endingHint : [f.endingHint];
+        for (const hid of list) {
+          this._playerFreedom.recordEndingHint(hid);
+        }
       }
 
       if (f.action && typeof f.action === "object") {
@@ -284,12 +383,11 @@ export class ConsequenceSystem {
     });
 
     if (unlocked) {
-      const exploration = this._stateManager.getSection("exploration");
-      if (!exploration.unlockedLocations.includes(id)) {
-        this._stateManager.updateStoryProgress({});
-        const state = this._stateManager.getState();
-        state.exploration.unlockedLocations.push(id);
-      }
+      this._stateManager.updateExploration((draft) => {
+        if (!draft.unlockedLocations.includes(id)) {
+          draft.unlockedLocations.push(id);
+        }
+      });
     }
   }
 

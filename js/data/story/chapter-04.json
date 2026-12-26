@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 2,
+  "project": "BLOK C",
+  "chapterId": "chapter_04",
+  "description": "CHAPTER 04 — IT FOLLOWS YOU. Gangguan semakin bersifat peribadi, akibat tertunda dari Chapter 01 mula terasa, dan keputusan terhadap Farid menguji kepercayaan serta keselamatannya.",
+  "scenes": [
+    {
+      "id": "ch04_it_follows",
+      "chapterId": "chapter_04",
+      "locationId": "dormitory",
+      "title": "Ia Mengikut Kau",
+      "once": true,
+      "lines": [
+        {
+          "id": "c4_n1",
+          "type": "narrative",
+          "text": "Sejak pertemuan di koridor, gangguan di BLOK C tidak lagi tertumpu pada Farid semata-mata. Di dalam dormitori sendiri, kerusi belajar kau berubah menghadap katil, dan kaca tingkap nako berkabus seolah-olah ada seseorang menghembus nafas dari luar."
+        },
+        {
+          "id": "c4_delayed_react",
+          "variants": [
+            {
+              "conditions": { "friendFlags": { "keptDistanceCh04": true } },
+              "speaker": "friend",
+              "text": "Kau perasan kerusi kau bergerak tadi, kan? Aku dah agak benda tu akan mula ikut kau juga... lepas kau tolak aku malam pertama dulu, aku dah malas nak paksa kau."
+            },
+            {
+              "conditions": { "friendTrust": { "min": 65 } },
+              "speaker": "friend",
+              "mood": "tense",
+              "text": "{playerName}, tangan aku menggigil dari tadi. Masa aku turun ambil air petang tadi, aku dengar bunyi ketukan kuat dari dalam Bilik Stor Lama tingkat bawah—padahal bilik tu berkunci rapat!"
+            },
+            {
+              "speaker": "friend",
+              "mood": "tense",
+              "text": "{playerName}, benda ni makin rapat dengan kita berdua. Petang tadi aku nampak Cikgu Razak keluar dari Pejabat Warden dengan muka cemas lepas aku sebut pasal stor tingkat bawah."
+            }
+          ]
+        },
+        {
+          "id": "c4_n2",
+          "type": "narrative",
+          "effects": {
+            "fearDelta": 10,
+            "fearReason": "Suara memanggil nama kau dari luar tingkap tingkat dua.",
+            "visualEffect": "vignette_pulse",
+            "audioCue": "knocking"
+          },
+          "text": "Tiba-tiba, tiga ketukan perlahan kedengaran bukan pada pintu—tetapi pada kaca tingkap tingkat dua. Bayang gelap berdiri di koridor luar, memanggil nama kau perlahan."
+        },
+        {
+          "id": "c4_choice_1",
+          "speaker": "friend",
+          "mood": "tense",
+          "text": "Jangan buka tingkap tu! {playerName}... kalau kau ada jumpa apa-apa pasal pelajar tahun 2009 tu, beritahu aku sekarang. Kita kena tahu siapa dia sebelum sesuatu buruk jadi dekat kita!",
+          "choices": [
+            {
+              "id": "c4_stay_and_share",
+              "decisionId": "ch04_stayed_shared_farid",
+              "text": "\"Tenang dulu, Farid. Aku duduk sini dengan kau, dan aku kongsi semua yang aku tahu.\"",
+              "hint": "Kekal bersama Farid dan berkongsi maklumat secara jujur",
+              "effects": {
+                "setFlags": {
+                  "stayedWithFriend": true,
+                  "sharedTruthWithFriend": true,
+                  "trustedFriend": true
+                },
+                "trustDelta": 14,
+                "safetyDelta": 10,
+                "fearDelta": -6,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_stayed_shared_farid",
+                    "category": "relationship",
+                    "summary": "Kekal di sisi Farid dan berkongsi semua penemuan secara terbuka."
+                  },
+                  "unlockBranch": ["farid_loyal_ch04", "alternative_records_path"],
+                  "traitDelta": { "empathy": 14 },
+                  "endingWeight": { "together_again": 15, "the_truth": 8 }
+                }
+              },
+              "nextLineId": "c4_branch_share"
+            },
+            {
+              "id": "c4_hide_and_lie",
+              "decisionId": "ch04_lied_hid_info",
+              "text": "\"Aku tak jumpa apa-apa pun lagi. Jangan panik sangat, nanti semua orang dengar.\"",
+              "hint": "Sembunyikan maklumat daripada Farid untuk mengelak dia lebih cemas—atau untuk diri sendiri",
+              "effects": {
+                "setFlags": {
+                  "liedToFriend": true,
+                  "withheldEvidence": true,
+                  "hidTruthFromFriend": true
+                },
+                "trustDelta": -12,
+                "safetyDelta": -6,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_lied_hid_info",
+                    "category": "relationship",
+                    "summary": "Menyembunyikan maklumat dan menipu Farid ketika gangguan memuncak."
+                  },
+                  "action": {
+                    "id": "act_lied_to_friend_ch04",
+                    "type": "deception",
+                    "targetId": "friend",
+                    "summary": "Menafikan kewujudan maklumat di hadapan Farid."
+                  },
+                  "unlockBranch": ["hid_info_ch04", "alternative_records_path"],
+                  "traitDelta": { "selfInterest": 10, "caution": 6 },
+                  "endingWeight": { "the_forgotten": 10 }
+                }
+              },
+              "nextLineId": "c4_branch_lie"
+            },
+            {
+              "id": "c4_go_alone_leave_farid",
+              "decisionId": "ch04_left_farid_to_investigate",
+              "text": "\"Kau tunggu dalam bilik ni saja. Aku turun siasat Pejabat Warden seorang diri, lagi cepat.\"",
+              "hint": "Tinggalkan Farid di dormitori dan teruskan siasatan bersendirian",
+              "effects": {
+                "setFlags": { "abandonedFriend": true },
+                "trustDelta": -10,
+                "safetyDelta": -12,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_left_farid_to_investigate",
+                    "category": "route",
+                    "summary": "Meninggalkan Farid di dormitori untuk menyiasat seorang diri."
+                  },
+                  "setRoute": "solo_investigator",
+                  "unlockBranch": ["solo_investigation_ch04", "alternative_records_path"],
+                  "traitDelta": { "boldness": 12, "selfInterest": 10 },
+                  "endingWeight": { "last_night": 10 }
+                }
+              },
+              "nextLineId": "c4_branch_leave"
+            },
+            {
+              "id": "c4_doubt_farid_again",
+              "decisionId": "ch04_doubted_farid_ch04",
+              "text": "\"Macam mana aku tahu semua ni bukan sebab kau sendiri ada buat salah dekat asrama ni?\"",
+              "hint": "Curigai Farid walaupun gangguan sudah berlaku kepada kau",
+              "effects": {
+                "setFlags": { "doubtedFriend": true },
+                "trustDelta": -16,
+                "safetyDelta": -8,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_doubted_farid_ch04",
+                    "category": "relationship",
+                    "summary": "Mencurigai Farid sebagai punca gangguan di BLOK C."
+                  },
+                  "unlockBranch": ["estranged_farid_ch04", "alternative_records_path"],
+                  "traitDelta": { "skepticism": 16 },
+                  "endingWeight": { "the_forgotten": 12 }
+                }
+              },
+              "nextLineId": "c4_branch_doubt"
+            }
+          ]
+        },
+        {
+          "id": "c4_branch_share",
+          "speaker": "friend",
+          "text": "Terima kasih sebab jujur dengan aku, {playerName}. Tadi aku sempat nampak fail tahun 2009 atas meja Pejabat Warden sebelum Cikgu Razak kunci pintu. Kalau kita kena cari jawapan sebenar, rekod dalam pejabat tu kuncinya.",
+          "nextLineId": "c4_rejoin_end"
+        },
+        {
+          "id": "c4_branch_lie",
+          "speaker": "friend",
+          "text": "Ada sesuatu yang kau sembunyikan daripada aku, kan? Cara kau mengelak dari tadi lain macam. Tak apalah... aku tahu mana nak cari fail 2009 tu. Cikgu Razak simpan dekat Pejabat Warden.",
+          "nextLineId": "c4_rejoin_end"
+        },
+        {
+          "id": "c4_branch_leave",
+          "speaker": "friend",
+          "text": "Kau nak tinggal aku seorang dalam bilik ni lagi? Kalau apa-apa jadi dekat aku masa kau dekat bawah nanti macam mana? ...Hati-hati sajalah dekat Pejabat Warden tu.",
+          "nextLineId": "c4_rejoin_end"
+        },
+        {
+          "id": "c4_branch_doubt",
+          "speaker": "friend",
+          "text": "Kau tuduh aku pula? Aku dah macam nak gila kena kacau dekat sini, kau masih boleh fikir aku puncanya? Buatlah apa kau nak, {playerName}.",
+          "nextLineId": "c4_rejoin_end"
+        },
+        {
+          "id": "c4_rejoin_end",
+          "type": "narrative",
+          "effects": {
+            "locationAccess": {
+              "warden_office": true,
+              "rooftop": true
+            }
+          },
+          "text": "Ketukan pada kaca tingkap berhenti sebaik jam koridor berdetik pukul dua pagi. Satu perkara semakin pasti: semua petunjuk mengarah kepada rekod lama sesi 2009 di Pejabat Warden dan bilik stor di tingkat bawah."
+        }
+      ],
+      "onComplete": {
+        "completesChapter": true,
+        "effects": {
+          "freedom": {
+            "unlockBranch": "alternative_records_path"
+          }
+        }
+      }
+    },
+    {
+      "id": "ch04_isolated_night",
+      "chapterId": "chapter_04",
+      "locationId": "dormitory",
+      "title": "Malam Tanpa Sekutu (Laluan Alternatif)",
+      "once": true,
+      "lines": [
+        {
+          "id": "c4i_n1",
+          "type": "narrative",
+          "text": "Katil Farid kosong ketika kau masuk ke dormitori. Bantalnya sedikit senget dan seliparnya tiada di bawah katil—sejak kau meninggalkannya dahulu, dia tidak lagi memberitahu kau ke mana dia pergi."
+        },
+        {
+          "id": "c4i_n2",
+          "variants": [
+            {
+              "conditions": { "friendFlags": { "actedAloneRiskCh04": true } },
+              "type": "narrative",
+              "effects": {
+                "fearDelta": 10,
+                "visualEffect": "vignette_pulse",
+                "audioCue": "knocking"
+              },
+              "text": "Sekeping nota tergesa-gesa terselit di atas meja Farid: 'Aku turun semak Pejabat Warden sendiri. Jangan pedulikan aku.' Sebaik kau habis membaca, pintu dormitori bergegar dengan tiga ketukan perlahan."
+            },
+            {
+              "type": "narrative",
+              "effects": {
+                "fearDelta": 10,
+                "visualEffect": "vignette_pulse",
+                "audioCue": "whisper"
+              },
+              "text": "Di atas meja kau sendiri, kerusi kayu berpusing menghadap katil walaupun tiada sesiapa di dalam bilik. Bisikan halus kedengaran dari koridor memanggil nama kau berulang kali."
+            }
+          ]
+        },
+        {
+          "id": "c4i_choice_1",
+          "speaker": "protagonist",
+          "text": "Gangguan di BLOK C kini mengekori setiap langkah kau, sementara Farid berkemungkinan berada di tingkat bawah dalam keadaan berisiko.",
+          "choices": [
+            {
+              "id": "c4i_go_find_farid",
+              "decisionId": "ch04_went_after_farid",
+              "text": "Turun ke tingkat bawah untuk mencari Farid di sekitar Pejabat Warden.",
+              "hint": "Cuba perbaiki keadaan dan pastikan Farid tidak ditimpa bahaya",
+              "effects": {
+                "trustDelta": 10,
+                "safetyDelta": 8,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_went_after_farid",
+                    "category": "relationship",
+                    "summary": "Memilih turun mencari Farid walaupun hubungan renggang."
+                  },
+                  "unlockBranch": ["reconciling_with_farid", "alternative_records_path"],
+                  "traitDelta": { "empathy": 10 },
+                  "endingWeight": { "together_again": 8 }
+                }
+              },
+              "nextLineId": "c4i_after_choice"
+            },
+            {
+              "id": "c4i_investigate_records_solo",
+              "decisionId": "ch04_solo_target_records",
+              "text": "Bukan hal aku ke mana Farid pergi—tapi aku perlukan rekod lama di Pejabat Warden untuk hentikan gangguan ni.",
+              "hint": "Fokus pada penyiasatan demi menyelamatkan diri sendiri",
+              "effects": {
+                "setFlags": { "withheldEvidence": true },
+                "safetyDelta": -6,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_solo_target_records",
+                    "category": "route",
+                    "summary": "Meneruskan carian rekod lama demi keselamatan sendiri."
+                  },
+                  "setRoute": "solo_investigator",
+                  "unlockBranch": ["solo_investigation_ch04", "alternative_records_path"],
+                  "traitDelta": { "selfInterest": 12, "boldness": 8 },
+                  "endingWeight": { "last_night": 10 }
+                }
+              },
+              "nextLineId": "c4i_after_choice"
+            },
+            {
+              "id": "c4i_lock_stay_safe",
+              "decisionId": "ch04_refused_go_down",
+              "text": "Kunci pintu dormitori rapat-rapat dan tunggu sehingga Cikgu Razak membuat rondaan.",
+              "hint": "Elak keluar pada waktu malam walaupun misteri masih menghantui",
+              "effects": {
+                "setFlags": { "avoidedInvestigation": true },
+                "safetyDelta": -10,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch04_refused_go_down",
+                    "category": "route",
+                    "summary": "Memilih berkurung di dormitori dan mengelakkan penyiasatan malam."
+                  },
+                  "setRoute": "self_preservation",
+                  "unlockBranch": ["alternative_records_path", "incomplete_truth_path"],
+                  "traitDelta": { "selfInterest": 15, "caution": 10 },
+                  "endingWeight": { "the_forgotten": 14 }
+                }
+              },
+              "nextLineId": "c4i_after_choice"
+            }
+          ]
+        },
+        {
+          "id": "c4i_after_choice",
+          "type": "narrative",
+          "effects": {
+            "locationAccess": {
+              "warden_office": true,
+              "rooftop": true
+            }
+          },
+          "text": "Walau apa pun keputusan kau malam ini, nama tahun 2009 itu tidak lagi boleh dielakkan. Pagi esok—atau seawal pintu tingkat bawah terbuka—Pejabat Warden menyimpan jawapan yang selama ini ditutup."
+        }
+      ],
+      "onComplete": {
+        "completesChapter": true,
+        "effects": {
+          "freedom": {
+            "unlockBranch": "alternative_records_path"
+          }
+        }
+      }
+    }
+  ]
+}

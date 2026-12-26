@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "project": "BLOK C",
+  "chapterId": "chapter_03",
+  "description": "CHAPTER 03 — THE FIRST ENCOUNTER. Protagonis mengalami gangguan paranormal secara langsung dan bertemu kelibat pelajar tidak dikenali buat pertama kali.",
+  "scenes": [
+    {
+      "id": "ch03_first_encounter",
+      "chapterId": "chapter_03",
+      "locationId": "corridor",
+      "title": "Pertemuan Pertama",
+      "once": true,
+      "lines": [
+        {
+          "id": "c3_n1",
+          "type": "narrative",
+          "text": "Hampir pukul satu pagi. Kau tersedar apabila kipas siling di dormitori berhenti berpusing secara tiba-tiba, meninggalkan ruang bilik dalam kehangatan yang pelik."
+        },
+        {
+          "id": "c3_n2",
+          "type": "narrative",
+          "effects": {
+            "fearDelta": 8,
+            "audioCue": "footsteps",
+            "visualEffect": "flicker"
+          },
+          "text": "Dari luar koridor, kedengaran bunyi tapak kaki perlahan—berhenti seketika di hadapan pintu dormitori kau, kemudian bergerak ke arah Tandas Asrama."
+        },
+        {
+          "id": "c3_n3",
+          "type": "narrative",
+          "effects": {
+            "setLocation": "corridor",
+            "fearDelta": 14,
+            "fearReason": "Kemunculan kelibat pelajar tidak dikenali di hujung koridor.",
+            "visualEffect": "distortion",
+            "audioCue": "stinger",
+            "setFlags": {
+              "firstEncounterTriggered": true,
+              "metUnknownStudent": true
+            }
+          },
+          "text": "Sebaik kau menjenguk ke luar koridor, lampu pendarfluor hujung lorong berkelip liar. Di bawah cahaya yang tersekat-sekat itu, berdiri satu susuk tubuh remaja lelaki berpakaian asrama lama yang sudah luntur—kepalanya sedikit menunduk ke arah kau."
+        },
+        {
+          "id": "c3_unk1",
+          "speaker": "unknown_student",
+          "mood": "tense",
+          "text": "\"...pintu bawah tu... jangan tutup lagi...\""
+        },
+        {
+          "id": "c3_choice_1",
+          "speaker": "protagonist",
+          "text": "Suara itu tidak menjerit. Ia terdengar serak, keletihan, dan bergema dari arah tandas walaupun bibir susuk itu tidak kelihatan bergerak. Seluruh bulu roma kau meremang.",
+          "choices": [
+            {
+              "id": "c3_approach_entity",
+              "decisionId": "ch03_investigated_encounter",
+              "text": "Langkah ke hadapan dengan berhati-hati untuk melihat siapa dia sebenarnya.",
+              "hint": "Siasat kemunculan itu walaupun ketakutan meningkat",
+              "effects": {
+                "fearDelta": 12,
+                "focusDelta": -4,
+                "visualEffect": "shake",
+                "audioCue": "whisper",
+                "addJournalNote": {
+                  "id": "note_ch03_unknown_student",
+                  "title": "Kelibat Pelajar Baju Asrama Lama",
+                  "text": "Kelibat di hujung koridor memakai uniform asrama potongan lama. Dia menyebut tentang 'pintu bawah' sebelum lenyap ke arah tangga."
+                },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch03_investigated_encounter",
+                    "category": "paranormal",
+                    "summary": "Berani menghampiri kelibat bekas pelajar semasa pertemuan pertama."
+                  },
+                  "unlockBranch": "ch03_faced_entity",
+                  "traitDelta": { "boldness": 16 },
+                  "endingWeight": { "the_truth": 10, "last_night": 8 }
+                }
+              },
+              "nextLineId": "c3_react_approach"
+            },
+            {
+              "id": "c3_call_farid",
+              "decisionId": "ch03_called_farid",
+              "conditions": {
+                "flags": { "abandonedFriend": false }
+              },
+              "text": "Panggil nama Farid dengan kuat supaya dia datang ke pintu.",
+              "hint": "Libatkan Farid agar tidak menghadapi gangguan ini seorang diri",
+              "effects": {
+                "trustDelta": 8,
+                "safetyDelta": -4,
+                "fearDelta": 6,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch03_called_farid",
+                    "category": "relationship",
+                    "summary": "Memanggil Farid untuk menyaksikan gangguan pertama di koridor."
+                  },
+                  "unlockBranch": "ch03_shared_encounter",
+                  "traitDelta": { "empathy": 8 },
+                  "endingWeight": { "together_again": 10 }
+                }
+              },
+              "nextLineId": "c3_react_call_farid"
+            },
+            {
+              "id": "c3_hide_wait",
+              "decisionId": "ch03_hid_and_observed",
+              "text": "Bersembunyi di sebalik tiang koridor dan perhatikan ke mana susuk itu pergi.",
+              "hint": "Kekal tenang dan kumpul maklumat tanpa mendedahkan diri",
+              "effects": {
+                "fearDelta": 4,
+                "addJournalNote": {
+                  "id": "note_ch03_storeroom_direction",
+                  "title": "Arah Pergerakan Kelibat",
+                  "text": "Ketika diperhatikan dari jauh, kelibat itu tidak menghampiri dorm—ia berpaling dan menuju ke tangga tingkat bawah arah Bilik Stor Lama."
+                },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch03_hid_and_observed",
+                    "category": "paranormal",
+                    "summary": "Bersembunyi dan memerhatikan arah pergerakan kelibat menuju tingkat bawah."
+                  },
+                  "unlockBranch": "ch03_observed_direction",
+                  "traitDelta": { "caution": 15 },
+                  "endingWeight": { "the_truth": 8 }
+                }
+              },
+              "nextLineId": "c3_react_hide"
+            },
+            {
+              "id": "c3_leave_corridor",
+              "decisionId": "ch03_retreated_immediately",
+              "text": "Undur perlahan-lahan, masuk ke dormitori dan kunci pintu serta-merta.",
+              "hint": "Utamakan keselamatan diri dan tinggalkan kawasan itu",
+              "effects": {
+                "fearDelta": 6,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch03_retreated_immediately",
+                    "category": "paranormal",
+                    "summary": "Segera mengundur diri dari koridor dan mengunci pintu dormitori."
+                  },
+                  "unlockBranch": "solo_survivor_path",
+                  "traitDelta": { "caution": 10, "selfInterest": 8 },
+                  "endingWeight": { "the_forgotten": 8 }
+                }
+              },
+              "nextLineId": "c3_react_leave"
+            },
+            {
+              "id": "c3_ignore_denial",
+              "decisionId": "ch03_ignored_encounter",
+              "text": "Pejamkan mata, yakinkan diri kau cuma mamai, dan abaikan terus.",
+              "hint": "Enggan melayan kejadian paranormal itu",
+              "effects": {
+                "setFlags": { "avoidedInvestigation": true },
+                "fearDelta": 5,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch03_ignored_encounter",
+                    "category": "paranormal",
+                    "summary": "Memilih mengabaikan kemunculan kelibat dan menafikan gangguan."
+                  },
+                  "unlockBranch": "solo_survivor_path",
+                  "traitDelta": { "skepticism": 14, "selfInterest": 8 },
+                  "endingWeight": { "the_forgotten": 12 }
+                }
+              },
+              "nextLineId": "c3_react_ignore"
+            }
+          ]
+        },
+        {
+          "id": "c3_react_approach",
+          "type": "narrative",
+          "text": "Sebaik kau melangkah tiga tapak ke hadapan, suhu koridor jatuh mendadak. Susuk itu mengangkat sebelah tangan ke arah tangga tingkat bawah—lampu berkelip sekali lagi, dan koridor kembali kosong. Di lantai jubin berhampiran pintu tandas, masih basah kesan tapak kaki yang menghala ke tangga.",
+          "nextLineId": "c3_aftermath_bridge"
+        },
+        {
+          "id": "c3_react_call_farid",
+          "speaker": "friend",
+          "mood": "tense",
+          "text": "Ya Allah, {playerName}! Itu dialah yang aku nampak malam dulu! Kau nampak tak dia tunjuk ke arah tangga bawah sebelum hilang tadi?",
+          "nextLineId": "c3_aftermath_bridge"
+        },
+        {
+          "id": "c3_react_hide",
+          "type": "narrative",
+          "text": "Dari sebalik tiang simen, kau melihat jelas susuk itu tidak meluru ke arah dormitori. Ia berdiri kaku beberapa saat, kemudian menoleh perlahan ke arah tangga tingkat bawah sebelum hilang sebaik lampu menyala terang semula.",
+          "nextLineId": "c3_aftermath_bridge"
+        },
+        {
+          "id": "c3_react_leave",
+          "type": "narrative",
+          "text": "Kau menarik pintu dormitori dengan tangan sedikit menggeletar dan memulas selak kunci. Sebaik duduk di tepi katil, bunyi tapak kaki di luar perlahan-lahan menjauh menuruni tangga ke tingkat bawah.",
+          "nextLineId": "c3_aftermath_bridge"
+        },
+        {
+          "id": "c3_react_ignore",
+          "type": "narrative",
+          "text": "Kau menunduk dan melangkah masuk semula ke dormitori tanpa menoleh lagi. Namun suara serak tentang 'pintu bawah' itu masih terngiang jelas di kepala kau walaupun selimut ditarik rapat.",
+          "nextLineId": "c3_aftermath_bridge"
+        },
+        {
+          "id": "c3_aftermath_bridge",
+          "variants": [
+            {
+              "conditions": { "evidence": ["ev_student_id"] },
+              "type": "narrative",
+              "text": "Ingatan kau serta-merta terpaut pada kad pelajar lama 2009 bertulis 'Hafiz...' yang kau jumpai di sudut gelap tandas sebelum ini. Kelibat tadi bukan orang luar—dia pernah tinggal di bangunan ini."
+            },
+            {
+              "conditions": { "flags": { "abandonedFriend": true } },
+              "type": "narrative",
+              "text": "Farid masih memejamkan mata di katilnya, tidak pasti sama ada dia benar-benar tidur atau sekadar berpura-pura. Kali ini, gangguan itu sudah pun mencari kau secara langsung."
+            },
+            {
+              "speaker": "friend",
+              "text": "Sekarang kau faham kan maksud aku, {playerName}? Dia bukan datang nak serang kita saja-saja... tapi aku takut makin lama kita tunggu, makin teruk benda ni jadi."
+            }
+          ]
+        }
+      ],
+      "onComplete": {
+        "completesChapter": true,
+        "effects": {
+          "addJournalNote": {
+            "id": "note_ch03_first_encounter",
+            "title": "Pertemuan Pertama di Koridor",
+            "text": "Kau melihat sendiri kelibat pelajar berbaju asrama lama di koridor tingkat dua. Kata-katanya merujuk kepada pintu di tingkat bawah."
+          }
+        }
+      }
+    }
+  ]
+}

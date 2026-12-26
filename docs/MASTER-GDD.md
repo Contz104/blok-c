@@ -1078,3 +1078,32 @@ Glossary istilah konsisten utama:
 Setiap kandungan baharu mesti disemak dari segi tatabahasa, kesesuaian Bahasa Melayu Malaysia, kenaturalan bacaan, kesesuaian watak, tahap formaliti, bebas terjemahan literal Inggeris, bebas istilah Indonesia, dan kesesuaian latar asrama Malaysia.
 
 Standard ini meliputi: Main menu, teks UI, label butang, naratif cerita, dialog watak, pilihan, deskripsi item, jurnal penyiasatan, dokumen, notifikasi, tetapan, deskripsi pengakhiran, kredit dan `README.md` Bahasa Melayu. Bahasa Inggeris hanya digunakan jika sesuai (contohnya tajuk chapter, nama sistem, istilah teknikal atau nama khas).
+
+---
+
+# 19. PHASE 07 — IMPLEMENTASI CERITA UTAMA (7 CHAPTER)
+
+Kandungan cerita utama BLOK C dilaksanakan secara modular melalui manifest `js/data/dialogues.json` yang memuatkan tujuh fail cerita berasingan (`js/data/story/chapter-01.json` hingga `js/data/story/chapter-07.json`) dan dipautkan kepada `js/data/chapters.json` (schemaVersion 4).
+
+## 19.1 Kanon Misteri Utama (Konsisten Merentas 7 Chapter)
+
+- **Identiti Roh Bekas Pelajar:** Hafizuddin bin Salleh (Tingkatan 5 Sains, Dormitori 2B, Sesi 2009; inisial `H.S.`).
+- **Tarikh Kejadian:** Surat bertarikh 13 Ogos 2009, dilaporkan hilang pada 14 Ogos 2009, dan memo penutupan bilik belakang stor bertarikh 16 Ogos 2009.
+- **Motif & Sejarah Manusiawi:** Hafizuddin tidak melarikan diri dari asrama dan bukannya entiti jahat tanpa sebab. Dia menemui kepincangan dalam rekod lama asrama dan dikunci dari luar di dalam bilik belakang stor tingkat bawah ketika cuba mendapatkan semula rekod tersebut. Pengurusan lama menutup bilik belakang stor dan memfailkannya sebagai kes melarikan diri. Rohnya kekal terikat di BLOK C kerana kebenaran kisahnya dipadam dan dia mahu keluarganya tahu dia tidak pernah lari.
+- **Warden (Cikgu Razak bin Osman):** Penolong warden pada tahun 2009 yang kini menjadi Warden BLOK C; cenderung berhati-hati dan mempertahankan penutupan kes lama sehingga diasak dengan bukti.
+
+## 19.2 Peta 7 Chapter, Laluan Alternatif & Kebebasan Pemain
+
+1. **CHAPTER 01 — THE DISTURBANCE:** `ch01_dorm_disturbance` bercabang ke `ch01_corridor_check` (laluan bantu/berhati-hati/lindungi) atau `ch01_refused_night` (laluan tolak/tinggalkan Farid + menjadualkan akibat tertunda Chapter 04).
+2. **CHAPTER 02 — SOMETHING IS WATCHING:** `ch02_corridor_watch` (laluan sekutu) dan scene alternatif `ch02_solo_unease` (jika menolak atau meninggalkan Farid). Memperkenalkan tulisan dinding, reaksi defensif Cikgu Razak, dan suasana diperhatikan.
+3. **CHAPTER 03 — THE FIRST ENCOUNTER:** `ch03_first_encounter` — kemunculan pertama kelibat pelajar tidak dikenali (`unknown_student`) dengan 5 reaksi bebas (hampiri, panggil Farid, sembunyi & perhati, undur & kunci pintu, abaikan).
+4. **CHAPTER 04 — IT FOLLOWS YOU:** `ch04_it_follows` dan scene alternatif `ch04_isolated_night` (apabila `abandonedFriend` atau `friendTrust <= 34`). Mengaktifkan akibat tertunda `dc_farid_distant_ch04` / `dc_farid_hostile_ch04` serta pilihan kekal bersama, menipu/menyembunyikan bukti, meninggalkan Farid, atau mencurigainya.
+5. **CHAPTER 05 — THE FORGOTTEN STUDENT:** `ch05_warden_office` — penemuan rekod 2009 dan konfrontasi bersama Cikgu Razak (menyesuaikan teks mengikut bukti ditemui seperti `ev_student_records`, `ev_old_photo`, `ev_student_id`, `ev_disciplinary_memo`, tanpa menghalang pemain yang terlepas bukti pilihan).
+6. **CHAPTER 06 — THE UNFINISHED PAST:** `ch06_storeroom_truth` — pendedahan punca sebenar di Bilik Stor Lama & Bilik Lama Terkunci mengikut kedalaman bukti (`ev_hidden_letter`, `ev_cassette_voice`), dengan pilihan berempati, mengesyaki penutupan warden, merahsiakan penemuan, atau menolak penglibatan lanjut (`desperate_escape_path`).
+7. **CHAPTER 07 — BLOK C:** `ch07_blok_c_rooftop` dan scene alternatif `ch07_blok_c_alone` — kemuncak di Bumbung Asrama bersemuka dengan roh Hafizuddin serta keputusan akhir (`choseHelpEntity`, `choseProtectFriend`, `choseRevealTruth`, `choseHideTruth`, `choseEscapeAlone`) yang menyalurkan 7 dimensi data lengkap ke Sistem Ending Phase 08.
+
+## 19.3 Pengintegrasian Sistem
+
+- `ConsequenceSystem` disambung terus ke `FearSystem`, `PlayerStatusSystem`, `EvidenceSystem`, `InventorySystem`, dan `HorrorAtmosphereSystem` supaya setiap pilihan dan adegan cerita utama memacu ketakutan, fokus, bukti, nota jurnal, serta kesan visual/audio secara sah.
+- `StoryFlagsSystem` diperluas kepada 28 flag rasmi berdokumentasi tanpa pertindihan ID.
+- Antaramuka tamat chapter (`DialogueUI`), penerokaan (`ExplorationUI`), dan senarai 7 chapter menyokong peralihan lancar daripada Chapter 01 hingga Chapter 07 tanpa menyekat penerokaan bebas antara babak.

@@ -326,15 +326,33 @@ export class StoryEngine {
     });
 
     const chapter = this._storyFoundation.getChapter(initialChapterId);
+    const openingSceneId = this.resolveChapterStartingScene(initialChapterId);
     let sceneResult = null;
-    if (chapter?.startingSceneId && this._dialogueEngine.getScene(chapter.startingSceneId)) {
-      sceneResult = this._dialogueEngine.startScene(chapter.startingSceneId);
+    if (openingSceneId && this._dialogueEngine.getScene(openingSceneId)) {
+      sceneResult = this._dialogueEngine.startScene(openingSceneId);
     }
 
     return {
       ok: true,
       chapter,
       sceneResult
+    };
+  }
+
+  /**
+   * Mengembalikan chapter aktif seterusnya yang mempunyai scene cerita untuk dimainkan.
+   */
+  getNextPlayableChapter() {
+    const overview = this.getChapterOverview();
+    const active = overview.find((c) => c.status === CHAPTER_STATUS.ACTIVE);
+    if (!active) return null;
+    const startingSceneId = this.resolveChapterStartingScene(active.id);
+    if (!startingSceneId || !this._dialogueEngine.getScene(startingSceneId)) {
+      return null;
+    }
+    return {
+      chapter: active,
+      startingSceneId
     };
   }
 
@@ -358,9 +376,10 @@ export class StoryEngine {
       return { ok: true, chapter, sceneResult };
     }
 
-    if (chapter?.startingSceneId && this._dialogueEngine.getScene(chapter.startingSceneId)) {
-      if (!this._stateManager.isSceneCompleted(chapter.startingSceneId)) {
-        const sceneResult = this._dialogueEngine.startScene(chapter.startingSceneId);
+    const openingSceneId = chapter ? this.resolveChapterStartingScene(chapter.id) : null;
+    if (openingSceneId && this._dialogueEngine.getScene(openingSceneId)) {
+      if (!this._stateManager.isSceneCompleted(openingSceneId)) {
+        const sceneResult = this._dialogueEngine.startScene(openingSceneId);
         return { ok: true, chapter, sceneResult };
       }
     }

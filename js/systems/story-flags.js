@@ -97,6 +97,84 @@ export const STORY_FLAG_DEFINITIONS = Object.freeze({
     defaultValue: false,
     category: "story",
     description: "Penyiasatan utama BLOK C telah lengkap dan sedia ke kemuncak cerita."
+  }),
+  questionedWarden: Object.freeze({
+    id: "questionedWarden",
+    defaultValue: false,
+    category: "investigation",
+    description: "Protagonis menyoal Cikgu Razak mengenai kejadian lama di BLOK C."
+  }),
+  trustedWarden: Object.freeze({
+    id: "trustedWarden",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis memilih mempercayai penjelasan atau arahan Cikgu Razak."
+  }),
+  doubtedWarden: Object.freeze({
+    id: "doubtedWarden",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis mencurigai Cikgu Razak menyembunyikan maklumat mengenai 2009."
+  }),
+  sharedTruthWithFriend: Object.freeze({
+    id: "sharedTruthWithFriend",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis berkongsi penemuan penting tentang kes 2009 bersama Farid."
+  }),
+  hidTruthFromFriend: Object.freeze({
+    id: "hidTruthFromFriend",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis memilih merahsiakan penemuan penting daripada Farid."
+  }),
+  stayedWithFriend: Object.freeze({
+    id: "stayedWithFriend",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis kekal di sisi Farid ketika gangguan semakin memuncak."
+  }),
+  metUnknownStudent: Object.freeze({
+    id: "metUnknownStudent",
+    defaultValue: false,
+    category: "paranormal",
+    description: "Protagonis bersemuka dengan susuk atau suara pelajar yang belum dikenali sebelum identiti penuh terbongkar."
+  }),
+  confrontedEntity: Object.freeze({
+    id: "confrontedEntity",
+    defaultValue: false,
+    category: "story",
+    description: "Protagonis berhadapan secara langsung dengan roh Hafizuddin pada kemuncak Chapter 07."
+  }),
+  choseHelpEntity: Object.freeze({
+    id: "choseHelpEntity",
+    defaultValue: false,
+    category: "ending",
+    description: "Keputusan akhir: membantu roh Hafizuddin mendapatkan ketenangan dan pengiktirafan kebenaran."
+  }),
+  choseProtectFriend: Object.freeze({
+    id: "choseProtectFriend",
+    defaultValue: false,
+    category: "ending",
+    description: "Keputusan akhir: mengutamakan keselamatan Farid di atas segalanya."
+  }),
+  choseEscapeAlone: Object.freeze({
+    id: "choseEscapeAlone",
+    defaultValue: false,
+    category: "ending",
+    description: "Keputusan akhir: menyelamatkan diri sendiri dan memilih keluar dari kemelut BLOK C."
+  }),
+  choseRevealTruth: Object.freeze({
+    id: "choseRevealTruth",
+    defaultValue: false,
+    category: "ending",
+    description: "Keputusan akhir: mendedahkan kebenaran mengenai kehilangan Hafizuddin pada 2009."
+  }),
+  choseHideTruth: Object.freeze({
+    id: "choseHideTruth",
+    defaultValue: false,
+    category: "ending",
+    description: "Keputusan akhir: menutup kebenaran 2009 dan merahsiakan apa yang berlaku di BLOK C."
   })
 });
 

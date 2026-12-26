@@ -6,14 +6,14 @@
 
 - **Developer:** Starless Studio
 - **Creator:** Contz
-- **Versi Semasa:** `0.6.0-development`
+- **Versi Semasa:** `0.7.0-development`
 - **Genre:** Malaysian Supernatural Horror / Horror Exploration
 - **Platform:** Pelayar Web (Desktop & Mudah Alih — gaya susun atur *portrait text-adventure*)
 - **Teknologi:** HTML5, CSS3, Vanilla JavaScript (ES Modules), JSON, LocalStorage
 - **Hosting:** GitHub Pages — [https://contz104.github.io/blok-c/](https://contz104.github.io/blok-c/)
 - **Bahasa Utama:** Bahasa Melayu Malaysia (merujuk standard DBP / PRPM)
 - **GitHub:** [https://github.com/Contz104/blok-c](https://github.com/Contz104/blok-c)
-- **Status Semasa:** Phase 06 — Player & Horror Systems (**Selesai: Milestone 01–05**)
+- **Status Semasa:** Phase 07 — Main Story Content (**Selesai: Milestone 01–05 — 7 Chapter Penuh**)
 
 ---
 
@@ -25,7 +25,7 @@ Terokai kawasan asrama, kumpulkan petunjuk serta barang kesan, bongkar sejarah s
 
 ---
 
-## Struktur Projek Semasa (Phase 06)
+## Struktur Projek Semasa (Phase 07)
 
 ```text
 blok-c/
@@ -88,7 +88,15 @@ blok-c/
 │       ├── events.json
 │       ├── items.json
 │       ├── locations.json
-│       └── test-dialogues.json
+│       ├── test-dialogues.json
+│       └── story/
+│           ├── chapter-01.json
+│           ├── chapter-02.json
+│           ├── chapter-03.json
+│           ├── chapter-04.json
+│           ├── chapter-05.json
+│           ├── chapter-06.json
+│           └── chapter-07.json
 └── docs/
     ├── MASTER-GDD.md
     ├── DEVELOPMENT-ROADMAP.md

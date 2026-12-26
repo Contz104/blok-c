@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 2,
+  "project": "BLOK C",
+  "chapterId": "chapter_02",
+  "description": "CHAPTER 02 — SOMETHING IS WATCHING. Penerokaan awal koridor dan dormitori, petunjuk pertama, perbualan pilihan dengan Farid dan Cikgu Razak, serta suasana diawasi.",
+  "scenes": [
+    {
+      "id": "ch02_corridor_watch",
+      "chapterId": "chapter_02",
+      "locationId": "corridor",
+      "title": "Ada Yang Memerhati",
+      "once": true,
+      "lines": [
+        {
+          "id": "c2_n1",
+          "type": "narrative",
+          "text": "Malam berikutnya, hujan renyai turun membasahi padang sekolah. Selepas lampu dormitori lain dipadamkan, koridor tingkat dua BLOK C kembali sunyi dengan bau simen lembap."
+        },
+        {
+          "id": "c2_f1",
+          "variants": [
+            {
+              "conditions": { "flags": { "doubtedFriend": true } },
+              "speaker": "friend",
+              "text": "Kau pun dengar bisikan tu semalam, kan? Aku perasan muka kau berubah masa tutup pintu."
+            },
+            {
+              "speaker": "friend",
+              "text": "{playerName}, sebelum kita tidur, aku rasa kita patut semak koridor sekali lagi. Tadi waktu petang, aku nampak kesan cat terkopek dekat dinding tangga tu."
+            }
+          ]
+        },
+        {
+          "id": "c2_n2",
+          "type": "narrative",
+          "text": "Di dinding konkrit berhampiran papan kenyataan, lapisan cat putih lama sudah menggelupas—menampakkan garisan tulisan pudar: 'Jangan tutup pintu itu'."
+        },
+        {
+          "id": "c2_choice_1",
+          "speaker": "friend",
+          "text": "Tulisan ni tak ada minggu lepas, {playerName}. Kau nak kita periksa dinding ni dengan tandas hujung sana, atau kita tanya Cikgu Razak pasal cerita lama BLOK C?",
+          "choices": [
+            {
+              "id": "c2_inspect_wall",
+              "decisionId": "ch02_investigated_wall",
+              "text": "\"Biar aku semak tulisan dinding ni dulu. Kita kumpul petunjuk sikit-sikit.\"",
+              "hint": "Teliti kesan tulisan lama dan rekod bukti awal",
+              "effects": {
+                "collectEvidence": "ev_wall_scratch",
+                "trustDelta": 6,
+                "fearDelta": 6,
+                "addFriendClue": {
+                  "id": "clue_wall_warning",
+                  "summary": "Tulisan 'Jangan tutup pintu itu' terdedah semula di dinding koridor tingkat dua."
+                },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_investigated_wall",
+                    "category": "investigation",
+                    "summary": "Menyiasat tulisan lama di dinding koridor BLOK C."
+                  },
+                  "traitDelta": { "boldness": 8 },
+                  "optionalObjective": {
+                    "id": "opt_ch02_corridor_clues",
+                    "title": "Cari Petunjuk Awal di Koridor",
+                    "description": "Meneliti kesan ganjil di koridor dan kawasan tandas tingkat dua.",
+                    "status": "COMPLETED"
+                  },
+                  "endingWeight": { "the_truth": 8 }
+                }
+              },
+              "nextLineId": "c2_after_wall"
+            },
+            {
+              "id": "c2_ask_warden_direct",
+              "decisionId": "ch02_waited_for_warden",
+              "text": "\"Jangan sentuh apa-apa dulu. Kejap lagi Cikgu Razak ronda, kita cuba korek cerita daripada dia.\"",
+              "hint": "Tunggu Cikgu Razak untuk mendengar versi penjaga asrama",
+              "effects": {
+                "trustDelta": 2,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_waited_for_warden",
+                    "category": "investigation",
+                    "summary": "Memilih mendapatkan maklumat awal daripada Cikgu Razak."
+                  },
+                  "traitDelta": { "caution": 10 },
+                  "endingWeight": { "the_truth": 5 }
+                }
+              },
+              "nextLineId": "c2_warden_arrives"
+            },
+            {
+              "id": "c2_tell_farid_stop",
+              "decisionId": "ch02_backed_off_corridor",
+              "text": "\"Ini cuma contengan budak senior dulu lah, Farid. Jangan terlalu fikir sangat, jom balik dorm.\"",
+              "hint": "Elak menyiasat lebih jauh dan kembali berjaga-jaga",
+              "effects": {
+                "setFlags": { "avoidedInvestigation": true },
+                "trustDelta": -8,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_backed_off_corridor",
+                    "category": "investigation",
+                    "summary": "Menganggap tulisan dinding sekadar contengan lama dan mengelak siasatan."
+                  },
+                  "traitDelta": { "skepticism": 12, "caution": 6 },
+                  "optionalObjective": {
+                    "id": "opt_ch02_corridor_clues",
+                    "title": "Cari Petunjuk Awal di Koridor",
+                    "description": "Kau memilih tidak menyiasat contengan dinding koridor.",
+                    "status": "SKIPPED"
+                  },
+                  "endingWeight": { "the_forgotten": 6 }
+                }
+              },
+              "nextLineId": "c2_warden_arrives"
+            }
+          ]
+        },
+        {
+          "id": "c2_after_wall",
+          "type": "narrative",
+          "effects": {
+            "visualEffect": "flicker",
+            "audioCue": "footsteps"
+          },
+          "text": "Goresan pada simen itu dalam dan tidak sekata, seolah-olah dicakar dalam keadaan tergesa-gesa. Tiba-tiba bunyi titisan air dari arah tandas berhenti serentak, diganti bunyi tapak kaki dari tangga.",
+          "nextLineId": "c2_warden_arrives"
+        },
+        {
+          "id": "c2_warden_arrives",
+          "type": "narrative",
+          "text": "Lampu suluh menyinar dari sudut tangga. Cikgu Razak melangkah naik dengan muka tegang, memandang kau dan Farid yang masih berada di luar dorm."
+        },
+        {
+          "id": "c2_w1",
+          "speaker": "warden",
+          "text": "Kamu berdua lagi? Saya dah pesan malam tadi, jangan berkeliaran di koridor lepas pukul sebelas. Apa yang kamu cari dekat papan kenyataan tu?"
+        },
+        {
+          "id": "c2_choice_2",
+          "speaker": "protagonist",
+          "text": "Cikgu Razak menyorot lampu suluhnya ke lantai, sengaja tidak menyuluh ke arah tulisan di dinding. Kau perasan bahunya sedikit kaku apabila melihat tempat kau berdiri.",
+          "choices": [
+            {
+              "id": "c2_q_warden_history",
+              "decisionId": "ch02_asked_warden_2009",
+              "text": "\"Cikgu, betul ke dulu pernah ada pelajar hilang dekat BLOK C ni?\"",
+              "hint": "Tanya secara terus terang mengenai sejarah asrama",
+              "effects": {
+                "setFlags": {
+                  "questionedWarden": true,
+                  "doubtedWarden": true
+                },
+                "trustDelta": 6,
+                "recordInfo": "info_warden_defensive_2009",
+                "addJournalNote": {
+                  "id": "note_ch02_warden_reaction",
+                  "title": "Reaksi Cikgu Razak",
+                  "text": "Cikgu Razak kelihatan tidak selesa apabila ditanya tentang bekas pelajar BLOK C dan segera menukar topik."
+                },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_asked_warden_2009",
+                    "category": "investigation",
+                    "summary": "Menyoal Cikgu Razak secara langsung mengenai pelajar yang pernah hilang."
+                  },
+                  "traitDelta": { "boldness": 10 },
+                  "endingWeight": { "the_truth": 8 }
+                }
+              },
+              "nextLineId": "c2_warden_deflect"
+            },
+            {
+              "id": "c2_obey_warden",
+              "decisionId": "ch02_obeyed_warden",
+              "text": "\"Maaf cikgu. Kami cuma keluar ke tandas sekejap, lepas ni terus masuk tidur.\"",
+              "hint": "Berikan alasan selamat tanpa mencetuskan syak",
+              "effects": {
+                "setFlags": { "trustedWarden": true },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_obeyed_warden",
+                    "category": "relationship",
+                    "summary": "Memberi alasan biasa kepada Cikgu Razak untuk mengelak soal siasat."
+                  },
+                  "traitDelta": { "caution": 10 }
+                }
+              },
+              "nextLineId": "c2_warden_calm"
+            }
+          ]
+        },
+        {
+          "id": "c2_warden_deflect",
+          "speaker": "warden",
+          "text": "Siapa yang sebarkan cerita karut tu? Itu hal lama sebelum kamu semua masuk sekolah ni lagi. Budak tu cuma lari dari asrama—jangan pandai-pandai korek perkara yang bukan urusan kamu.",
+          "nextLineId": "c2_ending_watch"
+        },
+        {
+          "id": "c2_warden_calm",
+          "speaker": "warden",
+          "text": "Bagus. Pastikan pintu dorm berkunci dan jangan turun ke tingkat bawah dekat bilik stor. Bangunan ni lama, banyak bahagian tak selamat waktu malam.",
+          "nextLineId": "c2_ending_watch"
+        },
+        {
+          "id": "c2_ending_watch",
+          "type": "narrative",
+          "effects": {
+            "fearDelta": 8,
+            "fearReason": "Rasa diperhatikan dari hujung koridor yang gelap.",
+            "visualEffect": "fade_dim",
+            "audioCue": "distant_voice"
+          },
+          "text": "Ketika Cikgu Razak berpusing turun ke tingkat bawah, kau sempat menoleh ke hujung koridor dekat pintu tandas. Untuk sesaat yang singkat, terasa jelas ada sepasang mata sedang memerhati kau dari dalam gelap."
+        }
+      ],
+      "onComplete": {
+        "completesChapter": true,
+        "effects": {
+          "locationAccess": { "warden_office": true }
+        }
+      }
+    },
+    {
+      "id": "ch02_solo_unease",
+      "chapterId": "chapter_02",
+      "locationId": "corridor",
+      "title": "Lorong Sunyi Bersendirian (Laluan Alternatif)",
+      "once": true,
+      "lines": [
+        {
+          "id": "c2s_n1",
+          "type": "narrative",
+          "text": "Malam kedua berlalu dalam keadaan janggal. Farid tidak lagi banyak bercakap dengan kau selepas penolakan malam tadi—dia hanya memasang fon telinga dan menghadap dinding."
+        },
+        {
+          "id": "c2s_n2",
+          "type": "narrative",
+          "text": "Sekitar tengah malam, kau keluar ke koridor seorang diri untuk membasuh muka di tandas. Lampu pendarfluor di hujung lorong berdengung kuat, berkelip lemah."
+        },
+        {
+          "id": "c2s_n3",
+          "type": "narrative",
+          "effects": {
+            "fearDelta": 8,
+            "visualEffect": "flicker",
+            "audioCue": "fluorescent_hum"
+          },
+          "text": "Ketika melintasi papan kenyataan, mata kau tertangkap kesan cat dinding yang mengelupas. Di bawahnya tertera tulisan samar: 'Jangan tutup pintu itu'. Di bawah bangku kayu koridor pula, terselit sebuah beg lama yang tidak pernah kau lihat sebelum ini."
+        },
+        {
+          "id": "c2s_choice_1",
+          "speaker": "protagonist",
+          "text": "Koridor sunyi sepenuhnya. Tiada Farid di sebelah kau—hanya bunyi hujan halus dari tingkap hujung lorong.",
+          "choices": [
+            {
+              "id": "c2s_check_alone",
+              "decisionId": "ch02_solo_inspected_wall",
+              "text": "Berhenti seketika dan teliti tulisan pada dinding itu seorang diri.",
+              "hint": "Kumpul petunjuk secara senyap tanpa melibatkan Farid",
+              "effects": {
+                "collectEvidence": "ev_wall_scratch",
+                "setFlags": { "withheldEvidence": true },
+                "fearDelta": 6,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_solo_inspected_wall",
+                    "category": "investigation",
+                    "summary": "Menyiasat tulisan dinding secara bersendirian."
+                  },
+                  "setRoute": "solo_investigator",
+                  "unlockBranch": "solo_survivor_path",
+                  "traitDelta": { "boldness": 8, "selfInterest": 5 },
+                  "endingWeight": { "the_truth": 6 }
+                }
+              },
+              "nextLineId": "c2s_warden_spot"
+            },
+            {
+              "id": "c2s_ignore_walk",
+              "decisionId": "ch02_solo_ignored_signs",
+              "text": "Abaikan saja tulisan tu dan cepat-cepat masuk semula ke dormitori.",
+              "hint": "Kekal menjauhkan diri daripada sebarang gangguan",
+              "effects": {
+                "setFlags": { "avoidedInvestigation": true },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_solo_ignored_signs",
+                    "category": "investigation",
+                    "summary": "Mengabaikan tanda-tanda ganjil di koridor dan kembali ke dormitori."
+                  },
+                  "unlockBranch": "solo_survivor_path",
+                  "traitDelta": { "selfInterest": 12, "caution": 8 },
+                  "endingWeight": { "the_forgotten": 10 }
+                }
+              },
+              "nextLineId": "c2s_warden_spot"
+            },
+            {
+              "id": "c2s_check_on_farid",
+              "decisionId": "ch02_reconnected_farid",
+              "text": "Patah balik ke dorm dan beritahu Farid apa yang kau nampak tadi.",
+              "hint": "Buka ruang semula untuk bercakap dengan Farid",
+              "effects": {
+                "collectEvidence": "ev_wall_scratch",
+                "trustDelta": 10,
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch02_reconnected_farid",
+                    "category": "relationship",
+                    "summary": "Mula berkongsi semula penemuan dengan Farid selepas penolakan awal."
+                  },
+                  "unlockBranch": "reconciling_with_farid",
+                  "traitDelta": { "empathy": 10 },
+                  "endingWeight": { "together_again": 8 }
+                }
+              },
+              "nextLineId": "c2s_farid_rejoin"
+            }
+          ]
+        },
+        {
+          "id": "c2s_farid_rejoin",
+          "speaker": "friend",
+          "text": "Kau... betul-betul nampak tulisan tu? Jadi bukan aku seorang sajalah yang perasan benda dekat BLOK C ni makin pelik.",
+          "nextLineId": "c2s_warden_spot"
+        },
+        {
+          "id": "c2s_warden_spot",
+          "speaker": "warden",
+          "text": "Hei, {playerName}! Buat apa masih merayau tengah malam ni? Cepat masuk bilik—dan jangan sesekali turun ke stor tingkat bawah. Kunci stor tu bukan untuk pelajar sentuh."
+        },
+        {
+          "id": "c2s_n4",
+          "type": "narrative",
+          "effects": {
+            "fearDelta": 8,
+            "fearReason": "Sesuatu di hujung koridor seolah-olah memerhati langkah kau.",
+            "visualEffect": "fade_dim",
+            "audioCue": "footsteps"
+          },
+          "text": "Cikgu Razak berlalu ke tingkat bawah. Sebelum pintu dormitori tertutup rapat, kau terasa bahagian belakang leher kau dingin—seolah-olah sesuatu baru sahaja berhenti tepat di hujung lorong."
+        }
+      ],
+      "onComplete": {
+        "completesChapter": true,
+        "effects": {
+          "locationAccess": { "warden_office": true }
+        }
+      }
+    }
+  ]
+}
