@@ -53,6 +53,33 @@ const MUSIC_TRACK_PATHS = Object.freeze({
   ending: "./assets/audio/music/ending_melancholy.wav"
 });
 
+const AMBIENT_ASSET_PATHS = Object.freeze({
+  ceiling_fan_night: "./assets/audio/ambient/fluorescent_hum.mp3",
+  fluorescent_corridor: "./assets/audio/ambient/fluorescent_hum.mp3",
+  water_drip_echo: "./assets/audio/ambient/bathroom_drip.mp3",
+  quiet_office: "./assets/audio/ambient/night_rain.mp3",
+  dusty_silence: "./assets/audio/ambient/corridor_dread.mp3",
+  night_wind: "./assets/audio/ambient/rooftop_wind.mp3",
+  eerie_stillness: "./assets/audio/ambient/corridor_dread.mp3",
+  night_ambience: "./assets/audio/ambient/night_rain.mp3"
+});
+
+const SFX_ASSET_PATHS = Object.freeze({
+  jumpscare: "./assets/audio/sfx/jumpscare.mp3",
+  ghost_laugh_malay: "./assets/audio/sfx/ghost_laugh_malay.mp3",
+  distant_voice: "./assets/audio/sfx/ghost_laugh_malay.mp3",
+  knocking: "./assets/audio/sfx/knocking.mp3",
+  whisper: "./assets/audio/sfx/whisper.mp3",
+  footsteps: "./assets/audio/sfx/footsteps.mp3",
+  stinger: "./assets/audio/sfx/stinger.mp3",
+  door_creak: "./assets/audio/sfx/door_creak.mp3",
+  door_open: "./assets/audio/sfx/door_creak.mp3",
+  paper_rustle: "./assets/audio/sfx/paper_rustle.mp3",
+  key_jingle: "./assets/audio/sfx/key_jingle.mp3",
+  item_pickup: "./assets/audio/sfx/key_jingle.mp3",
+  unlock_latch: "./assets/audio/sfx/unlock_latch.mp3"
+});
+
 export class HorrorAtmosphereSystem {
   /**
    * @param {{ config: object, eventBus: import("../core/event-bus.js").EventBus, settingsManager: import("../core/settings-manager.js").SettingsManager, fearSystem: import("./fear-system.js").FearSystem, locationFoundation: import("../engine/location-foundation.js").LocationFoundation }} options
@@ -75,11 +102,14 @@ export class HorrorAtmosphereSystem {
     this._lastJumpscareAt = 0;
     this._gestureBound = false;
 
-    // Nod Web Audio berterusan & elemen Audio HTML5 untuk trek muzik latar asli
+    // Nod Web Audio berterusan & elemen Audio HTML5 untuk trek muzik, suasana & SFX sebenar
     this._ambientNodes = null;
+    this._ambientAudioEl = null;
+    this._ambientTrackPath = null;
     this._musicNodes = null;
     this._musicAudioEl = null;
     this._musicAudioContextKey = null;
+    this._activeSfxElements = new Set();
   }
 
   init() {
@@ -368,13 +398,60 @@ export class HorrorAtmosphereSystem {
   }
 
   _syncAmbientLoop() {
-    this._stopAmbientLoop();
-    if (!this._audioUnlocked || !this._audioContext || this._audioContext.state !== "running") return;
-    if (!this._activeAmbientProfile) return;
+    if (!this._audioUnlocked || !this._activeAmbientProfile) {
+      this._stopAmbientLoop();
+      return;
+    }
 
     const vol = this.getEffectiveVolume("ambient");
-    if (vol <= 0) return;
+    if (vol <= 0) {
+      this._stopAmbientLoop();
+      return;
+    }
 
+    const trackPath = AMBIENT_ASSET_PATHS[this._activeAmbientProfile] || null;
+    // Elak memulakan semula fail suasana yang sama jika sudah aktif
+    if (this._ambientAudioEl && this._ambientTrackPath === trackPath) {
+      this._ambientAudioEl.volume = Math.min(1, Math.max(0, vol * 0.42));
+      if (this._ambientAudioEl.paused) {
+        this._ambientAudioEl.play().catch(() => {});
+      }
+      return;
+    }
+
+    this._stopAmbientLoop();
+
+    if (trackPath && typeof Audio !== "undefined") {
+      try {
+        const audioEl = new Audio(trackPath);
+        audioEl.loop = true;
+        audioEl.preload = "auto";
+        audioEl.volume = Math.min(1, Math.max(0, vol * 0.42));
+        this._ambientAudioEl = audioEl;
+        this._ambientTrackPath = trackPath;
+
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if (this._ambientAudioEl === audioEl) {
+              this._ambientAudioEl = null;
+              this._ambientTrackPath = null;
+              this._startProceduralAmbientFallback(vol);
+            }
+          });
+        }
+        return;
+      } catch {
+        this._ambientAudioEl = null;
+        this._ambientTrackPath = null;
+      }
+    }
+
+    this._startProceduralAmbientFallback(vol);
+  }
+
+  _startProceduralAmbientFallback(vol) {
+    if (!this._audioContext || this._audioContext.state !== "running") return;
     const preset = AMBIENT_PRESETS[this._activeAmbientProfile] || AMBIENT_PRESETS.night_ambience;
     try {
       const ctx = this._audioContext;
@@ -404,6 +481,17 @@ export class HorrorAtmosphereSystem {
   }
 
   _stopAmbientLoop() {
+    if (this._ambientAudioEl) {
+      try {
+        this._ambientAudioEl.pause();
+        this._ambientAudioEl.currentTime = 0;
+      } catch {
+        // Abaikan jika elemen audio sudah dilepaskan
+      }
+      this._ambientAudioEl = null;
+      this._ambientTrackPath = null;
+    }
+
     if (!this._ambientNodes) return;
     try {
       this._ambientNodes.osc.stop();
@@ -541,24 +629,35 @@ export class HorrorAtmosphereSystem {
       this._syncMusicLoop();
     }
 
-    if (!this._audioContext || this._audioContext.state !== "running") return;
-
     const ambVol = this.getEffectiveVolume("ambient");
     if (ambVol <= 0) {
       this._stopAmbientLoop();
-    } else if (this._ambientNodes) {
+    } else if (this._ambientAudioEl) {
+      this._ambientAudioEl.volume = Math.min(1, Math.max(0, ambVol * 0.42));
+      if (this._ambientAudioEl.paused && this._audioUnlocked) {
+        this._ambientAudioEl.play().catch(() => {});
+      }
+    } else if (this._ambientNodes && this._audioContext && this._audioContext.state === "running") {
       this._ambientNodes.masterGain.gain.setTargetAtTime(
         this._ambientNodes.preset.baseGain * ambVol,
         this._audioContext.currentTime,
         0.12
       );
-    } else if (this._activeAmbientProfile) {
+    } else if (this._activeAmbientProfile && this._audioUnlocked) {
       this._syncAmbientLoop();
+    }
+
+    const sfxVol = this.getEffectiveVolume("sfx");
+    if (sfxVol <= 0) {
+      for (const el of this._activeSfxElements) {
+        try { el.pause(); } catch { /* ignore */ }
+      }
+      this._activeSfxElements.clear();
     }
   }
 
   /**
-   * Memainkan kesan bunyi seram & interaksi prosedural ringan (Web Audio API — bebas hak cipta)
+   * Memainkan kesan bunyi sebenar (.mp3) jika wujud atau sintesis prosedural Web Audio API
    * hanya selepas interaksi pengguna dan mematuhi volume, mute dan had pertindihan.
    * @param {string} cueName
    */
@@ -585,8 +684,56 @@ export class HorrorAtmosphereSystem {
     this._activeSfxCount += 1;
 
     const intensity = this._settingsManager.getSettings().display.horrorIntensity;
-    const gainScale = intensity === "reduced" ? volume * 0.14 : volume * 0.24;
+    const sfxPath = SFX_ASSET_PATHS[cueName] || null;
 
+    if (sfxPath && typeof Audio !== "undefined") {
+      try {
+        const el = new Audio(sfxPath);
+        const levelScale = intensity === "reduced" ? 0.55 : 0.88;
+        el.volume = Math.min(1, Math.max(0, volume * levelScale));
+        this._activeSfxElements.add(el);
+
+        const release = () => {
+          this._activeSfxElements.delete(el);
+          this._activeSfxCount = Math.max(0, this._activeSfxCount - 1);
+        };
+        el.addEventListener("ended", release, { once: true });
+        el.addEventListener("error", () => {
+          release();
+          this._synthesizeProceduralCue(cueName, intensity === "reduced" ? volume * 0.14 : volume * 0.24);
+        }, { once: true });
+
+        // Hadkan klip terlalu panjang (contoh: suara hantu/ketukan) supaya tidak bertindih melampau
+        const maxDurationMs = cueName === "ghost_laugh_malay" || cueName === "distant_voice"
+          ? 12000
+          : cueName === "knocking" || cueName === "footsteps"
+            ? 4200
+            : 6000;
+
+        if (typeof window !== "undefined") {
+          window.setTimeout(() => {
+            if (this._activeSfxElements.has(el)) {
+              try { el.pause(); } catch { /* ignore */ }
+              release();
+            }
+          }, maxDurationMs);
+        }
+
+        const p = el.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            release();
+            this._synthesizeProceduralCue(cueName, intensity === "reduced" ? volume * 0.14 : volume * 0.24);
+          });
+        }
+
+        return { played: true, cueName, volume, source: sfxPath };
+      } catch {
+        this._activeSfxCount = Math.max(0, this._activeSfxCount - 1);
+      }
+    }
+
+    const gainScale = intensity === "reduced" ? volume * 0.14 : volume * 0.24;
     this._synthesizeProceduralCue(cueName, gainScale);
 
     if (typeof window !== "undefined") {
@@ -597,7 +744,7 @@ export class HorrorAtmosphereSystem {
       this._activeSfxCount = Math.max(0, this._activeSfxCount - 1);
     }
 
-    return { played: true, cueName, volume };
+    return { played: true, cueName, volume, source: "procedural" };
   }
 
   /**

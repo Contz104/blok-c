@@ -14,7 +14,7 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
   - 6 Item Inventori (termasuk pratonton besar pada panel butiran item): `old_key.jpg`, `flashlight.jpg`, `notebook.jpg`, `old_photograph.jpg`, `cassette_recording.jpg`, `student_id.jpg`
 
 ### Milestone 03 & 04 — Audio 5 Kategori, Kesan Teks Berdarah & Jumpscare Terkawal
-- Menaik taraf `js/systems/horror-atmosphere.js` dengan 5 kategori audio bebas hak cipta termasuk **3 trek muzik latar asli boleh gelung lancar** dalam `assets/audio/music/` (`main_menu.wav`, `climax_rooftop.wav`, `ending_melancholy.wav`), 7 profil suasana lokasi berterusan, SFX interaksi automatik, SFX paranormal, serta SFX jumpscare + pengendalian selamat aset pilihan `assets/audio/sfx/jumpscare.mp3` yang mematuhi dasar *autoplay*, `Master`/`Music`/`SFX`/`Mute`.
+- Menaik taraf `js/systems/horror-atmosphere.js` dengan **18 fail audio sebenar** (3 trek muzik latar asli `.wav`, 5 fail suasana lokasi `.mp3`, 10 fail SFX seram, interaksi & jumpscare `.mp3` termasuk suara Melayu seram oleh `sweety's thoughts..` dan violin stinger oleh `Proxima NT`) serta menambah seksyen rasmi **Kredit Audio & Kesan Bunyi** pada skrin Kredit dan `README.md`.
 - Menambah sistem kesan teks seram mengikut huruf (`tremble`, `blood`, `blood_drip` dengan titisan darah animasi) dalam `DialogueEngine`, `DialogueUI`, dan `css/gameplay.css` bagi momen tegang/entiti terpilih dalam Chapter 01, 03, 04, 06, dan 07.
 - Menambah lapisan kemunculan mengejut terkawal (`#jumpscare-overlay` dalam `index.html` & `HorrorUI`) yang tercetus pada tindakan berisiko tertentu serta mematuhi sepenuhnya `Tahap Seram: Dikurangkan`, `Kesan Skrin: Mati`, dan `prefers-reduced-motion`.
 

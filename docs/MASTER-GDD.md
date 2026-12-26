@@ -1155,18 +1155,19 @@ Semua aset visual utama (100%) kini lengkap dalam format `.jpg` foto-realistik y
 - **Ikon & Pratonton 6 Item Inventori (`assets/images/items/`):**
   - Kesemua 6 item foto-realistik lengkap (`old_key.jpg`, `flashlight.jpg`, `notebook.jpg`, `old_photograph.jpg`, `cassette_recording.jpg`, `student_id.jpg`) dipaparkan pada senarai inventori dan pratonton besar panel butiran item bersama *fallback* `.svg`.
 
-## 21.2 Integrasi Audio 5 Kategori & Sokongan Jumpscare
+## 21.2 Integrasi Audio 5 Kategori, 18 Aset Audio Sebenar & Kredit Pencipta
 
-- Dilaksanakan dalam `js/systems/horror-atmosphere.js` menggunakan Web Audio API prosedural bebas hak cipta dengan pematuhan ketat dasar *autoplay* pelayar (hanya aktif selepas interaksi pertama pengguna) serta kawalan `Master Volume`, `Music Volume`, `SFX Volume`, dan `Mute`:
-  1. **Muzik Latar Terhad (3 Trek Asli `.wav` Bebas Hak Cipta dalam `assets/audio/music/`):**
-     - `main_menu.wav` (gelap D-minor, piano bergema & hujan malam — Menu Utama)
-     - `climax_rooftop.wav` (sub-bass tegang, degupan jantung perlahan & angin bumbung — Kemuncak Chapter 07)
-     - `ending_melancholy.wav` (piano minimal sayu E-minor — Skrin Pengakhiran)
-     - Kesunyian dan suasana lokasi terus digunakan semasa penerokaan biasa untuk membina ketegangan.
-  2. **Suasana Persekitaran Mengikut Lokasi:** 7 profil berterusan (`ceiling_fan_night`, `fluorescent_corridor`, `water_drip_echo`, `quiet_office`, `dusty_silence`, `night_wind`, `eerie_stillness`) tanpa memulakan semula profil yang sama secara berulang.
-  3. **SFX Interaksi:** `ui_click`, `door_open`, `door_close`, `door_creak`, `item_pickup`, `paper_rustle`, `key_jingle`, `unlock_latch`.
-  4. **SFX Paranormal:** `fluorescent_hum`, `knocking`, `footsteps`, `object_shift`, `whisper`, `distant_voice`, `wind_gust`, `stinger`.
-  5. **SFX Jumpscare & Laluan Fail Luaran:** Bunyi sintesis `jumpscare` terbina dalam serta laluan selamat `playAudioAssetSafely("./assets/audio/sfx/jumpscare.mp3", "sfx")` supaya fail audio jumpscare tersuai boleh diletakkan dalam `assets/audio/sfx/` tanpa mengubah kod enjin.
+- Dilaksanakan dalam `js/systems/horror-atmosphere.js` dengan pematuhan ketat dasar *autoplay* pelayar (hanya aktif selepas interaksi pertama pengguna) serta kawalan `Master Volume`, `Music Volume`, `SFX Volume`, dan `Mute`:
+  1. **Muzik Latar Terhad (`assets/audio/music/` — 3 Trek Asli `.wav`):** `main_menu.wav`, `climax_rooftop.wav`, `ending_melancholy.wav` oleh Starless Studio.
+  2. **Suasana Persekitaran (`assets/audio/ambient/` — 5 Fail `.mp3`):** `fluorescent_hum.mp3`, `corridor_dread.mp3`, `bathroom_drip.mp3`, `rooftop_wind.mp3`, `night_rain.mp3` (dipetakan kepada 7 lokasi dengan *fallback* Web Audio).
+  3. **SFX Interaksi (`assets/audio/sfx/`):** `door_creak.mp3`, `paper_rustle.mp3`, `key_jingle.mp3`, `unlock_latch.mp3` (+ `ui_click` prosedural).
+  4. **SFX Paranormal & Suara Seram (`assets/audio/sfx/`):** `knocking.mp3`, `whisper.mp3`, `footsteps.mp3`, `stinger.mp3` (oleh **Proxima NT**), `ghost_laugh_malay.mp3` (oleh **sweety's thoughts..**).
+  5. **SFX Jumpscare (`assets/audio/sfx/`):** `jumpscare.mp3` sebenar yang dimainkan automatik apabila `#jumpscare-overlay` tercetus.
+- **Kredit Pencipta Audio Rasmi (dipaparkan pada skrin Kredit & README):**
+  - **Starless Studio** — Muzik latar asli (`main_menu.wav`, `climax_rooftop.wav`, `ending_melancholy.wav`)
+  - **sweety's thoughts..** — *Ghost laughing sound horror sounds (Copyright-Free)* (`ghost_laugh_malay.mp3`)
+  - **Proxima NT** — *Horror/Dramatic Hit then Violin Stinger/Screech* (`stinger.mp3`)
+  - **Pencipta Audio Bebas Hak Cipta (Royalty-Free / CC0 — Pixabay, Freesound & Mixkit)** — Kesan bunyi jumpscare, ketukan pintu, bisikan, tapak kaki, pintu berkeriut, suasana hujan, angin bumbung, tandas, kertas, kunci & mangga.
 
 ## 21.3 Animasi Teks Seram Berdarah, Jumpscare & Aksesibiliti Mudah Alih
 

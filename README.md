@@ -39,7 +39,9 @@ blok-c/
 │   │   ├── characters/ (5 potret watak/entiti & visual jumpscare)
 │   │   └── items/ (6 ikon item inventori)
 │   ├── audio/
-│   │   └── music/ (main_menu.wav, climax_rooftop.wav, ending_melancholy.wav)
+│   │   ├── music/ (main_menu.wav, climax_rooftop.wav, ending_melancholy.wav)
+│   │   ├── ambient/ (5 fail suasana lokasi .mp3)
+│   │   └── sfx/ (10 fail SFX seram, interaksi & jumpscare .mp3)
 │   └── fonts/
 ├── css/
 │   ├── main.css
@@ -140,3 +142,7 @@ Kemudian buka `http://localhost:8000` di pelayar web anda.
 
 - **Studio:** Starless Studio
 - **Pencipta:** Contz
+- **Muzik Latar Asli:** Starless Studio (`main_menu.wav`, `climax_rooftop.wav`, `ending_melancholy.wav`)
+- **Audio Suara & Tawa Seram:** `sweety's thoughts..` (*Ghost laughing sound horror sounds — Copyright-Free*)
+- **Audio Violin Stinger & Hit:** `Proxima NT` (*Horror/Dramatic Hit then Violin Stinger/Screech*)
+- **SFX & Suasana Lokasi Tambahan:** Pencipta audio bebas hak cipta (Royalty-Free / CC0 — Pixabay, Freesound & Mixkit)
