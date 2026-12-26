@@ -14,7 +14,7 @@
 | :--- | :--- | :---: | :--- |
 | Phase 01 | Project Foundation | 5 / 5 | Completed |
 | Phase 02 | Main Menu & UI | 5 / 5 | Completed |
-| Phase 03 | Core Story Engine | 0 / 5 | Pending |
+| Phase 03 | Core Story Engine | 5 / 5 | Completed |
 | Phase 04 | Exploration System | 0 / 5 | Pending |
 | Phase 05 | Inventory & Evidence | 0 / 5 | Pending |
 | Phase 06 | Player & Horror Systems | 0 / 5 | Pending |
@@ -88,11 +88,11 @@
 
 **Objective:** Membina enjin dialog dan perkembangan cerita.
 
-- [ ] **MILESTONE 01 — Dialogue Engine:** Paparan dialog, nama karakter, teks dialog, text progression.
-- [ ] **MILESTONE 02 — Dialogue Choices:** Multiple-choice dialogue, pilihan pemain, respons berbeza, cegah klik berulang tidak sengaja.
-- [ ] **MILESTONE 03 — Story Flags:** Story flag manager, nilai boolean/data diperlukan, simpan state, kawal perkembangan cerita.
-- [ ] **MILESTONE 04 — Conditional Dialogue:** Conditional choices, dialog berdasarkan bukti, hubungan dan chapter.
-- [ ] **MILESTONE 05 — Chapter Progression:** Chapter manager, transisi chapter, simpan story progress, ujian flow cerita asas.
+- [x] **MILESTONE 01 — Dialogue Engine:** `js/engine/dialogue-engine.js` & `js/ui/dialogue-ui.js` — nama watak, teks dialog, naratif tanpa watak, paparan teks berperingkat mengikut `Kelajuan Teks`, butang `Teruskan`, sokongan pelbagai baris/scene, dan perlindungan anti-pertindihan.
+- [x] **MILESTONE 02 — Dialogue Choices:** Pilihan bercabang dengan kesan sebenar pada kepercayaan/keselamatan kawan, Story Flags, petunjuk kawan, isyarat paranormal, pilihan bersyarat, penyimpanan keputusan dalam `StateManager`, dan perlindungan anti-ulangan kesan (`appliedEffects`).
+- [x] **MILESTONE 03 — Story Flags:** `js/systems/story-flags.js` (10 flag teras berdokumentasi + sekatan ID bertindih) & `js/systems/relationship.js` (`friend_trust`, `friend_safety`, `friend_clues`, `friend_story_flags` dengan had `0–100`).
+- [x] **MILESTONE 04 — Conditional Dialogue:** `js/engine/condition-evaluator.js` menyokong Story Flags, chapter semasa, inventori, bukti & fallback bukti terlepas, Friend Trust, Friend Safety, keputusan terdahulu, lokasi dan gabungan `allOf`/`anyOf`/`not` (disahkan menggunakan pek ujian terasing `js/data/test-dialogues.json`).
+- [x] **MILESTONE 05 — Chapter Progression:** `js/engine/story-engine.js` & `js/data/chapters.json` mengurus 7 chapter (`LOCKED`, `ACTIVE`, `COMPLETED`), syarat pembukaan, sekatan melangkau chapter, pelbagai scene, paparan status 7 chapter, dan kesediaan integrasi Save System Phase 08.
 
 ---
 

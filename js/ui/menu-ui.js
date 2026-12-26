@@ -44,6 +44,7 @@ export class MenuUI {
     this._saveInspector = engine.getModule("saves");
     this._locations = engine.getModule("locations");
     this._story = engine.getModule("story");
+    this._storyEngine = engine.getModule("storyEngine");
   }
 
   init() {
@@ -169,7 +170,6 @@ export class MenuUI {
 
   _restoreSaveRecord(saveRecord) {
     this._stateManager.hydrateFromSave(saveRecord.data);
-    this._stateManager.setGameState(GAME_STATES.READY);
 
     this._eventBus.emit(EVENTS.SAVE_LOADED, {
       key: saveRecord.key,
@@ -178,14 +178,8 @@ export class MenuUI {
       locationId: saveRecord.locationId
     });
 
-    this._renderSessionSummary({
-      modeLabel: "Simpanan Dipulihkan",
-      playerName: saveRecord.playerName,
-      chapterId: saveRecord.chapterId,
-      locationId: saveRecord.locationId
-    });
-
-    this._navigation.navigateTo("session-ready");
+    this._navigation.navigateTo("gameplay");
+    this._storyEngine.resumeFromCurrentState();
   }
 
   _bindNewGameForm() {
@@ -227,46 +221,8 @@ export class MenuUI {
   }
 
   _startNewGameSession(playerName) {
-    const initialChapterId = this._config.gameplay.initialChapterId;
-    const initialLocationId = this._config.gameplay.initialLocationId;
-
-    this._stateManager.reset();
-    this._stateManager.setPlayerName(playerName);
-    this._story.setCurrentChapter(initialChapterId);
-    this._locations.setCurrentLocation(initialLocationId);
-    this._stateManager.setGameState(GAME_STATES.READY);
-
-    this._eventBus.emit(EVENTS.NEW_GAME_STARTED, {
-      playerName,
-      chapterId: initialChapterId,
-      locationId: initialLocationId
-    });
-
-    this._renderSessionSummary({
-      modeLabel: "Sesi Baharu Disiapkan",
-      playerName,
-      chapterId: initialChapterId,
-      locationId: initialLocationId
-    });
-
-    this._navigation.navigateTo("session-ready");
-  }
-
-  _renderSessionSummary({ modeLabel, playerName, chapterId, locationId }) {
-    const chapter = this._story.getChapter(chapterId);
-    const location = this._locations.getLocation(locationId);
-
-    this._setText("session-badge", modeLabel);
-    this._setText("session-player-name", playerName);
-    this._setText(
-      "session-chapter-name",
-      chapter ? `${chapter.code} — ${chapter.title}` : chapterId
-    );
-    this._setText("session-location-name", location ? location.name : locationId);
-    this._setText(
-      "session-location-desc",
-      location ? location.shortDescription : ""
-    );
+    this._navigation.navigateTo("gameplay");
+    this._storyEngine.startNewStory(playerName);
   }
 
   _showNewGameError(message) {

@@ -158,43 +158,127 @@
       </section>
 
       <!-- =================================================================
-           SKRIN 3: PENGESAHAN SESI SEDIA (BATAS JUJUR PHASE 02)
+           SKRIN 3: GAMEPLAY CERITA & DIALOG (PHASE 03 — PORTRAIT TEXT-ADVENTURE)
            ================================================================= -->
-      <section class="screen screen--panel" data-screen="session-ready" aria-labelledby="session-ready-heading" hidden>
-        <header class="panel-header">
-          <span id="session-badge" class="status-badge">Sesi Baharu Disiapkan</span>
-          <span class="panel-header__tag">BLOK C</span>
-        </header>
-
-        <div class="panel-body">
-          <h2 id="session-ready-heading" class="panel-title" tabindex="-1">Rekod Penyiasatan Sedia</h2>
-
-          <dl class="dossier-list">
-            <div class="dossier-list__row">
-              <dt>Nama Pelajar</dt>
-              <dd id="session-player-name">-</dd>
+      <section class="screen screen--gameplay" data-screen="gameplay" aria-labelledby="gameplay-chapter-title" hidden>
+        <header class="gameplay-hud" aria-label="Status Pemain">
+          <div class="hud-identity">
+            <div class="hud-portrait" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="11" r="5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M6.5 26.5C7.4 21.4 11.2 18.5 16 18.5C20.8 18.5 24.6 21.4 25.5 26.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
             </div>
-            <div class="dossier-list__row">
-              <dt>Babak Semasa</dt>
-              <dd id="session-chapter-name">-</dd>
+            <div class="hud-profile">
+              <div class="hud-name-row">
+                <span id="hud-player-name" class="hud-player-name">Pelajar</span>
+                <span id="hud-chapter-badge" class="hud-chapter-badge">CH 01</span>
+              </div>
+              <div class="hud-meters">
+                <div class="hud-meter" title="Tahap Kepercayaan Farid">
+                  <span class="hud-meter__label">Percaya</span>
+                  <span id="hud-trust-pips" class="hud-pips" aria-hidden="true"></span>
+                  <span id="hud-trust-value" class="hud-meter__num">50</span>
+                </div>
+                <div class="hud-meter" title="Tahap Keselamatan Farid">
+                  <span class="hud-meter__label">Selamat</span>
+                  <span id="hud-safety-pips" class="hud-pips" aria-hidden="true"></span>
+                  <span id="hud-safety-value" class="hud-meter__num">100</span>
+                </div>
+              </div>
             </div>
-            <div class="dossier-list__row">
-              <dt>Lokasi Permulaan</dt>
-              <dd id="session-location-name">-</dd>
-            </div>
-          </dl>
-
-          <p id="session-location-desc" class="dossier-quote"></p>
-
-          <div class="info-note">
-            <p>
-              State asas permainan telah berjaya dimulakan. Enjin dialog dan babak cerita penuh akan diaktifkan pada <strong>Phase 03 — Core Story Engine</strong>.
-            </p>
           </div>
 
+          <div class="hud-actions">
+            <button type="button" id="btn-gameplay-chapters" class="hud-action-btn">Babak</button>
+            <button type="button" id="btn-gameplay-settings" class="hud-action-btn">Tetapan</button>
+            <button type="button" id="btn-gameplay-menu" class="hud-action-btn">Menu</button>
+          </div>
+        </header>
+
+        <div class="hud-progress-track" aria-hidden="true">
+          <div id="hud-progress-fill" class="hud-progress-fill"></div>
+        </div>
+
+        <div class="gameplay-context">
+          <h2 id="gameplay-chapter-title" class="gameplay-chapter-title" tabindex="-1">CHAPTER 01 — THE DISTURBANCE</h2>
+          <span id="gameplay-location-name" class="gameplay-location-name">Dormitori</span>
+        </div>
+
+        <div class="dialogue-stage">
+          <div id="dialogue-history" class="dialogue-history" aria-label="Rekod Dialog Terdahulu"></div>
+
+          <article id="dialogue-current-card" class="dialogue-current-card" data-entry-type="narrative">
+            <div id="dialogue-speaker-row" class="dialogue-speaker-row" hidden>
+              <span id="dialogue-speaker" class="dialogue-speaker"></span>
+              <span id="dialogue-speaker-role" class="dialogue-speaker-role"></span>
+            </div>
+            <p id="dialogue-text" class="dialogue-text" aria-live="polite"></p>
+            <p id="dialogue-feedback" class="dialogue-feedback" role="status" aria-live="polite" hidden></p>
+          </article>
+
+          <div class="step-divider" aria-hidden="true">
+            <span class="step-divider__line"></span>
+            <span id="dialogue-step-number" class="step-divider__num">1</span>
+            <span class="step-divider__line"></span>
+          </div>
+
+          <div class="dialogue-actions">
+            <div id="dialogue-choices" class="dialogue-choices" role="group" aria-label="Pilihan Dialog" hidden></div>
+            <button type="button" id="btn-dialogue-continue" class="btn btn--primary btn-continue">
+              Teruskan
+            </button>
+          </div>
+
+          <section id="chapter-complete-panel" class="chapter-complete-panel" aria-labelledby="complete-panel-title" hidden>
+            <h3 id="complete-panel-title" class="chapter-complete-panel__title">CHAPTER 01 Selesai</h3>
+            <p id="complete-panel-desc" class="chapter-complete-panel__desc"></p>
+
+            <dl class="dossier-list">
+              <div class="dossier-list__row">
+                <dt>Kepercayaan Farid</dt>
+                <dd id="complete-trust-val">-</dd>
+              </div>
+              <div class="dossier-list__row">
+                <dt>Keselamatan Farid</dt>
+                <dd id="complete-safety-val">-</dd>
+              </div>
+              <div class="dossier-list__row">
+                <dt>Chapter Seterusnya</dt>
+                <dd id="complete-next-chapter">-</dd>
+              </div>
+            </dl>
+
+            <div class="panel-actions panel-actions--split">
+              <button type="button" id="btn-complete-chapters" class="btn btn--secondary">
+                Status 7 Chapter
+              </button>
+              <button type="button" id="btn-session-home" class="btn btn--primary" data-nav-home>
+                Menu Utama
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 3B: STATUS 7 CHAPTER
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="chapters-overview" aria-labelledby="chapters-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">PERKEMBANGAN</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="chapters-heading" class="panel-title" tabindex="-1">Perkembangan 7 Chapter</h2>
+          <p id="chapters-status-message" class="panel-status"></p>
+          <div id="chapters-list-container" class="chapters-list"></div>
           <div class="panel-actions">
-            <button type="button" id="btn-session-home" class="btn btn--primary" data-nav-home>
-              Kembali ke Menu Utama
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
             </button>
           </div>
         </div>

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Pek data ujian terasing untuk mengesahkan semua syarat Dialogue Engine, Conditional Dialogue dan anti-ulangan (tidak dicampur dengan cerita sebenar).",
+  "scenes": [
+    {
+      "id": "test_conditional_scene",
+      "chapterId": "chapter_01",
+      "locationId": "corridor",
+      "title": "Ujian Dialog Bersyarat",
+      "once": true,
+      "lines": [
+        {
+          "id": "t_flag_line",
+          "variants": [
+            {
+              "conditions": { "flags": { "discoveredOldRecords": true } },
+              "speaker": "friend",
+              "text": "Kau dah jumpa rekod pelajar yang kita cari tu?"
+            },
+            {
+              "speaker": "friend",
+              "text": "Kita masih belum tahu siapa pelajar yang pernah tinggal dekat sini."
+            }
+          ]
+        },
+        {
+          "id": "t_inventory_line",
+          "conditions": { "inventory": ["old_key"] },
+          "speaker": "protagonist",
+          "text": "Kunci lama ni masih ada dalam poket aku."
+        },
+        {
+          "id": "t_evidence_variant",
+          "variants": [
+            {
+              "conditions": { "evidence": ["ev_old_photo"] },
+              "speaker": "friend",
+              "text": "Gambar lama yang kau jumpa tu memang pelik."
+            },
+            {
+              "conditions": { "missingEvidence": ["ev_old_photo"] },
+              "speaker": "friend",
+              "text": "Sayang betul, kita masih belum jumpa apa-apa gambar pelajar lama."
+            }
+          ]
+        },
+        {
+          "id": "t_compound_line",
+          "conditions": {
+            "allOf": [
+              { "friendTrust": { "min": 70 } },
+              { "friendSafety": { "min": 60 } },
+              { "decisions": ["dec_test_checked"] },
+              { "chapter": { "minOrder": 2 } },
+              { "location": "warden_office" }
+            ]
+          },
+          "speaker": "friend",
+          "text": "Sebab aku percaya kau dan kita berdua masih selamat, aku nak tunjuk sesuatu dekat pejabat warden ni."
+        },
+        {
+          "id": "t_choice_anti_repeat",
+          "speaker": "friend",
+          "text": "Pilih tindakan ujian.",
+          "choices": [
+            {
+              "id": "tc_boost",
+              "decisionId": "dec_test_boost",
+              "text": "Sokong Farid",
+              "effects": {
+                "trustDelta": 15,
+                "setFlags": { "helpedFriend": true }
+              },
+              "endScene": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,28 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.3.0-development] — Phase 03: Core Story Engine (2026-12-26)
+
+### Milestone 05 — Chapter Progression & Integration Testing
+- Membina `js/engine/story-engine.js` bagi mengurus 7 chapter rasmi (`LOCKED`, `ACTIVE`, `COMPLETED`), syarat pembukaan berurutan, sekatan melangkau chapter, sokongan pelbagai scene, dan kesediaan serialisasi `storyProgress` untuk Save System Phase 08.
+- Melengkapkan `js/data/chapters.json` (schemaVersion 2) dengan `startingSceneId`, `sceneIds`, `requiredFlags`, dan `unlockConditions` bagi kesemua 7 chapter.
+- Menjalankan 8 ujian integrasi hujung ke hujung dalam Chrome Headless (8/8 lulus), semakan konsol Chrome & Edge (0 ralat), tangkapan skrin desktop & mudah alih (`0` *horizontal overflow*), dan audit Bahasa Melayu Malaysia.
+
+### Milestone 04 — Conditional Dialogue
+- Membina `js/engine/condition-evaluator.js` yang menilai syarat Story Flags, chapter semasa, status chapter, inventori, bukti (termasuk `missingEvidence` sebagai dialog alternatif), `friendTrust`, `friendSafety`, keputusan terdahulu, petunjuk kawan, lokasi, serta gabungan logik `allOf`/`anyOf`/`not`.
+- Menyediakan pek ujian terasing `js/data/test-dialogues.json` supaya data ujian tidak bercampur dengan cerita sebenar.
+
+### Milestone 03 — Story Flags & Friend Relationship System
+- Membina `js/systems/story-flags.js` dengan 10 definisi flag teras berdokumentasi dan perlindungan ID bertindih.
+- Membina `js/systems/relationship.js` bagi mengurus `friend_trust`, `friend_safety` (had 0–100), `friend_clues`, `friend_story_flags`, dan tahap status hubungan.
+
+### Milestone 01 & 02 — Dialogue Engine, Dialogue Choices & Portrait Gameplay UI
+- Membina `js/engine/dialogue-engine.js`, `js/ui/dialogue-ui.js`, dan `css/gameplay.css` gaya *portrait text-adventure* gelap asrama Malaysia (HUD atas, jalur kemajuan, teks berperingkat mengikut `Kelajuan Teks`, naratif tanpa watak, pilihan bercabang dengan perlindungan anti-ulangan kesan).
+- Menyediakan `js/data/characters.json` dan babak permulaan rasmi Chapter 01 dalam `js/data/dialogues.json` dengan Bahasa Melayu Malaysia semula jadi.
+- Menaik taraf versi konfigurasi kepada `0.3.0-development` dalam `js/core/config.js` dan mendaftarkan 9 modul teras dalam `js/engine/game-engine.js`.
+
+---
+
 ## [0.2.0-development] — Phase 02: Main Menu & UI (2026-12-26)
 
 ### Milestone 05 — Responsive UI & Final Testing

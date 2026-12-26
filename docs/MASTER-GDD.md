@@ -506,18 +506,25 @@ Bukti tertentu boleh diperlukan untuk membuka dialog, lokasi atau ending.
 
 Cerita dikawal melalui chapter, story flags dan event conditions.
 
-Contoh:
+Senarai Story Flags teras yang didokumentasikan dalam `js/systems/story-flags.js`:
 
-```js
-const storyFlags = {
-  helpedFriend: false,
-  trustedFriend: false,
-  discoveredOldRecords: false,
-  discoveredStudentIdentity: false,
-  discoveredEntityPast: false,
-  completedMainInvestigation: false
-};
-```
+- `helpedFriend` — Protagonis bersetuju membantu sahabat baik menyiasat gangguan di BLOK C.
+- `trustedFriend` — Protagonis mempercayai cerita sahabat tanpa meragui pengalamannya.
+- `doubtedFriend` — Protagonis pada awalnya menyangka gangguan hanyalah keletihan atau salah faham.
+- `checkedCorridorTogether` — Protagonis dan sahabat keluar memeriksa hujung koridor pada malam pertama.
+- `heardCorridorVoice` — Protagonis terdengar bisikan halus dari arah hujung koridor.
+- `firstEncounterTriggered` — Protagonis mengalami sendiri kejadian paranormal pertama di BLOK C.
+- `discoveredOldRecords` — Pemain menemui rekod pelajar lama di Pejabat Warden.
+- `discoveredStudentIdentity` — Pemain mengenal pasti identiti bekas pelajar yang pernah tinggal di BLOK C.
+- `discoveredEntityPast` — Pemain memahami sejarah sebenar dan punca roh bekas pelajar masih terikat di asrama.
+- `completedMainInvestigation` — Penyiasatan utama BLOK C telah lengkap dan sedia ke kemuncak cerita.
+
+Seni bina Core Story Engine (Phase 03):
+
+- **Dialogue Engine (`js/engine/dialogue-engine.js`) & Dialogue UI (`js/ui/dialogue-ui.js`):** Menyokong dialog watak, naratif tanpa nama watak, penggantian dinamik `{playerName}`, paparan teks berperingkat mengikut tetapan `Kelajuan Teks`, butang `Teruskan`, pilihan bercabang, serta perlindungan anti-pertindihan dan anti-ulangan kesan (`appliedEffects`, `completedScenes`).
+- **Conditional Dialogue (`js/engine/condition-evaluator.js`):** Menyokong syarat Story Flags, chapter semasa, status chapter, item inventori (`inventory`/`missingInventory`), bukti (`evidence`/`missingEvidence`), `friendTrust`, `friendSafety`, keputusan terdahulu (`decisions`), petunjuk/flag kawan, lokasi semasa, serta gabungan logik `allOf`, `anyOf` dan `not`.
+- **Chapter Progression (`js/engine/story-engine.js`):** Mengurus 7 chapter dengan status `LOCKED`, `ACTIVE` dan `COMPLETED`, menyekat pemain daripada melangkau chapter terkunci, menyokong pelbagai scene bagi setiap chapter, dan menyimpan keseluruhan perkembangan dalam `StateManager.storyProgress` (sedia untuk Save System Phase 08).
+- **Data Cerita vs Data Ujian:** Data rasmi disimpan dalam `js/data/characters.json`, `js/data/chapters.json` dan `js/data/dialogues.json`; data ujian bersyarat diasingkan dalam `js/data/test-dialogues.json`.
 
 Pastikan semua story flags mempunyai tujuan yang jelas.
 

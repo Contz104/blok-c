@@ -12,6 +12,7 @@ import { GameEngine } from "./engine/game-engine.js";
 import { NavigationController } from "./ui/navigation-controller.js";
 import { MenuUI } from "./ui/menu-ui.js";
 import { SettingsUI } from "./ui/settings-ui.js";
+import { DialogueUI } from "./ui/dialogue-ui.js";
 
 function showFatalError(errorRecord) {
   const banner = document.getElementById("app-boot-error");
@@ -43,6 +44,9 @@ async function bootstrap() {
   const settingsUI = new SettingsUI({ engine });
   settingsUI.init();
 
+  const dialogueUI = new DialogueUI({ engine, navigation });
+  dialogueUI.init();
+
   document.body.dataset.appReady = "true";
 
   if (GAME_CONFIG.environment.exposeDebugInterface) {
@@ -51,7 +55,8 @@ async function bootstrap() {
       config: GAME_CONFIG,
       navigation,
       menuUI,
-      settingsUI
+      settingsUI,
+      dialogueUI
     });
   }
 

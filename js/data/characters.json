@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "characters": [
+    {
+      "id": "protagonist",
+      "name": "Pelajar",
+      "roleLabel": "Protagonis",
+      "tone": "protagonist",
+      "isProtagonist": true
+    },
+    {
+      "id": "friend",
+      "name": "Farid",
+      "roleLabel": "Sahabat Baik",
+      "tone": "friend",
+      "isProtagonist": false
+    },
+    {
+      "id": "warden",
+      "name": "Cikgu Razak",
+      "roleLabel": "Warden Asrama",
+      "tone": "warden",
+      "isProtagonist": false
+    },
+    {
+      "id": "unknown_student",
+      "name": "Pelajar Tidak Dikenali",
+      "roleLabel": "Misteri",
+      "tone": "mystery",
+      "isProtagonist": false
+    },
+    {
+      "id": "entity",
+      "name": "Kelibat",
+      "roleLabel": "Entiti BLOK C",
+      "tone": "entity",
+      "isProtagonist": false
+    }
+  ]
+}

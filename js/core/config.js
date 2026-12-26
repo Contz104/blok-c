@@ -29,9 +29,9 @@ export const GAME_CONFIG = deepFreeze({
     name: "BLOK C",
     developer: "Starless Studio",
     creator: "Contz",
-    version: "0.2.0-development",
+    version: "0.3.0-development",
     tagline: "Some doors should remain closed.",
-    projectStatus: "Phase 02 — Main Menu & UI",
+    projectStatus: "Phase 03 — Core Story Engine",
     repositoryUrl: "https://github.com/Contz104/blok-c",
     liveUrl: "https://contz104.github.io/blok-c/"
   },
@@ -59,6 +59,11 @@ export const GAME_CONFIG = deepFreeze({
 
   displayOptions: {
     textSpeeds: ["slow", "normal", "fast"],
+    textSpeedMs: {
+      slow: 36,
+      normal: 20,
+      fast: 8
+    },
     horrorIntensities: ["reduced", "normal"]
   },
 
@@ -98,13 +103,15 @@ export const GAME_CONFIG = deepFreeze({
 
   environment: {
     mode: "development",
-    currentPhase: 2,
+    currentPhase: 3,
     targetVersion: "1.0.0",
     debugLogging: true,
     exposeDebugInterface: true,
     dataPaths: {
       locations: "./js/data/locations.json",
-      chapters: "./js/data/chapters.json"
+      chapters: "./js/data/chapters.json",
+      characters: "./js/data/characters.json",
+      dialogues: "./js/data/dialogues.json"
     }
   }
 });

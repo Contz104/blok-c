@@ -1,6 +1,538 @@
 /* ==========================================================================
-   BLOK C — Gameplay Interface Stylesheet
+   BLOK C — Gameplay & Dialogue Interface Stylesheet (Phase 03)
    Developer: Starless Studio | Creator: Contz
-   Disediakan pada Phase 01 / Milestone 01.
-   Gaya paparan gameplay akan dibangunkan pada Phase 03–06.
+   Susun atur Portrait Text-Adventure: HUD atas, jalur kemajuan, kolum naratif
+   dan senarai pilihan bercabang dalam suasana seram asrama Malaysia.
    ========================================================================== */
+
+.screen--gameplay {
+  background-color: var(--color-bg-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 2px solid var(--color-accent-red);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Top HUD Bar (Inspirasi Portrait Text-Adventure)
+   ========================================================================== */
+
+.gameplay-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 0.75rem;
+  background-color: rgba(8, 8, 12, 0.85);
+}
+
+.hud-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.hud-portrait {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-accent);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(168, 35, 43, 0.28), rgba(10, 10, 14, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.hud-portrait svg {
+  width: 30px;
+  height: 30px;
+}
+
+.hud-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.hud-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hud-player-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-chapter-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: #e2b8ba;
+  background-color: var(--color-accent-red-soft);
+  border: 1px solid var(--color-border-accent);
+  border-radius: 3px;
+  padding: 0.08rem 0.38rem;
+  white-space: nowrap;
+}
+
+.hud-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.hud-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hud-meter__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  width: 56px;
+}
+
+.hud-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.hud-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(224, 218, 208, 0.16);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.hud-pip--trust.hud-pip--filled {
+  background-color: #a8232b;
+  border-color: #d65159;
+}
+
+.hud-pip--safety.hud-pip--filled {
+  background-color: #3d7d6a;
+  border-color: #62ab94;
+}
+
+.hud-meter__num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.hud-action-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hud-action-btn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-accent);
+  background-color: rgba(120, 23, 29, 0.2);
+}
+
+/* Jalur Kemajuan Melintang Penuh */
+.hud-progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.hud-progress-fill {
+  height: 100%;
+  width: 8%;
+  background: linear-gradient(90deg, var(--color-accent-red) 0%, #c8323c 100%);
+  transition: width 320ms ease;
+}
+
+/* ==========================================================================
+   Konteks Lokasi & Kolum Bacaan Naratif / Dialog
+   ========================================================================== */
+
+.gameplay-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  background-color: rgba(12, 12, 16, 0.65);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.gameplay-chapter-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #c78b8e;
+}
+
+.gameplay-location-name {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.dialogue-stage {
+  padding: 1.15rem 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-height: 440px;
+}
+
+/* Sejarah Baris Dialog Sebelumnya */
+.dialogue-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-height: 175px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.dialogue-history:empty {
+  display: none;
+}
+
+.history-line {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.history-line--narrative {
+  font-style: italic;
+}
+
+.history-line--choice_echo {
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--color-accent-red);
+  color: #b78d90;
+}
+
+.history-line__speaker {
+  font-style: normal;
+  color: var(--color-text-secondary);
+}
+
+/* Kad Baris Dialog / Naratif Semasa */
+.dialogue-current-card {
+  padding: 1.15rem 1.15rem 1.25rem;
+  background-color: rgba(8, 8, 12, 0.76);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-accent-red);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.dialogue-current-card[data-entry-type="narrative"] {
+  border-left-color: var(--color-border-strong);
+  background-color: rgba(11, 10, 14, 0.65);
+}
+
+.dialogue-current-card[data-speaker-tone="warden"] {
+  border-left-color: #8f7443;
+}
+
+.dialogue-current-card[data-speaker-tone="entity"] {
+  border-left-color: #c8323c;
+  box-shadow: 0 0 22px rgba(120, 23, 29, 0.25);
+}
+
+.dialogue-speaker-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dialogue-speaker {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e7c5c7;
+}
+
+.dialogue-speaker-role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.dialogue-text {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--color-text-primary);
+  min-height: 3.4em;
+}
+
+.dialogue-current-card[data-entry-type="narrative"] .dialogue-text {
+  font-style: italic;
+  color: #d6cfc3;
+}
+
+.dialogue-feedback {
+  margin: 0.1rem 0 0;
+  padding: 0.45rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #e4c0c2;
+  background-color: rgba(120, 23, 29, 0.2);
+  border: 1px solid rgba(168, 35, 43, 0.35);
+  border-radius: 3px;
+}
+
+/* Pemisah Bernombor (Inspirasi Rujukan GUI) */
+.step-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.15rem 0;
+}
+
+.step-divider__line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border-subtle);
+}
+
+.step-divider__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+/* Senarai Pilihan Bercabang */
+.dialogue-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dialogue-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.choice-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  text-align: left;
+  background-color: rgba(11, 10, 15, 0.85);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.choice-btn:hover:not(:disabled) {
+  background-color: rgba(34, 20, 24, 0.92);
+  border-color: var(--color-border-accent);
+  border-left-color: var(--color-accent-red-bright);
+}
+
+.choice-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.choice-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.choice-btn__marker {
+  color: var(--color-accent-red-bright);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  flex-shrink: 0;
+}
+
+.choice-btn__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.choice-btn__text {
+  font-family: var(--font-story);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+}
+
+.choice-btn__hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.btn-continue {
+  width: 100%;
+}
+
+/* Kad Tamat Babak (Jujur Untuk Sempadan Phase 03) */
+.chapter-complete-panel {
+  padding: 1.25rem 1.15rem;
+  background-color: rgba(9, 9, 13, 0.85);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.chapter-complete-panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-text-primary);
+}
+
+.chapter-complete-panel__desc {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+/* Senarai 7 Chapter */
+.chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.chapter-card {
+  padding: 0.9rem 1rem;
+  background-color: rgba(8, 8, 12, 0.78);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.chapter-card--active {
+  border-left-color: var(--color-accent-red-bright);
+  border-color: var(--color-border-accent);
+}
+
+.chapter-card--completed {
+  border-left-color: #4f947f;
+}
+
+.chapter-card--locked {
+  opacity: 0.65;
+}
+
+.chapter-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.chapter-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  color: var(--color-text-primary);
+}
+
+.chapter-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.chapter-badge--active {
+  background-color: var(--color-accent-red-soft);
+  border: 1px solid var(--color-border-accent);
+  color: #f0c9cb;
+}
+
+.chapter-badge--completed {
+  background-color: rgba(61, 125, 106, 0.24);
+  border: 1px solid rgba(98, 171, 148, 0.55);
+  color: #bfe8db;
+}
+
+.chapter-badge--locked {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+}
+
+.chapter-card__summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.chapter-card__req {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}

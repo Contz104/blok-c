@@ -9,6 +9,7 @@
 
 import { GAME_CONFIG, getDefaultSettings } from "./config.js";
 import { EVENTS } from "./event-bus.js";
+import { createDefaultStoryFlags } from "../systems/story-flags.js";
 
 export const GAME_STATES = Object.freeze({
   BOOTING: "BOOTING",
@@ -34,13 +35,27 @@ function cloneValue(value) {
 }
 
 export function createInitialStoryFlags() {
+  return createDefaultStoryFlags();
+}
+
+export function createInitialStoryProgress() {
   return {
-    helpedFriend: false,
-    trustedFriend: false,
-    discoveredOldRecords: false,
-    discoveredStudentIdentity: false,
-    discoveredEntityPast: false,
-    completedMainInvestigation: false
+    chapterStates: {
+      chapter_01: "ACTIVE",
+      chapter_02: "LOCKED",
+      chapter_03: "LOCKED",
+      chapter_04: "LOCKED",
+      chapter_05: "LOCKED",
+      chapter_06: "LOCKED",
+      chapter_07: "LOCKED"
+    },
+    activeSceneId: null,
+    activeLineIndex: 0,
+    completedScenes: [],
+    decisionsMade: [],
+    appliedEffects: [],
+    knownInfo: [],
+    paranormalCues: []
   };
 }
 
@@ -61,6 +76,7 @@ export function createInitialState(config = GAME_CONFIG) {
     inventory: [],
     evidence: [],
     storyFlags: createInitialStoryFlags(),
+    storyProgress: createInitialStoryProgress(),
 
     friendRelationship: {
       friend_trust: limits.friendTrust.initial,
@@ -275,9 +291,93 @@ export class StateManager {
       );
     }
 
+    if (Array.isArray(updates.friend_clues)) {
+      this._state.friendRelationship.friend_clues = cloneValue(updates.friend_clues);
+    }
+
+    if (updates.friend_story_flags && typeof updates.friend_story_flags === "object") {
+      this._state.friendRelationship.friend_story_flags = cloneValue(updates.friend_story_flags);
+    }
+
     const current = cloneValue(this._state.friendRelationship);
     this._touch("friendRelationship", previous, current);
     return current;
+  }
+
+  updateStoryProgress(updates = {}) {
+    if (!updates || typeof updates !== "object") {
+      throw new TypeError("Data kemas kini storyProgress tidak sah.");
+    }
+
+    const previous = cloneValue(this._state.storyProgress);
+    this._state.storyProgress = {
+      ...this._state.storyProgress,
+      ...cloneValue(updates)
+    };
+    const current = cloneValue(this._state.storyProgress);
+    this._touch("storyProgress", previous, current);
+    return current;
+  }
+
+  setChapterState(chapterId, status) {
+    if (typeof chapterId !== "string" || chapterId.trim() === "") {
+      throw new TypeError("ID chapter mestilah rentetan teks yang sah.");
+    }
+    const previous = this._state.storyProgress.chapterStates[chapterId];
+    this._state.storyProgress.chapterStates[chapterId] = status;
+    this._touch(`storyProgress.chapterStates.${chapterId}`, previous, status);
+    return status;
+  }
+
+  recordDecision(decisionId) {
+    if (typeof decisionId !== "string" || decisionId.trim() === "") return false;
+    if (this._state.storyProgress.decisionsMade.includes(decisionId)) return false;
+    this._state.storyProgress.decisionsMade.push(decisionId);
+    this._touch("storyProgress.decisionsMade", null, decisionId);
+    return true;
+  }
+
+  hasDecision(decisionId) {
+    return this._state.storyProgress.decisionsMade.includes(decisionId);
+  }
+
+  markEffectApplied(effectKey) {
+    if (typeof effectKey !== "string" || effectKey.trim() === "") return false;
+    if (this._state.storyProgress.appliedEffects.includes(effectKey)) return false;
+    this._state.storyProgress.appliedEffects.push(effectKey);
+    this._touch("storyProgress.appliedEffects", null, effectKey);
+    return true;
+  }
+
+  hasEffectApplied(effectKey) {
+    return this._state.storyProgress.appliedEffects.includes(effectKey);
+  }
+
+  markSceneCompleted(sceneId) {
+    if (typeof sceneId !== "string" || sceneId.trim() === "") return false;
+    if (this._state.storyProgress.completedScenes.includes(sceneId)) return false;
+    this._state.storyProgress.completedScenes.push(sceneId);
+    this._touch("storyProgress.completedScenes", null, sceneId);
+    return true;
+  }
+
+  isSceneCompleted(sceneId) {
+    return this._state.storyProgress.completedScenes.includes(sceneId);
+  }
+
+  recordKnownInfo(infoId) {
+    if (typeof infoId !== "string" || infoId.trim() === "") return false;
+    if (this._state.storyProgress.knownInfo.includes(infoId)) return false;
+    this._state.storyProgress.knownInfo.push(infoId);
+    this._touch("storyProgress.knownInfo", null, infoId);
+    return true;
+  }
+
+  recordParanormalCue(cue) {
+    if (!cue || typeof cue !== "object") return false;
+    this._state.storyProgress.paranormalCues.push(cloneValue(cue));
+    this._touch("storyProgress.paranormalCues", null, cue);
+    return true;
   }
 
   updateSettings(nextSettings) {
@@ -325,6 +425,17 @@ export class StateManager {
 
     if (saveData.storyFlags && typeof saveData.storyFlags === "object") {
       base.storyFlags = { ...base.storyFlags, ...saveData.storyFlags };
+    }
+
+    if (saveData.storyProgress && typeof saveData.storyProgress === "object") {
+      base.storyProgress = {
+        ...base.storyProgress,
+        ...cloneValue(saveData.storyProgress),
+        chapterStates: {
+          ...base.storyProgress.chapterStates,
+          ...(saveData.storyProgress.chapterStates || {})
+        }
+      };
     }
 
     if (saveData.friendRelationship && typeof saveData.friendRelationship === "object") {

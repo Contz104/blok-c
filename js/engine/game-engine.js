@@ -14,8 +14,12 @@ import { ModuleRegistry } from "../core/module-registry.js";
 import { StateManager, GAME_STATES } from "../core/state-manager.js";
 import { SettingsManager } from "../core/settings-manager.js";
 import { SaveInspector } from "../core/save-inspector.js";
+import { StoryFlagsSystem } from "../systems/story-flags.js";
+import { RelationshipSystem } from "../systems/relationship.js";
 import { LocationFoundation } from "./location-foundation.js";
 import { StoryFoundation } from "./story-foundation.js";
+import { DialogueEngine } from "./dialogue-engine.js";
+import { StoryEngine } from "./story-engine.js";
 
 export class GameEngine {
   /**
@@ -92,11 +96,48 @@ export class GameEngine {
         stateManager
       });
 
+      const storyFlags = new StoryFlagsSystem({
+        stateManager
+      });
+
+      const relationship = new RelationshipSystem({
+        config: this._config,
+        stateManager,
+        eventBus: this._eventBus
+      });
+
+      const dialogueEngine = new DialogueEngine({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager,
+        storyFlags,
+        relationship,
+        storyFoundation
+      });
+
+      const storyEngine = new StoryEngine({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager,
+        storyFoundation,
+        locationFoundation,
+        dialogueEngine,
+        storyFlags
+      });
+
       this._registry.register("state", stateManager);
       this._registry.register("settings", settingsManager, { dependencies: ["state"] });
       this._registry.register("saves", saveInspector, { dependencies: ["state"] });
+      this._registry.register("flags", storyFlags, { dependencies: ["state"] });
+      this._registry.register("relationship", relationship, { dependencies: ["state"] });
       this._registry.register("locations", locationFoundation, { dependencies: ["state"] });
       this._registry.register("story", storyFoundation, { dependencies: ["state"] });
+      this._registry.register("dialogue", dialogueEngine, {
+        dependencies: ["state", "flags", "relationship", "story"]
+      });
+      this._registry.register("storyEngine", storyEngine, {
+        dependencies: ["state", "flags", "locations", "story", "dialogue"]
+      });
 
       // 3. Mulakan semua modul mengikut urutan kebergantungan
       this._initializedModules = await this._registry.initializeAll({
