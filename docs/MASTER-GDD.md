@@ -1137,3 +1137,36 @@ Sistem pengakhiran (`js/systems/ending-system.js` & `js/data/endings.json`) meni
 - **Koleksi Pengakhiran (`blok_c_endings`):** Merekodkan pengakhiran utama (`0/4` hingga `4/4`), pengakhiran rahsia (`0/1` hingga `1/1`), tarikh pembukaan, bilangan kali dicapai, dan statistik terakhir untuk semakan semula melalui skrin `Koleksi Pengakhiran`.
 - **Keputusan Pengujian Phase 08:** 5/5 kumpulan ujian Chrome Headless lulus (`passed: true`, 0 ralat), termasuk muat semula halaman (`location.reload()`), penutupan & pembukaan semula pelayar (profil Chrome berasingan), kesemua 5 pengakhiran melalui playthrough penuh 7 chapter, semakan Edge (`EDGE_BOOT_OK=True`), 0 *horizontal overflow* desktop & mudah alih, dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
 - **Had Diketahui (v1.0.0 LocalStorage):** Simpanan terikat pada pelayar dan peranti setempat (tiada penyegerakan awan berbayar). Aset seni latar penuh dan audio rakaman sebenar dijadualkan dalam Phase 09.
+
+---
+
+# 21. PHASE 09 — AUDIO, VISUAL, ANIMASI & AKSESIBILITI
+
+## 21.1 Inventori Aset Visual Rasmi (Jumlah 21 Aset Aktif — ~736 KB Keseluruhan)
+
+Semua aset dicipta secara asli untuk BLOK C tanpa pelanggaran hak cipta, tanpa tera air (*watermark*), dan tanpa bergantung pada API berbayar:
+
+- **Latar Menu Utama (`assets/images/backgrounds/`):**
+  - `main_menu.jpg` (aset janaan AI asli pintu masuk asrama sekolah Malaysia waktu malam berhujan bersama tingkap nako dan lampu pendarfluor — 700 KB) dengan *fallback* vektor `main_menu.svg`.
+- **Latar 7 Lokasi Permainan (`assets/images/locations/`):**
+  - Ilustrasi vektor SVG asli beridentiti asrama Malaysia (`dormitory.svg`, `corridor.svg`, `bathroom.svg`, `warden_office.svg`, `old_storeroom.svg`, `rooftop.svg`, `locked_room.svg`) dipautkan melalui `visualRef` dalam `js/data/locations.json` dan dipaparkan dalam mod dialog serta penerokaan dengan `loading="lazy"` dan *fallback* selamat.
+- **Potret Watak & Kemunculan Entiti (`assets/images/characters/`):**
+  - `protagonist.svg`, `friend.svg`, `warden.svg`, `unknown_student.svg`, `entity.svg`, dan `entity_jumpscare.svg` dipautkan melalui `portraitRef` / `jumpscareRef` dalam `js/data/characters.json`.
+- **Ikon 6 Item Inventori (`assets/images/items/`):**
+  - `old_key.svg`, `flashlight.svg`, `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg` dipautkan melalui `iconRef` dalam `js/data/items.json` dan dipaparkan pada skrin `Beg & Barang`.
+- **Nota Penjanaan Aset:** Semasa Phase 09, pelayan penjanaan imej (`gemini-nano-banana-3`) berjaya menjana `main_menu.jpg` sebelum memulangkan ralat kapasiti `HTTP 503 UNAVAILABLE` bagi lokasi selebihnya; oleh itu kesemua 7 lokasi, 6 potret watak/entiti dan 6 ikon item dibina sebagai ilustrasi SVG asli yang ringan dan tajam pada semua resolusi, serta sedia menerima penggantian raster `.webp`/`.jpg` pada bila-bila masa melalui medan `visualRef`/`portraitRef`/`iconRef`.
+
+## 21.2 Integrasi Audio 5 Kategori & Sokongan Jumpscare
+
+- Dilaksanakan dalam `js/systems/horror-atmosphere.js` menggunakan Web Audio API prosedural bebas hak cipta dengan pematuhan ketat dasar *autoplay* pelayar (hanya aktif selepas interaksi pertama pengguna) serta kawalan `Master Volume`, `Music Volume`, `SFX Volume`, dan `Mute`:
+  1. **Muzik Latar Terhad:** Pad ambien gelap hanya pada Menu Utama (`menu`), kemuncak Chapter 07 (`climax`), dan skrin Pengakhiran (`ending`), membiarkan kesunyian membina ketegangan semasa penerokaan.
+  2. **Suasana Persekitaran Mengikut Lokasi:** 7 profil berterusan (`ceiling_fan_night`, `fluorescent_corridor`, `water_drip_echo`, `quiet_office`, `dusty_silence`, `night_wind`, `eerie_stillness`) tanpa memulakan semula profil yang sama secara berulang.
+  3. **SFX Interaksi:** `ui_click`, `door_open`, `door_close`, `door_creak`, `item_pickup`, `paper_rustle`, `key_jingle`, `unlock_latch`.
+  4. **SFX Paranormal:** `fluorescent_hum`, `knocking`, `footsteps`, `object_shift`, `whisper`, `distant_voice`, `wind_gust`, `stinger`.
+  5. **SFX Jumpscare & Laluan Fail Luaran:** Bunyi sintesis `jumpscare` terbina dalam serta laluan selamat `playAudioAssetSafely("./assets/audio/sfx/jumpscare.mp3", "sfx")` supaya fail audio jumpscare tersuai boleh diletakkan dalam `assets/audio/sfx/` tanpa mengubah kod enjin.
+
+## 21.3 Animasi Teks Seram Berdarah, Jumpscare & Aksesibiliti Mudah Alih
+
+- **Kesan Teks Seram Mengikut Huruf (`textEffect`):** Menyokong `tremble` (getaran panik per huruf), `blood` (merah darah bercahaya), dan `blood_drip` (huruf bergetar merah darah dengan titisan darah animasi) pada momen terpilih dalam Chapter 01, 03, 04, 06, dan 07.
+- **Lapisan Jumpscare Terkawal (`#jumpscare-overlay`):** Muncul secara singkat (`~720ms`) dan hilang automatik tanpa menyekat kawalan apabila pemain mengambil risiko tertentu (contoh: menghampiri entiti secara dekat di Chapter 03 atau menyiasat peristiwa entiti/cermin tandas).
+- **Aksesibiliti & Prestasi:** Mod `Tahap Seram: Dikurangkan`, `Kesan Skrin: Mati`, dan `prefers-reduced-motion: reduce` melumpuhkan getaran huruf, titisan darah, kilatan jumpscare, serta gegaran skrin secara automatik sambil mengekalkan keterbacaan penuh. Disahkan `0` *horizontal overflow* merentasi 4 saiz skrin (Desktop `1280x900`, Tablet `768x1024`, Portrait `375x812`, Landscape `812x375`).

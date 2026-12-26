@@ -45,10 +45,18 @@ export class HorrorUI {
     });
 
     btnInvestigate?.addEventListener("click", () => {
+      const activeBefore = this._events.getActiveEvent();
       const res = this._events.investigateActiveEvent();
       if (res.ok) {
         this._hideEventCard();
         this._showResolutionText(res.text);
+        if (activeBefore && (activeBefore.id === "evt_corridor_entity_glimpse" || activeBefore.id === "evt_bathroom_mirror_shadow")) {
+          this._atmosphere?.triggerJumpscare({
+            caption: activeBefore.id === "evt_bathroom_mirror_shadow"
+              ? "ADA SESUATU DI BELAKANG KAU."
+              : "DIA BERDIRI TEPAT DI DEPAN KAU."
+          });
+        }
       }
       this.syncStatusBar();
     });
@@ -76,6 +84,10 @@ export class HorrorUI {
     this._eventBus.on(EVENTS.PARANORMAL_EVENT_RESOLVED, () => {
       this._hideEventCard();
       this.syncStatusBar();
+    });
+
+    this._eventBus.on(EVENTS.JUMPSCARE_TRIGGERED, (payload) => {
+      this.showJumpscareOverlay(payload);
     });
 
     this._eventBus.on(EVENTS.SCREEN_CHANGED, ({ to }) => {
@@ -160,5 +172,37 @@ export class HorrorUI {
     if (textEl) textEl.textContent = text;
     if (feedEl) feedEl.hidden = true;
     if (docViewer) docViewer.hidden = true;
+  }
+
+  /**
+   * Memaparkan lapisan kemunculan mengejut (jumpscare) yang terkawal dan hilang automatik
+   * tanpa menghalang interaksi selepas tempoh singkat tamat.
+   * @param {{ imageRef?: string, caption?: string, durationMs?: number, reducedMode?: boolean }} payload
+   */
+  showJumpscareOverlay(payload = {}) {
+    const overlay = document.getElementById("jumpscare-overlay");
+    const img = document.getElementById("jumpscare-image");
+    const caption = document.getElementById("jumpscare-caption");
+    if (!overlay) return;
+
+    if (img && payload.imageRef) {
+      img.src = payload.imageRef;
+    }
+    if (caption) {
+      caption.textContent = payload.caption || "";
+    }
+
+    overlay.classList.toggle("jumpscare-overlay--reduced", Boolean(payload.reducedMode));
+    overlay.hidden = false;
+
+    if (this._jumpscareTimer) {
+      window.clearTimeout(this._jumpscareTimer);
+    }
+
+    const duration = Number(payload.durationMs) || 720;
+    this._jumpscareTimer = window.setTimeout(() => {
+      overlay.hidden = true;
+      this._jumpscareTimer = null;
+    }, duration);
   }
 }

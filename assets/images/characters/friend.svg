@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Potret Farid — Sahabat Baik">
+  <defs>
+    <radialGradient id="fBg" cx="46%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#1c2426"/>
+      <stop offset="100%" stop-color="#07080b"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#fBg)"/>
+  <!-- Bahu t-shirt asrama -->
+  <path d="M38 240 C44 185 75 166 120 166 C165 166 196 185 202 240 Z" fill="#1e242b" stroke="#3c4652" stroke-width="2"/>
+  <rect x="107" y="139" width="26" height="30" rx="9" fill="#7c6659"/>
+  <!-- Wajah agak pucat & letih -->
+  <ellipse cx="120" cy="107" rx="35" ry="44" fill="#927b6d"/>
+  <path d="M122 63 C142 63 155 83 155 107 C155 131 142 151 122 151 Z" fill="#0d0e13" opacity="0.38"/>
+  <!-- Rambut sedikit kusut -->
+  <path d="M84 103 C82 67 98 50 121 51 C146 52 159 70 156 104 C150 86 138 78 122 80 C103 82 93 84 84 103 Z" fill="#16161b"/>
+  <!-- Lingkaran gelap bawah mata (kurang tidur kerana gangguan) -->
+  <path d="M97 110 Q105 114 112 110" stroke="#473a3d" stroke-width="2" fill="none" opacity="0.65"/>
+  <path d="M128 110 Q135 114 143 110" stroke="#473a3d" stroke-width="2" fill="none" opacity="0.65"/>
+  <!-- Kening cemas -->
+  <path d="M96 96 Q105 91 114 95" stroke="#18161a" stroke-width="2.4" fill="none"/>
+  <path d="M126 95 Q135 91 144 96" stroke="#18161a" stroke-width="2.4" fill="none"/>
+  <circle cx="105" cy="104" r="3.4" fill="#121116"/>
+  <circle cx="135" cy="104" r="3.4" fill="#121116"/>
+  <path d="M111 130 Q120 126 129 130" stroke="#523b34" stroke-width="2" fill="none"/>
+  <rect width="240" height="240" fill="none" stroke="#4c7a6c" stroke-width="4" opacity="0.5"/>
+</svg>

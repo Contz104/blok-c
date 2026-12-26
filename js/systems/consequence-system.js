@@ -247,6 +247,11 @@ export class ConsequenceSystem {
       this._horrorAtmosphere.playAudioCue(effects.audioCue);
     }
 
+    if (effects.jumpscare && this._horrorAtmosphere) {
+      const cfg = typeof effects.jumpscare === "object" ? effects.jumpscare : {};
+      this._horrorAtmosphere.triggerJumpscare(cfg);
+    }
+
     if (effects.addItem && this._inventorySystem) {
       const itemsToAdd = Array.isArray(effects.addItem) ? effects.addItem : [effects.addItem];
       for (const itemSpec of itemsToAdd) {

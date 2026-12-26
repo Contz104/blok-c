@@ -104,6 +104,23 @@ export class InventoryUI {
       btn.className = `inv-item-btn${selected && selected.id === item.id ? " inv-item-btn--selected" : ""}`;
       btn.dataset.itemId = item.id;
 
+      const thumb = document.createElement("span");
+      thumb.className = "inv-item-thumb";
+      if (item.iconRef) {
+        const img = document.createElement("img");
+        img.src = item.iconRef;
+        img.alt = "";
+        img.loading = "lazy";
+        img.className = "inv-item-thumb__img";
+        img.onerror = () => {
+          img.remove();
+          thumb.textContent = "\u25C8";
+        };
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = "\u25C8";
+      }
+
       const left = document.createElement("span");
       left.className = "inv-item-btn__main";
 
@@ -121,7 +138,7 @@ export class InventoryUI {
       statePill.className = "mini-badge";
       statePill.textContent = item.usedCount > 0 ? "Digunakan" : "Sedia";
 
-      btn.append(left, statePill);
+      btn.append(thumb, left, statePill);
       btn.addEventListener("click", () => {
         this._inventory.selectItem(item.id);
         this._clearFeedback();

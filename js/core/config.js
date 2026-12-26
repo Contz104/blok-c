@@ -29,9 +29,9 @@ export const GAME_CONFIG = deepFreeze({
     name: "BLOK C",
     developer: "Starless Studio",
     creator: "Contz",
-    version: "0.8.0-development",
+    version: "0.9.0-development",
     tagline: "Some doors should remain closed.",
-    projectStatus: "Phase 08 — Ending & Save Systems",
+    projectStatus: "Phase 09 — Audio & Visual Polish",
     repositoryUrl: "https://github.com/Contz104/blok-c",
     liveUrl: "https://contz104.github.io/blok-c/"
   },
@@ -115,7 +115,7 @@ export const GAME_CONFIG = deepFreeze({
 
   environment: {
     mode: "development",
-    currentPhase: 8,
+    currentPhase: 9,
     targetVersion: "1.0.0",
     debugLogging: true,
     exposeDebugInterface: true,

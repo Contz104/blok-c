@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Bumbung Asrama BLOK C Waktu Malam">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#040407"/>
+      <stop offset="55%" stop-color="#0e0d14"/>
+      <stop offset="100%" stop-color="#1b1116"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#7c1b23" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#nightSky)"/>
+  <!-- Awan gelap bergulung tanpa bintang -->
+  <ellipse cx="320" cy="145" rx="370" ry="72" fill="#15141d" opacity="0.72"/>
+  <ellipse cx="890" cy="120" rx="390" ry="82" fill="#121119" opacity="0.78"/>
+  <!-- Siluet pepohonan & padang sekolah jauh di bawah -->
+  <path d="M0 445 Q110 410 210 438 T440 432 T680 440 T950 426 T1200 442 L1200 500 L0 500 Z" fill="#09090d"/>
+  <!-- Pagar konkrit & palang besi tepi bumbung -->
+  <rect x="0" y="455" width="1200" height="55" fill="#15151c" stroke="#2c2b36" stroke-width="2"/>
+  <line x1="0" y1="422" x2="1200" y2="422" stroke="#31313d" stroke-width="4"/>
+  <!-- Lantai simen bumbung basah -->
+  <rect x="0" y="510" width="1200" height="165" fill="#0d0d12"/>
+  <ellipse cx="640" cy="595" rx="220" ry="26" fill="#1c1820" opacity="0.7"/>
+  <!-- Tangki Air Utama berkarat (kanan) -->
+  <rect x="780" y="215" width="265" height="225" rx="8" fill="#1a1a21" stroke="#34333f" stroke-width="4"/>
+  <line x1="780" y1="275" x2="1045" y2="275" stroke="#2c2b35" stroke-width="3"/>
+  <line x1="780" y1="345" x2="1045" y2="345" stroke="#2c2b35" stroke-width="3"/>
+  <!-- Kaki besi tangki air -->
+  <g stroke="#292832" stroke-width="10">
+    <line x1="810" y1="440" x2="810" y2="535"/>
+    <line x1="1015" y1="440" x2="1015" y2="535"/>
+  </g>
+  <!-- Tangga besi sisi tangki air (tempat ukiran H.S.) -->
+  <g stroke="#454450" stroke-width="4">
+    <line x1="752" y1="225" x2="752" y2="530"/>
+    <line x1="774" y1="225" x2="774" y2="530"/>
+    <path d="M752 260h22M752 300h22M752 340h22M752 380h22M752 420h22M752 460h22M752 500h22"/>
+  </g>
+  <!-- Rumah tangga pintu besi bumbung (kiri) -->
+  <rect x="75" y="265" width="215" height="245" fill="#14141a" stroke="#2b2a34" stroke-width="3"/>
+  <rect x="135" y="335" width="95" height="175" fill="#09090d" stroke="#363440" stroke-width="3"/>
+  <circle cx="152" cy="312" r="5" fill="#a8232b" opacity="0.8"/>
+  <rect width="1200" height="675" fill="url(#haze)"/>
+</svg>

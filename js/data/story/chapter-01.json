@@ -406,6 +406,7 @@
         {
           "id": "d2_n3",
           "type": "narrative",
+          "textEffect": "blood",
           "effects": {
             "setFlags": { "heardCorridorVoice": true },
             "fearDelta": 10,
@@ -467,6 +468,7 @@
         {
           "id": "r1_n2",
           "type": "narrative",
+          "textEffect": "blood",
           "effects": {
             "setFlags": { "heardCorridorVoice": true },
             "fearDelta": 10,

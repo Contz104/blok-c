@@ -6,14 +6,14 @@
 
 - **Developer:** Starless Studio
 - **Creator:** Contz
-- **Versi Semasa:** `0.8.0-development`
+- **Versi Semasa:** `0.9.0-development`
 - **Genre:** Malaysian Supernatural Horror / Horror Exploration
 - **Platform:** Pelayar Web (Desktop & Mudah Alih — gaya susun atur *portrait text-adventure*)
 - **Teknologi:** HTML5, CSS3, Vanilla JavaScript (ES Modules), JSON, LocalStorage
 - **Hosting:** GitHub Pages — [https://contz104.github.io/blok-c/](https://contz104.github.io/blok-c/)
 - **Bahasa Utama:** Bahasa Melayu Malaysia (merujuk standard DBP / PRPM)
 - **GitHub:** [https://github.com/Contz104/blok-c](https://github.com/Contz104/blok-c)
-- **Status Semasa:** Phase 08 — Ending & Save Systems (**Selesai: Milestone 01–05 — Sistem Simpanan Penuh & Multi-Ending**)
+- **Status Semasa:** Phase 09 — Audio & Visual Polish (**Selesai: Milestone 01–05 — Seni Latar, Watak, Item, Audio & Kesan Seram**)
 
 ---
 
@@ -25,7 +25,7 @@ Terokai kawasan asrama, kumpulkan petunjuk serta barang kesan, bongkar sejarah s
 
 ---
 
-## Struktur Projek Semasa (Phase 08)
+## Struktur Projek Semasa (Phase 09)
 
 ```text
 blok-c/
@@ -34,7 +34,11 @@ blok-c/
 ├── .gitignore
 ├── assets/
 │   ├── images/
-│   ├── audio/
+│   │   ├── backgrounds/ (main_menu.jpg, main_menu.svg)
+│   │   ├── locations/ (7 latar lokasi asrama Malaysia)
+│   │   ├── characters/ (5 potret watak/entiti & visual jumpscare)
+│   │   └── items/ (6 ikon item inventori)
+│   ├── audio/ (sokongan fail audio luaran pilihan + Web Audio prosedural)
 │   └── fonts/
 ├── css/
 │   ├── main.css

@@ -60,6 +60,7 @@
           "id": "c6_entity_voice",
           "speaker": "entity",
           "mood": "tense",
+          "textEffect": "blood_drip",
           "effects": {
             "fearDelta": 12,
             "visualEffect": "flicker",

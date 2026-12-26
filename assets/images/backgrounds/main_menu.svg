@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Pintu Masuk Asrama Lama BLOK C Waktu Malam">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050508"/>
+      <stop offset="55%" stop-color="#0e0c11"/>
+      <stop offset="100%" stop-color="#171115"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#dce7e2" stop-opacity="0.28"/>
+      <stop offset="35%" stop-color="#7c1a21" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1c22"/>
+      <stop offset="100%" stop-color="#0c0c10"/>
+    </linearGradient>
+    <linearGradient id="wetFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121218"/>
+      <stop offset="100%" stop-color="#060608"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <!-- Awan gelap malam hujan -->
+  <ellipse cx="260" cy="110" rx="310" ry="70" fill="#141319" opacity="0.65"/>
+  <ellipse cx="910" cy="95" rx="340" ry="80" fill="#121117" opacity="0.7"/>
+  <!-- Bangunan Asrama BLOK C -->
+  <rect x="110" y="135" width="980" height="405" fill="url(#wallGrad)" stroke="#292831" stroke-width="2"/>
+  <rect x="95" y="122" width="1010" height="22" fill="#131318" stroke="#2d2b35" stroke-width="2"/>
+  <!-- Tingkap Nako (Louvre Windows) Tingkat 2 -->
+  <g fill="#09090d" stroke="#2b2a33" stroke-width="2">
+    <rect x="165" y="175" width="145" height="90"/>
+    <rect x="365" y="175" width="145" height="90"/>
+    <rect x="690" y="175" width="145" height="90"/>
+    <rect x="890" y="175" width="145" height="90"/>
+  </g>
+  <!-- Bilah tingkap nako -->
+  <g stroke="#24232c" stroke-width="1.5" opacity="0.85">
+    <path d="M168 193h139M168 210h139M168 227h139M168 244h139M368 193h139M368 210h139M368 227h139M368 244h139M693 193h139M693 210h139M693 227h139M693 244h139M893 193h139M893 210h139M893 227h139M893 244h139"/>
+  </g>
+  <!-- Satu tingkap tingkat 2 samar gelap kemerahan -->
+  <rect x="369" y="179" width="137" height="82" fill="#4f1217" opacity="0.22"/>
+  <!-- Koridor & Gerbang Masuk Tengah -->
+  <rect x="520" y="275" width="160" height="265" fill="#050507" stroke="#2f2d37" stroke-width="3"/>
+  <rect x="536" y="290" width="128" height="250" fill="#08080b"/>
+  <!-- Lampu pendarfluor malap di siling koridor -->
+  <rect x="562" y="298" width="76" height="6" rx="2" fill="#d9e5df" opacity="0.85"/>
+  <rect x="110" y="275" width="980" height="12" fill="#16161c"/>
+  <!-- Tiang koridor konkrit asrama Malaysia -->
+  <g fill="#18181f" stroke="#2b2a34" stroke-width="2">
+    <rect x="145" y="287" width="32" height="253"/>
+    <rect x="340" y="287" width="32" height="253"/>
+    <rect x="828" y="287" width="32" height="253"/>
+    <rect x="1023" y="287" width="32" height="253"/>
+  </g>
+  <!-- Pagar koridor tingkat 1 -->
+  <rect x="177" y="425" width="343" height="10" fill="#1f1e26"/>
+  <rect x="680" y="425" width="343" height="10" fill="#1f1e26"/>
+  <!-- Laluan simen basah -->
+  <polygon points="0,540 1200,540 1200,675 0,675" fill="url(#wetFloor)"/>
+  <polygon points="480,540 720,540 830,675 370,675" fill="#15141b" opacity="0.72"/>
+  <!-- Pantulan lampu atas simen basah -->
+  <ellipse cx="600" cy="605" rx="95" ry="26" fill="#cad8d2" opacity="0.08"/>
+  <ellipse cx="600" cy="625" rx="145" ry="32" fill="#8b1b23" opacity="0.1"/>
+  <!-- Cahaya aura lampu -->
+  <rect width="1200" height="675" fill="url(#lampGlow)"/>
+  <!-- Garis hujan halus -->
+  <g stroke="#9fb0b6" stroke-width="1" opacity="0.1">
+    <line x1="120" y1="40" x2="105" y2="120"/><line x1="290" y1="80" x2="275" y2="165"/>
+    <line x1="480" y1="30" x2="465" y2="115"/><line x1="760" y1="60" x2="745" y2="145"/>
+    <line x1="940" y1="25" x2="925" y2="105"/><line x1="1090" y1="90" x2="1075" y2="180"/>
+  </g>
+</svg>

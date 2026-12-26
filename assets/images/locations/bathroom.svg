@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Tandas Asrama BLOK C Waktu Malam">
+  <defs>
+    <linearGradient id="tileWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101316"/>
+      <stop offset="100%" stop-color="#090b0d"/>
+    </linearGradient>
+    <radialGradient id="mirrorFog" cx="38%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#b6c7cc" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#tileWall)"/>
+  <!-- Grid jubin dinding tandas asrama -->
+  <g stroke="#1c2126" stroke-width="1" opacity="0.75">
+    <path d="M0 120h1200M0 200h1200M0 280h1200M0 360h1200M0 440h1200M120 0v520M240 0v520M360 0v520M480 0v520M600 0v520M720 0v520M840 0v520M960 0v520M1080 0v520"/>
+  </g>
+  <!-- Lantai basah -->
+  <rect x="0" y="515" width="1200" height="160" fill="#0b0d10"/>
+  <!-- Cermin panjang sinki (kiri) -->
+  <rect x="95" y="135" width="540" height="225" fill="#171e22" stroke="#303840" stroke-width="5"/>
+  <rect x="108" y="148" width="514" height="199" fill="#1d262b" opacity="0.65"/>
+  <!-- Kesan wap & bintik karat pada cermin -->
+  <ellipse cx="470" cy="248" rx="75" ry="52" fill="#9fb2b8" opacity="0.14"/>
+  <!-- Kesan tapak tangan samar pada wap cermin -->
+  <g fill="#0e1418" opacity="0.38">
+    <ellipse cx="472" cy="260" rx="16" ry="20"/>
+    <rect x="454" y="226" width="5" height="22" rx="2"/>
+    <rect x="464" y="218" width="5" height="26" rx="2"/>
+    <rect x="474" y="220" width="5" height="25" rx="2"/>
+    <rect x="484" y="228" width="5" height="22" rx="2"/>
+  </g>
+  <!-- Sinki konkrit & paip menitis -->
+  <rect x="85" y="405" width="560" height="58" fill="#1c2025" stroke="#31373e" stroke-width="3"/>
+  <path d="M210 405 v-26 h18 v12" stroke="#535c64" stroke-width="6" fill="none"/>
+  <path d="M495 405 v-26 h18 v12" stroke="#535c64" stroke-width="6" fill="none"/>
+  <circle cx="513" cy="400" r="3" fill="#89a8b2" opacity="0.8"/>
+  <!-- Pintu kubikel tandas receding ke sudut gelap kanan -->
+  <rect x="740" y="135" width="145" height="380" fill="#141317" stroke="#2b2931" stroke-width="3"/>
+  <rect x="900" y="135" width="145" height="380" fill="#0c0b0f" stroke="#222028" stroke-width="3"/>
+  <rect x="1055" y="135" width="145" height="380" fill="#050507"/>
+  <!-- Lampu rosak di kanan -->
+  <rect x="275" y="28" width="170" height="8" rx="3" fill="#cfe0df" opacity="0.72"/>
+  <rect x="860" y="28" width="150" height="8" rx="3" fill="#23252a"/>
+  <rect width="1200" height="675" fill="url(#mirrorFog)"/>
+</svg>

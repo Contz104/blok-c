@@ -171,6 +171,8 @@ export class ExplorationUI {
     const atmoEl = document.getElementById("explore-location-atmo");
     const headerLocEl = document.getElementById("gameplay-location-name");
     const prevBtn = document.getElementById("btn-explore-prev-location");
+    const locVisualWrap = document.getElementById("explore-location-visual");
+    const locVisualImg = document.getElementById("explore-location-img");
 
     if (stage) stage.dataset.locationMood = loc.moodPreset || "default";
     if (nameEl) nameEl.textContent = loc.name;
@@ -179,6 +181,17 @@ export class ExplorationUI {
     if (atmoEl) atmoEl.textContent = loc.atmosphereDescription || "";
     if (headerLocEl) headerLocEl.textContent = loc.name;
     if (prevBtn) prevBtn.hidden = !this._exploration.canGoBack();
+
+    if (locVisualWrap && locVisualImg) {
+      if (loc.visualRef) {
+        locVisualImg.src = loc.visualRef;
+        locVisualImg.alt = `Latar lokasi ${loc.name}`;
+        locVisualWrap.hidden = false;
+        locVisualImg.onerror = () => { locVisualWrap.hidden = true; };
+      } else {
+        locVisualWrap.hidden = true;
+      }
+    }
 
     this._renderObjects(loc.id);
     this._renderNavigationOptions(loc.id);

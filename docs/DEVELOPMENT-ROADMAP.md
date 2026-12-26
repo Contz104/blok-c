@@ -20,7 +20,7 @@
 | Phase 06 | Player & Horror Systems | 5 / 5 | Completed |
 | Phase 07 | Main Story Content | 5 / 5 | Completed |
 | Phase 08 | Ending & Save Systems | 5 / 5 | Completed |
-| Phase 09 | Audio & Visual Polish | 0 / 5 | Pending |
+| Phase 09 | Audio & Visual Polish | 5 / 5 | Completed |
 | Phase 10 | Testing & Release | 0 / 5 | Pending |
 
 ---
@@ -165,13 +165,13 @@
 
 ## PHASE 09 — AUDIO & VISUAL POLISH
 
-**Objective:** Menambah kandungan audio, visual dan penambahbaikan pengalaman.
+**Objective:** Menambah kandungan seni latar, watak, item, integrasi audio 5 kategori, animasi teks seram berdarah, jumpscare terkawal serta penggilapan mudah alih dan aksesibiliti.
 
-- [ ] **MILESTONE 01 — Background Art:** Visual latar lokasi utama (Dormitory, Corridor, Bathroom, Warden Office, Old Storeroom, Rooftop, Secret Location).
-- [ ] **MILESTONE 02 — Character & Item Art:** Visual karakter (jika diperlukan), ikon item & visual bukti dengan lesen sah/percuma.
-- [ ] **MILESTONE 03 — Audio Integration:** Ambient audio, SFX, music, kawalan audio & ujian kebenaran browser.
-- [ ] **MILESTONE 04 — Animation & Atmosphere Polish:** Animasi transisi, penambahbaikan kesan seram, dialog & maklum balas interaksi.
-- [ ] **MILESTONE 05 — Mobile & Accessibility Polish:** Ujian semua saiz skrin, kawalan audio, visual accessibility, keterbacaan teks & prestasi.
+- [x] **MILESTONE 01 — Background Art:** Latar pintu masuk asrama Malaysia asli `assets/images/backgrounds/main_menu.jpg` (+ `main_menu.svg` fallback) serta 7 ilustrasi latar lokasi SVG asli (`dormitory`, `corridor`, `bathroom`, `warden_office`, `old_storeroom`, `rooftop`, `locked_room`) dipautkan kepada `locations.json`, Menu Utama, Dialog dan Penerokaan.
+- [x] **MILESTONE 02 — Character & Item Art:** 5 potret watak/entiti (`protagonist`, `friend`, `warden`, `unknown_student`, `entity`), visual kemunculan mengejut (`entity_jumpscare.svg`), dan 6 ikon item inventori (`old_key`, `flashlight`, `notebook`, `old_photograph`, `cassette_recording`, `student_id`) dipautkan terus kepada ID data sebenar dengan fallback selamat.
+- [x] **MILESTONE 03 — Audio Integration:** Pengemaskinian penuh `js/systems/horror-atmosphere.js` bagi 5 kategori audio (muzik latar terhad, 7 profil suasana lokasi berterusan, SFX interaksi, SFX paranormal, dan SFX jumpscare + sokongan fail pilihan `assets/audio/sfx/jumpscare.mp3`) yang mematuhi *autoplay*, Master/Music/SFX/Mute dan pengendalian aset hilang.
+- [x] **MILESTONE 04 — Animation & Atmosphere Polish:** Kesan teks seram mengikut huruf (`tremble`, `blood`, `blood_drip` dengan titisan darah animasi), lapisan jumpscare terkawal (`#jumpscare-overlay` auto-hilang tanpa menyekat interaksi), serta pematuhan penuh `Reduced`/`Normal`, `Screen Effects`, `Screen Shake`, dan `prefers-reduced-motion`.
+- [x] **MILESTONE 05 — Mobile & Accessibility Polish:** Pengujian penuh Chrome Headless (4/4 kumpulan lulus, 21 URL aset HTTP 200, jumlah aset ~736 KB, 0 *horizontal overflow* merentas Desktop `1280x900`, Tablet `768x1024`, Portrait `375x812`, Landscape `812x375`), semakan visual tangkapan skrin, Microsoft Edge (`EDGE_BOOT_OK=True`), dan `BM_AUDIT_CLEAN`.
 
 ---
 

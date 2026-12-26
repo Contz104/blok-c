@@ -177,6 +177,19 @@
   .status-pills {
     gap: 0.35rem 0.65rem;
   }
+
+  .scene-visual-banner {
+    height: 98px;
+  }
+
+  .scene-visual-banner--explore {
+    height: 112px;
+  }
+
+  .dialogue-speaker-portrait {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 /* Skrin Sangat Kecil (320px - 359px) */

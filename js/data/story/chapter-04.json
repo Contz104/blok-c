@@ -52,6 +52,7 @@
           "id": "c4_choice_1",
           "speaker": "friend",
           "mood": "tense",
+          "textEffect": "tremble",
           "text": "Jangan buka tingkap tu! {playerName}... kalau kau ada jumpa apa-apa pasal pelajar tahun 2009 tu, beritahu aku sekarang. Kita kena tahu siapa dia sebelum sesuatu buruk jadi dekat kita!",
           "choices": [
             {

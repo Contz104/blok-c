@@ -53,6 +53,7 @@ export const EVENTS = Object.freeze({
   PARANORMAL_EVENT_TRIGGERED: "horror:event:triggered",
   PARANORMAL_EVENT_RESOLVED: "horror:event:resolved",
   ATMOSPHERE_CHANGED: "horror:atmosphere:changed",
+  JUMPSCARE_TRIGGERED: "horror:jumpscare:triggered",
   SETTINGS_LOADED: "settings:loaded",
   SETTINGS_CHANGED: "settings:changed",
   SETTINGS_RESET: "settings:reset",

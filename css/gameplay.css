@@ -1471,3 +1471,236 @@
 .ending-gallery-card--locked {
   opacity: 0.78;
 }
+
+/* ==========================================================================
+   Phase 09 — Visual Lokasi, Potret Watak, Ikon Item, Teks Berdarah & Jumpscare
+   ========================================================================== */
+
+.hud-portrait__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.scene-visual-banner {
+  position: relative;
+  width: 100%;
+  height: 122px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  background-color: #09090d;
+  flex-shrink: 0;
+}
+
+.scene-visual-banner--explore {
+  height: 138px;
+  margin-bottom: 0.35rem;
+}
+
+.scene-visual-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.86) contrast(1.06);
+  transition: opacity 0.25s ease;
+}
+
+.scene-visual-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 9, 0.14) 0%, rgba(6, 6, 9, 0.72) 100%);
+  pointer-events: none;
+}
+
+.dialogue-speaker-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+}
+
+.dialogue-speaker-portrait {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--color-border-accent);
+  background-color: #0a0a0e;
+  flex-shrink: 0;
+}
+
+.dialogue-speaker-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.inv-item-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: rgba(16, 16, 22, 0.9);
+  border: 1px solid var(--color-border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-accent-red-bright);
+}
+
+.inv-item-thumb__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Kesan Teks Bergetar & Merah Berdarah (Inspirasi Rujukan Video Pemain) */
+.hx-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hx-char {
+  display: inline-block;
+  position: relative;
+  animation: hx-tremble 0.26s infinite steps(2, end);
+  animation-delay: var(--hx-delay, 0ms);
+  will-change: transform;
+}
+
+.hx-text--tremble {
+  color: #f0e4df;
+  letter-spacing: 0.015em;
+}
+
+.hx-text--blood,
+.hx-text--blood_drip {
+  color: #e62e38;
+  text-shadow:
+    0 0 10px rgba(186, 22, 32, 0.55),
+    0 2px 3px rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+}
+
+.hx-char--drip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 82%;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 50% 50% 60% 60%;
+  background: linear-gradient(180deg, #b8141e 0%, #ef2b37 100%);
+  opacity: 0;
+  pointer-events: none;
+  animation: hx-blood-drip 1.9s infinite ease-in;
+  animation-delay: var(--hx-delay, 0ms);
+}
+
+@keyframes hx-tremble {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1px, 1px); }
+  50% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, -0.5px); }
+  100% { transform: translate(0.5px, 1px); }
+}
+
+@keyframes hx-blood-drip {
+  0% { transform: translateY(0) scaleY(0.6); opacity: 0; }
+  18% { opacity: 0.92; }
+  78% { transform: translateY(11px) scaleY(1.25); opacity: 0.8; }
+  100% { transform: translateY(16px) scaleY(0.7); opacity: 0; }
+}
+
+/* Hormati Tahap Seram Dikurangkan, Kesan Skrin Dimatikan & Reduced Motion */
+html[data-horror-intensity="reduced"] .hx-char,
+html[data-screen-effects="off"] .hx-char,
+html[data-horror-intensity="reduced"] .hx-char--drip::after,
+html[data-screen-effects="off"] .hx-char--drip::after {
+  animation: none !important;
+  transform: none !important;
+}
+
+html[data-horror-intensity="reduced"] .hx-char--drip::after,
+html[data-screen-effects="off"] .hx-char--drip::after {
+  display: none;
+}
+
+/* Lapisan Jumpscare Terkawal */
+.jumpscare-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(circle at center, rgba(64, 6, 12, 0.92) 0%, rgba(2, 2, 4, 0.98) 76%);
+  pointer-events: none;
+  animation: jumpscare-flash 0.72s ease-out forwards;
+}
+
+.jumpscare-overlay[hidden] {
+  display: none !important;
+}
+
+.jumpscare-overlay__img {
+  width: min(82vw, 420px);
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  filter: contrast(1.2) drop-shadow(0 0 36px rgba(186, 20, 32, 0.72));
+  animation: jumpscare-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+}
+
+.jumpscare-overlay__caption {
+  margin: 0;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: #ff3842;
+  text-shadow: 0 0 18px rgba(210, 24, 34, 0.85);
+}
+
+.jumpscare-overlay--reduced {
+  animation: none;
+  background: rgba(6, 4, 7, 0.86);
+}
+
+.jumpscare-overlay--reduced .jumpscare-overlay__img {
+  animation: none;
+  opacity: 0.65;
+  filter: contrast(0.95);
+}
+
+@keyframes jumpscare-flash {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 0.96; }
+  100% { opacity: 0; }
+}
+
+@keyframes jumpscare-pop {
+  0% { transform: scale(0.84); }
+  35% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-char,
+  .hx-char--drip::after,
+  .jumpscare-overlay,
+  .jumpscare-overlay__img {
+    animation: none !important;
+  }
+}

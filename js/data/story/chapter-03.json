@@ -46,6 +46,7 @@
           "id": "c3_unk1",
           "speaker": "unknown_student",
           "mood": "tense",
+          "textEffect": "blood_drip",
           "text": "\"...pintu bawah tu... jangan tutup lagi...\""
         },
         {
@@ -63,6 +64,9 @@
                 "focusDelta": -4,
                 "visualEffect": "shake",
                 "audioCue": "whisper",
+                "jumpscare": {
+                  "caption": "JANGAN TUTUP PINTU ITU."
+                },
                 "addJournalNote": {
                   "id": "note_ch03_unknown_student",
                   "title": "Kelibat Pelajar Baju Asrama Lama",
@@ -184,6 +188,7 @@
           "id": "c3_react_call_farid",
           "speaker": "friend",
           "mood": "tense",
+          "textEffect": "tremble",
           "text": "Ya Allah, {playerName}! Itu dialah yang aku nampak malam dulu! Kau nampak tak dia tunjuk ke arah tangga bawah sebelum hilang tadi?",
           "nextLineId": "c3_aftermath_bridge"
         },

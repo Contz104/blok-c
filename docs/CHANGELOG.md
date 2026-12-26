@@ -4,6 +4,22 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.9.0-development] — Phase 09: Audio & Visual Polish (2026-12-27)
+
+### Milestone 01 & 02 — Background Art, Character Portraits & Item Icons
+- Mengintegrasikan latar pintu masuk asrama sekolah Malaysia asli (`assets/images/backgrounds/main_menu.jpg` dengan *fallback* `main_menu.svg`) pada Menu Utama serta 7 ilustrasi lokasi SVG asli (`dormitory.svg`, `corridor.svg`, `bathroom.svg`, `warden_office.svg`, `old_storeroom.svg`, `rooftop.svg`, `locked_room.svg`) yang dipaparkan dalam mod dialog dan penerokaan (`loading="lazy"`).
+- Mencipta dan memautkan 5 potret watak/entiti (`protagonist.svg`, `friend.svg`, `warden.svg`, `unknown_student.svg`, `entity.svg`), visual kemunculan mengejut (`entity_jumpscare.svg`), serta 6 ikon item inventori (`old_key.svg`, `flashlight.svg`, `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg`) kepada `characters.json`, `items.json`, `DialogueUI`, dan `InventoryUI`.
+
+### Milestone 03 & 04 — Audio 5 Kategori, Kesan Teks Berdarah & Jumpscare Terkawal
+- Menaik taraf `js/systems/horror-atmosphere.js` dengan 5 kategori audio Web Audio API bebas hak cipta (muzik latar terhad bagi Menu/Kemuncak/Pengakhiran, 7 profil suasana lokasi berterusan, SFX interaksi automatik, SFX paranormal, serta SFX jumpscare + pengendalian selamat aset pilihan `assets/audio/sfx/jumpscare.mp3`) yang mematuhi dasar *autoplay*, `Master`/`Music`/`SFX`/`Mute`.
+- Menambah sistem kesan teks seram mengikut huruf (`tremble`, `blood`, `blood_drip` dengan titisan darah animasi) dalam `DialogueEngine`, `DialogueUI`, dan `css/gameplay.css` bagi momen tegang/entiti terpilih dalam Chapter 01, 03, 04, 06, dan 07.
+- Menambah lapisan kemunculan mengejut terkawal (`#jumpscare-overlay` dalam `index.html` & `HorrorUI`) yang tercetus pada tindakan berisiko tertentu serta mematuhi sepenuhnya `Tahap Seram: Dikurangkan`, `Kesan Skrin: Mati`, dan `prefers-reduced-motion`.
+
+### Milestone 05 — Mobile, Accessibility & Verification
+- Mengemas kini versi kepada `0.9.0-development` (Phase 09) dan menjalankan 4/4 kumpulan ujian Chrome Headless (`passed: true`, 0 ralat, 21 aset HTTP 200, jumlah aset ~736 KB, `0` *horizontal overflow* merentas Desktop `1280x900`, Tablet `768x1024`, Portrait `375x812`, Landscape `812x375`), semakan visual tangkapan skrin, Microsoft Edge (`EDGE_BOOT_OK=True`), serta audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+
+---
+
 ## [0.8.0-development] — Phase 08: Ending & Save Systems (2026-12-27)
 
 ### Milestone 01–03 — Save Architecture, Autosave, Manual Save, Load & Continue

@@ -55,6 +55,7 @@
         },
         {
           "id": "c7_entity_dialogue",
+          "textEffect": "blood",
           "variants": [
             {
               "conditions": {
@@ -289,6 +290,7 @@
         },
         {
           "id": "c7a_entity",
+          "textEffect": "blood_drip",
           "variants": [
             {
               "conditions": { "flags": { "discoveredEntityPast": true } },

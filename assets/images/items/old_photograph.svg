@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Gambar Lama 2009">
+  <rect width="96" height="96" rx="10" fill="#101015" stroke="#2f2a30" stroke-width="2"/>
+  <rect x="16" y="20" width="64" height="56" rx="2" fill="#cfc5b2" stroke="#6f6556" stroke-width="2"/>
+  <rect x="22" y="26" width="52" height="36" fill="#292623"/>
+  <!-- Barisan siluet gambar kelas -->
+  <g fill="#4d4842">
+    <circle cx="32" cy="40" r="4"/><circle cx="44" cy="40" r="4"/><circle cx="56" cy="40" r="4"/><circle cx="66" cy="40" r="4"/>
+    <rect x="28" y="45" width="8" height="14"/><rect x="40" y="45" width="8" height="14"/>
+    <rect x="52" y="45" width="8" height="14"/><rect x="62" y="45" width="8" height="14"/>
+  </g>
+  <!-- Bulatan dakwat gelap/merah pada pelajar belakang -->
+  <circle cx="56" cy="42" r="9" fill="none" stroke="#a8232b" stroke-width="2.5"/>
+</svg>

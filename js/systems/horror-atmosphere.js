@@ -1,11 +1,15 @@
 /**
- * BLOK C — Sistem Suasana Seram Visual & Audio (Phase 06 / Milestone 04)
+ * BLOK C — Sistem Suasana Seram Visual, Audio 5 Kategori & Jumpscare Terkawal (Phase 06 & Phase 09)
  * Developer: Starless Studio
  * Creator: Contz
  *
- * Mengawal kesan visual terkawal (flicker, vignette pulse, subtle distortion, fade dim,
- * screen shake) serta audio suasana & SFX yang mematuhi sekatan autoplay pelayar,
- * kawalan volume/mute, tahap seram (Reduced/Normal), dan pengendalian fail hilang dengan selamat.
+ * Mengawal:
+ * - Kesan visual seram terkawal (flicker, vignette pulse, distortion, shake, fade dim, jumpscare).
+ * - Audio 5 kategori (Muzik Latar terhad, Suasana Persekitaran mengikut lokasi, SFX Interaksi,
+ *   SFX Paranormal & Jumpscare) berasaskan Web Audio API prosedural bebas hak cipta,
+ *   serta sokongan automatik aset audio luaran pilihan (cth: assets/audio/sfx/jumpscare.mp3).
+ * - Pematuhan penuh dasar autoplay pelayar, kawalan Master/Music/SFX/Mute,
+ *   Tahap Seram (Reduced/Normal), dan prefers-reduced-motion.
  */
 
 import { EVENTS } from "../core/event-bus.js";
@@ -26,6 +30,23 @@ const EFFECT_DURATIONS_MS = Object.freeze({
   fade_dim: 900
 });
 
+const AMBIENT_PRESETS = Object.freeze({
+  ceiling_fan_night: { freq: 58, lfoRate: 1.6, lfoDepth: 0.008, baseGain: 0.032 },
+  fluorescent_corridor: { freq: 112, lfoRate: 0.45, lfoDepth: 0.005, baseGain: 0.024 },
+  water_drip_echo: { freq: 82, lfoRate: 0.8, lfoDepth: 0.007, baseGain: 0.026 },
+  quiet_office: { freq: 68, lfoRate: 0.25, lfoDepth: 0.004, baseGain: 0.02 },
+  dusty_silence: { freq: 52, lfoRate: 0.3, lfoDepth: 0.005, baseGain: 0.025 },
+  night_wind: { freq: 94, lfoRate: 0.22, lfoDepth: 0.012, baseGain: 0.036 },
+  eerie_stillness: { freq: 46, lfoRate: 0.18, lfoDepth: 0.006, baseGain: 0.034 },
+  night_ambience: { freq: 62, lfoRate: 0.35, lfoDepth: 0.006, baseGain: 0.024 }
+});
+
+const MUSIC_PRESETS = Object.freeze({
+  menu: { freqs: [73.42, 110.0, 130.81], baseGain: 0.026 },      // D2-A2-C3 (gelap & tenang)
+  climax: { freqs: [65.41, 98.0, 123.47], baseGain: 0.03 },      // C2-G2-B2 (tegang)
+  ending: { freqs: [82.41, 123.47, 146.83], baseGain: 0.024 }    // E2-B2-D3 (sayu)
+});
+
 export class HorrorAtmosphereSystem {
   /**
    * @param {{ config: object, eventBus: import("../core/event-bus.js").EventBus, settingsManager: import("../core/settings-manager.js").SettingsManager, fearSystem: import("./fear-system.js").FearSystem, locationFoundation: import("../engine/location-foundation.js").LocationFoundation }} options
@@ -41,10 +62,16 @@ export class HorrorAtmosphereSystem {
     this._audioUnlocked = false;
     this._activeSfxCount = 0;
     this._activeAmbientProfile = null;
+    this._activeMusicContext = "none";
     this._fxTimers = new Map();
     this._lastVisualEffect = null;
     this._lastAudioCue = null;
+    this._lastJumpscareAt = 0;
     this._gestureBound = false;
+
+    // Nod Web Audio berterusan bagi Suasana Lokasi & Muzik Latar terhad
+    this._ambientNodes = null;
+    this._musicNodes = null;
   }
 
   init() {
@@ -67,11 +94,55 @@ export class HorrorAtmosphereSystem {
   }
 
   _bindEvents() {
-    this._eventBus.on(EVENTS.SETTINGS_CHANGED, () => this.syncAtmosphere());
+    this._eventBus.on(EVENTS.SETTINGS_CHANGED, () => {
+      this.syncAtmosphere();
+      this._updateContinuousAudioVolumes();
+    });
+
     this._eventBus.on(EVENTS.FEAR_LEVEL_CHANGED, () => this.syncAtmosphere());
-    this._eventBus.on(EVENTS.LOCATION_ENTERED, ({ locationId }) => {
+
+    this._eventBus.on(EVENTS.LOCATION_ENTERED, ({ locationId } = {}) => {
       this.setAmbientProfile(locationId);
       this.syncAtmosphere(locationId);
+      this.playAudioCue("door_open");
+    });
+
+    this._eventBus.on(EVENTS.LOCATION_UNLOCKED, () => {
+      this.playAudioCue("unlock_latch");
+    });
+
+    this._eventBus.on(EVENTS.ITEM_ACQUIRED, () => {
+      this.playAudioCue("item_pickup");
+    });
+
+    this._eventBus.on(EVENTS.EVIDENCE_DISCOVERED, () => {
+      this.playAudioCue("paper_rustle");
+    });
+
+    this._eventBus.on(EVENTS.CHOICE_SELECTED, () => {
+      this.playAudioCue("ui_click");
+    });
+
+    this._eventBus.on(EVENTS.CHAPTER_CHANGED, ({ currentChapter } = {}) => {
+      if (currentChapter === "chapter_07") {
+        this.setMusicContext("climax");
+      } else {
+        this.setMusicContext("none");
+      }
+    });
+
+    this._eventBus.on(EVENTS.SCREEN_CHANGED, ({ to } = {}) => {
+      if (to === "main-menu") {
+        this.setMusicContext("menu");
+        this._stopAmbientLoop();
+      } else if (to === "ending-screen") {
+        this.setMusicContext("ending");
+        this._stopAmbientLoop();
+      } else if (to === "gameplay") {
+        const loc = this._locationFoundation.getCurrentLocation();
+        if (loc) this.setAmbientProfile(loc.id);
+        this.setMusicContext("none");
+      }
     });
   }
 
@@ -89,6 +160,8 @@ export class HorrorAtmosphereSystem {
       if (this._audioContext.state === "suspended") {
         void this._audioContext.resume();
       }
+      this._syncAmbientLoop();
+      this._syncMusicLoop();
     } catch {
       // Sesetengah persekitaran headless tidak menyokong audio output perkakasan
     }
@@ -130,6 +203,7 @@ export class HorrorAtmosphereSystem {
 
     return {
       locationMood: loc?.moodPreset || "default",
+      locationVisualRef: loc?.visualRef || null,
       fearLevel: fear.levelId,
       horrorIntensity: settings.display.horrorIntensity,
       screenEffects: settings.display.screenEffects,
@@ -137,8 +211,10 @@ export class HorrorAtmosphereSystem {
       audioUnlocked: this._audioUnlocked,
       audioMuted: settings.audio.muted,
       effectiveSfxVolume: this.getEffectiveVolume("sfx"),
+      effectiveMusicVolume: this.getEffectiveVolume("music"),
       effectiveAmbientVolume: this.getEffectiveVolume("ambient"),
       activeAmbientProfile: this._activeAmbientProfile,
+      activeMusicContext: this._activeMusicContext,
       lastVisualEffect: this._lastVisualEffect,
       lastAudioCue: this._lastAudioCue
     };
@@ -160,7 +236,6 @@ export class HorrorAtmosphereSystem {
 
     let resolvedType = effectType;
 
-    // Hormati tetapan Screen Shake & Tahap Seram Dikurangkan (Reduced)
     if (resolvedType === "shake") {
       if (!settings.display.screenShake || settings.display.horrorIntensity === "reduced") {
         return { played: false, reason: "screen_shake_disabled", effectType };
@@ -201,6 +276,44 @@ export class HorrorAtmosphereSystem {
     return { played: true, effectType: resolvedType };
   }
 
+  /**
+   * Mencetuskan kemunculan mengejut (jumpscare) yang terkawal, dengan perlindungan
+   * cooldown, Horror Intensity (Reduced -> bayang tenang), dan bunyi jumpscare.
+   * @param {{ imageRef?: string, caption?: string, durationMs?: number, audioCue?: string }} [options]
+   */
+  triggerJumpscare(options = {}) {
+    const now = Date.now();
+    if (now - this._lastJumpscareAt < 3500) {
+      return { triggered: false, reason: "cooldown" };
+    }
+    this._lastJumpscareAt = now;
+
+    const settings = this._settingsManager.getSettings();
+    const reducedMotion = typeof window !== "undefined"
+      && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const isReduced = reducedMotion
+      || !settings.display.screenEffects
+      || settings.display.horrorIntensity === "reduced";
+
+    const payload = {
+      imageRef: options.imageRef || "./assets/images/characters/entity_jumpscare.svg",
+      caption: options.caption || "JANGAN PANDANG BELAKANG.",
+      durationMs: isReduced ? 550 : Math.min(950, Math.max(450, Number(options.durationMs) || 720)),
+      reducedMode: isReduced
+    };
+
+    if (!isReduced) {
+      this.triggerVisualEffect("shake");
+      this.triggerVisualEffect("distortion");
+    } else {
+      this.triggerVisualEffect("fade_dim");
+    }
+
+    this.playAudioCue(options.audioCue || "jumpscare");
+    this._eventBus.emit(EVENTS.JUMPSCARE_TRIGGERED, payload);
+    return { triggered: true, ...payload };
+  }
+
   getEffectiveVolume(channel = "sfx") {
     const audio = this._settingsManager.getSettings().audio;
     if (audio.muted) return 0;
@@ -225,12 +338,152 @@ export class HorrorAtmosphereSystem {
       rooftop: "night_wind",
       locked_room: "eerie_stillness"
     };
-    this._activeAmbientProfile = profiles[locationId] || "night_ambience";
+    const nextProfile = profiles[locationId] || "night_ambience";
+    if (this._activeAmbientProfile === nextProfile) {
+      return this._activeAmbientProfile;
+    }
+    this._activeAmbientProfile = nextProfile;
+    this._syncAmbientLoop();
     return this._activeAmbientProfile;
   }
 
+  setMusicContext(contextName = "none") {
+    const allowed = ["none", "menu", "climax", "ending"];
+    const normalized = allowed.includes(contextName) ? contextName : "none";
+    if (this._activeMusicContext === normalized) {
+      return this._activeMusicContext;
+    }
+    this._activeMusicContext = normalized;
+    this._syncMusicLoop();
+    return this._activeMusicContext;
+  }
+
+  _syncAmbientLoop() {
+    this._stopAmbientLoop();
+    if (!this._audioUnlocked || !this._audioContext || this._audioContext.state !== "running") return;
+    if (!this._activeAmbientProfile) return;
+
+    const vol = this.getEffectiveVolume("ambient");
+    if (vol <= 0) return;
+
+    const preset = AMBIENT_PRESETS[this._activeAmbientProfile] || AMBIENT_PRESETS.night_ambience;
+    try {
+      const ctx = this._audioContext;
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const masterGain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(preset.freq, ctx.currentTime);
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(preset.lfoRate, ctx.currentTime);
+      lfoGain.gain.setValueAtTime(preset.lfoDepth * vol, ctx.currentTime);
+      masterGain.gain.setValueAtTime(preset.baseGain * vol, ctx.currentTime);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(masterGain.gain);
+      osc.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      osc.start();
+      lfo.start();
+      this._ambientNodes = { osc, lfo, masterGain, preset };
+    } catch {
+      this._ambientNodes = null;
+    }
+  }
+
+  _stopAmbientLoop() {
+    if (!this._ambientNodes) return;
+    try {
+      this._ambientNodes.osc.stop();
+      this._ambientNodes.lfo.stop();
+      this._ambientNodes.osc.disconnect();
+      this._ambientNodes.masterGain.disconnect();
+    } catch {
+      // Abaikan jika nod sudah berhenti
+    }
+    this._ambientNodes = null;
+  }
+
+  _syncMusicLoop() {
+    this._stopMusicLoop();
+    if (!this._audioUnlocked || !this._audioContext || this._audioContext.state !== "running") return;
+    if (this._activeMusicContext === "none") return;
+
+    const vol = this.getEffectiveVolume("music");
+    if (vol <= 0) return;
+
+    const preset = MUSIC_PRESETS[this._activeMusicContext];
+    if (!preset) return;
+
+    try {
+      const ctx = this._audioContext;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(preset.baseGain * vol, ctx.currentTime);
+      gain.connect(ctx.destination);
+
+      const oscs = preset.freqs.map((freq) => {
+        const o = ctx.createOscillator();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(freq, ctx.currentTime);
+        o.connect(gain);
+        o.start();
+        return o;
+      });
+      this._musicNodes = { oscs, gain, preset };
+    } catch {
+      this._musicNodes = null;
+    }
+  }
+
+  _stopMusicLoop() {
+    if (!this._musicNodes) return;
+    try {
+      for (const o of this._musicNodes.oscs) {
+        o.stop();
+        o.disconnect();
+      }
+      this._musicNodes.gain.disconnect();
+    } catch {
+      // Abaikan jika nod sudah berhenti
+    }
+    this._musicNodes = null;
+  }
+
+  _updateContinuousAudioVolumes() {
+    if (!this._audioContext || this._audioContext.state !== "running") return;
+
+    const ambVol = this.getEffectiveVolume("ambient");
+    if (ambVol <= 0) {
+      this._stopAmbientLoop();
+    } else if (this._ambientNodes) {
+      this._ambientNodes.masterGain.gain.setTargetAtTime(
+        this._ambientNodes.preset.baseGain * ambVol,
+        this._audioContext.currentTime,
+        0.12
+      );
+    } else if (this._activeAmbientProfile) {
+      this._syncAmbientLoop();
+    }
+
+    const musVol = this.getEffectiveVolume("music");
+    if (musVol <= 0) {
+      this._stopMusicLoop();
+    } else if (this._musicNodes) {
+      this._musicNodes.gain.setTargetAtTime(
+        this._musicNodes.preset.baseGain * musVol,
+        this._audioContext.currentTime,
+        0.12
+      );
+    } else if (this._activeMusicContext !== "none") {
+      this._syncMusicLoop();
+    }
+  }
+
   /**
-   * Memainkan kesan bunyi seram prosedural ringan (Web Audio API — 100% bebas hak cipta)
+   * Memainkan kesan bunyi seram & interaksi prosedural ringan (Web Audio API — bebas hak cipta)
    * hanya selepas interaksi pengguna dan mematuhi volume, mute dan had pertindihan.
    * @param {string} cueName
    */
@@ -257,7 +510,7 @@ export class HorrorAtmosphereSystem {
     this._activeSfxCount += 1;
 
     const intensity = this._settingsManager.getSettings().display.horrorIntensity;
-    const gainScale = intensity === "reduced" ? volume * 0.14 : volume * 0.22;
+    const gainScale = intensity === "reduced" ? volume * 0.14 : volume * 0.24;
 
     this._synthesizeProceduralCue(cueName, gainScale);
 
@@ -273,7 +526,8 @@ export class HorrorAtmosphereSystem {
   }
 
   /**
-   * Pengendali selamat untuk aset audio luaran (Phase 09) — gagal secara teratur jika fail belum wujud.
+   * Pengendali selamat untuk aset audio luaran pilihan (contoh: assets/audio/sfx/jumpscare.mp3).
+   * Gagal secara teratur dan tanpa ralat jika fail belum wujud.
    * @param {string} assetPath
    * @param {"ambient"|"sfx"|"music"} [channel]
    */
@@ -311,16 +565,48 @@ export class HorrorAtmosphereSystem {
     try {
       const ctx = this._audioContext;
       const now = ctx.currentTime;
+
+      if (cueName === "jumpscare") {
+        // Lapisan bunyi jumpscare dramatik (sub-bass + disonansi tajam terkawal)
+        const freqs = [55, 293.66, 311.13, 587.33];
+        freqs.forEach((f, idx) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = idx === 0 ? "sawtooth" : "square";
+          o.frequency.setValueAtTime(f, now);
+          o.frequency.exponentialRampToValueAtTime(Math.max(30, f * 0.62), now + 0.55);
+          const layerGain = Math.min(0.32, peakGain * (idx === 0 ? 1.2 : 0.48));
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(Math.max(0.01, layerGain), now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.58);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now);
+          o.stop(now + 0.6);
+        });
+        return;
+      }
+
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
       const presets = {
-        fluorescent_hum: { type: "sawtooth", freq: 110, endFreq: 98, dur: 0.28 },
-        knocking: { type: "triangle", freq: 92, endFreq: 48, dur: 0.22 },
-        footsteps: { type: "sine", freq: 78, endFreq: 52, dur: 0.2 },
-        object_shift: { type: "triangle", freq: 145, endFreq: 86, dur: 0.26 },
-        whisper: { type: "sine", freq: 340, endFreq: 210, dur: 0.4 },
-        stinger: { type: "sine", freq: 185, endFreq: 110, dur: 0.45 }
+        ui_click: { type: "sine", freq: 420, endFreq: 280, dur: 0.06, scale: 0.4 },
+        door_open: { type: "triangle", freq: 115, endFreq: 72, dur: 0.24, scale: 0.7 },
+        door_close: { type: "triangle", freq: 95, endFreq: 42, dur: 0.18, scale: 0.8 },
+        door_creak: { type: "sawtooth", freq: 240, endFreq: 155, dur: 0.34, scale: 0.55 },
+        item_pickup: { type: "sine", freq: 520, endFreq: 680, dur: 0.14, scale: 0.5 },
+        paper_rustle: { type: "triangle", freq: 310, endFreq: 190, dur: 0.16, scale: 0.45 },
+        key_jingle: { type: "sine", freq: 880, endFreq: 640, dur: 0.15, scale: 0.45 },
+        unlock_latch: { type: "square", freq: 190, endFreq: 120, dur: 0.18, scale: 0.6 },
+        fluorescent_hum: { type: "sawtooth", freq: 110, endFreq: 98, dur: 0.28, scale: 0.7 },
+        knocking: { type: "triangle", freq: 92, endFreq: 48, dur: 0.22, scale: 0.9 },
+        footsteps: { type: "sine", freq: 78, endFreq: 52, dur: 0.2, scale: 0.8 },
+        object_shift: { type: "triangle", freq: 145, endFreq: 86, dur: 0.26, scale: 0.75 },
+        whisper: { type: "sine", freq: 340, endFreq: 210, dur: 0.4, scale: 0.6 },
+        distant_voice: { type: "sine", freq: 260, endFreq: 175, dur: 0.48, scale: 0.65 },
+        wind_gust: { type: "triangle", freq: 140, endFreq: 88, dur: 0.52, scale: 0.6 },
+        stinger: { type: "sine", freq: 185, endFreq: 110, dur: 0.45, scale: 0.95 }
       };
 
       const p = presets[cueName] || presets.stinger;
@@ -328,8 +614,9 @@ export class HorrorAtmosphereSystem {
       osc.frequency.setValueAtTime(p.freq, now);
       osc.frequency.exponentialRampToValueAtTime(Math.max(20, p.endFreq), now + p.dur);
 
+      const finalPeak = Math.max(0.004, peakGain * (p.scale ?? 1));
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(Math.max(0.005, peakGain), now + 0.04);
+      gain.gain.linearRampToValueAtTime(finalPeak, now + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0008, now + p.dur);
 
       osc.connect(gain);

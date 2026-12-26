@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Potret Protagonis BLOK C">
+  <defs>
+    <radialGradient id="pBg" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#221f26"/>
+      <stop offset="100%" stop-color="#08080c"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#pBg)"/>
+  <!-- Bahu baju asrama gelap -->
+  <path d="M36 240 C42 184 74 164 120 164 C166 164 198 184 204 240 Z" fill="#171820" stroke="#363542" stroke-width="2"/>
+  <path d="M98 164 L120 186 L142 164" fill="none" stroke="#535160" stroke-width="2"/>
+  <!-- Leher & wajah remaja lelaki Malaysia -->
+  <rect x="106" y="138" width="28" height="30" rx="10" fill="#705a4d"/>
+  <ellipse cx="120" cy="106" rx="37" ry="45" fill="#826859"/>
+  <!-- Bayang separuh wajah (suasana gelap koridor) -->
+  <path d="M120 61 C141 61 157 81 157 106 C157 131 141 151 120 151 Z" fill="#0d0b10" opacity="0.45"/>
+  <!-- Rambut pendek pelajar -->
+  <path d="M82 102 C80 68 97 52 121 52 C145 52 160 69 158 102 C152 84 142 75 120 76 C99 77 88 85 82 102 Z" fill="#141318"/>
+  <!-- Mata & kening berwaspada -->
+  <path d="M97 96 Q105 93 113 96" stroke="#18151a" stroke-width="2.5" fill="none"/>
+  <path d="M127 96 Q135 93 143 96" stroke="#18151a" stroke-width="2.5" fill="none"/>
+  <ellipse cx="105" cy="105" rx="4" ry="2.8" fill="#121116"/>
+  <ellipse cx="135" cy="105" rx="4" ry="2.8" fill="#121116"/>
+  <path d="M111 128 Q120 131 129 128" stroke="#47332b" stroke-width="2" fill="none"/>
+  <!-- Aksen cahaya rim merah samar -->
+  <rect width="240" height="240" fill="none" stroke="#78171d" stroke-width="4" opacity="0.55"/>
+</svg>

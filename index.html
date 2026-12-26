@@ -21,6 +21,12 @@
     <div class="atmosphere-layer atmosphere-lamp" aria-hidden="true"></div>
     <div class="atmosphere-layer atmosphere-vignette" aria-hidden="true"></div>
 
+    <!-- Lapisan Kemunculan Mengejut / Jumpscare Terkawal (Phase 09) -->
+    <div id="jumpscare-overlay" class="jumpscare-overlay" aria-hidden="true" hidden>
+      <img id="jumpscare-image" class="jumpscare-overlay__img" src="./assets/images/characters/entity_jumpscare.svg" alt="">
+      <p id="jumpscare-caption" class="jumpscare-overlay__caption"></p>
+    </div>
+
     <div class="portrait-frame">
       <div id="app-boot-error" class="boot-error" role="alert" hidden></div>
 
@@ -172,10 +178,7 @@
         <header class="gameplay-hud" aria-label="Status Pemain">
           <div class="hud-identity">
             <div class="hud-portrait" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="16" cy="11" r="5" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M6.5 26.5C7.4 21.4 11.2 18.5 16 18.5C20.8 18.5 24.6 21.4 25.5 26.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
+              <img src="./assets/images/characters/protagonist.svg" alt="" class="hud-portrait__img" onerror="this.hidden=true;">
             </div>
             <div class="hud-profile">
               <div class="hud-name-row">
@@ -229,12 +232,20 @@
         <p id="status-fear-note" class="fear-narrative-note" aria-live="polite" hidden></p>
 
         <div id="dialogue-stage" class="dialogue-stage">
+          <div id="gameplay-scene-visual" class="scene-visual-banner" hidden>
+            <img id="gameplay-scene-img" class="scene-visual-banner__img" src="" alt="" loading="lazy">
+            <div class="scene-visual-banner__scrim" aria-hidden="true"></div>
+          </div>
+
           <div id="dialogue-history" class="dialogue-history" aria-label="Rekod Dialog Terdahulu"></div>
 
           <article id="dialogue-current-card" class="dialogue-current-card" data-entry-type="narrative">
             <div id="dialogue-speaker-row" class="dialogue-speaker-row" hidden>
-              <span id="dialogue-speaker" class="dialogue-speaker"></span>
-              <span id="dialogue-speaker-role" class="dialogue-speaker-role"></span>
+              <img id="dialogue-speaker-portrait" class="dialogue-speaker-portrait" src="" alt="" loading="lazy" hidden>
+              <div class="dialogue-speaker-meta">
+                <span id="dialogue-speaker" class="dialogue-speaker"></span>
+                <span id="dialogue-speaker-role" class="dialogue-speaker-role"></span>
+              </div>
             </div>
             <p id="dialogue-text" class="dialogue-text" aria-live="polite"></p>
             <p id="dialogue-feedback" class="dialogue-feedback" role="status" aria-live="polite" hidden></p>
@@ -304,6 +315,10 @@
         <!-- MOD PENEROKAAN ASRAMA (PHASE 04 — EXPLORATION SYSTEM) -->
         <div id="exploration-stage" class="exploration-stage" hidden>
           <article class="location-banner">
+            <div id="explore-location-visual" class="scene-visual-banner scene-visual-banner--explore" hidden>
+              <img id="explore-location-img" class="scene-visual-banner__img" src="" alt="" loading="lazy">
+              <div class="scene-visual-banner__scrim" aria-hidden="true"></div>
+            </div>
             <div class="location-banner__top">
               <h3 id="explore-location-name" class="location-banner__title">Dormitori</h3>
               <span id="explore-location-floor" class="location-banner__floor">Tingkat 2</span>
@@ -765,7 +780,7 @@
             </div>
 
             <p class="settings-note">
-              Tetapan audio disimpan secara automatik dan akan digunakan sebaik sahaja sistem audio diaktifkan pada Phase 09.
+              Tetapan audio disimpan secara automatik dan diterapkan serta-merta pada suasana lokasi, muzik latar, dan kesan bunyi BLOK C.
             </p>
           </fieldset>
 

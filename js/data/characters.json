@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "BLOK C",
   "characters": [
     {
@@ -7,6 +7,7 @@
       "name": "Pelajar",
       "roleLabel": "Protagonis",
       "tone": "protagonist",
+      "portraitRef": "./assets/images/characters/protagonist.svg",
       "isProtagonist": true
     },
     {
@@ -14,6 +15,7 @@
       "name": "Farid",
       "roleLabel": "Sahabat Baik",
       "tone": "friend",
+      "portraitRef": "./assets/images/characters/friend.svg",
       "isProtagonist": false
     },
     {
@@ -21,6 +23,7 @@
       "name": "Cikgu Razak",
       "roleLabel": "Warden Asrama",
       "tone": "warden",
+      "portraitRef": "./assets/images/characters/warden.svg",
       "isProtagonist": false
     },
     {
@@ -28,6 +31,7 @@
       "name": "Pelajar Tidak Dikenali",
       "roleLabel": "Misteri",
       "tone": "mystery",
+      "portraitRef": "./assets/images/characters/unknown_student.svg",
       "isProtagonist": false
     },
     {
@@ -35,6 +39,8 @@
       "name": "Kelibat",
       "roleLabel": "Entiti BLOK C",
       "tone": "entity",
+      "portraitRef": "./assets/images/characters/entity.svg",
+      "jumpscareRef": "./assets/images/characters/entity_jumpscare.svg",
       "isProtagonist": false
     }
   ]

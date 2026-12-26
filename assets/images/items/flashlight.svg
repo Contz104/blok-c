@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Lampu Suluh">
+  <rect width="96" height="96" rx="10" fill="#101015" stroke="#2f2a30" stroke-width="2"/>
+  <!-- Alur cahaya samar -->
+  <polygon points="62,36 92,14 92,56" fill="#d9e4d5" opacity="0.22"/>
+  <!-- Badan lampu suluh logam -->
+  <g transform="rotate(-24 46 52)">
+    <rect x="18" y="44" width="40" height="16" rx="3" fill="#2c3038" stroke="#626976" stroke-width="2"/>
+    <polygon points="58,41 72,36 72,68 58,63" fill="#3a404a" stroke="#7c8594" stroke-width="2"/>
+    <rect x="33" y="40" width="9" height="4" rx="1" fill="#a8232b"/>
+  </g>
+</svg>

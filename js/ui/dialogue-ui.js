@@ -199,6 +199,7 @@ export class DialogueUI {
     const card = document.getElementById("dialogue-current-card");
     const speakerEl = document.getElementById("dialogue-speaker");
     const roleEl = document.getElementById("dialogue-speaker-role");
+    const portraitEl = document.getElementById("dialogue-speaker-portrait");
     const speakerRow = document.getElementById("dialogue-speaker-row");
     const textEl = document.getElementById("dialogue-text");
     const stepEl = document.getElementById("dialogue-step-number");
@@ -208,6 +209,11 @@ export class DialogueUI {
       card.hidden = false;
       card.dataset.entryType = entry.type;
       card.dataset.speakerTone = entry.speakerTone || "narrative";
+      if (entry.textEffect) {
+        card.dataset.textEffect = entry.textEffect;
+      } else {
+        delete card.dataset.textEffect;
+      }
     }
 
     if (stepEl) {
@@ -216,10 +222,21 @@ export class DialogueUI {
 
     if (entry.type === "narrative" || !entry.speakerName) {
       if (speakerRow) speakerRow.hidden = true;
+      if (portraitEl) portraitEl.hidden = true;
     } else {
       if (speakerRow) speakerRow.hidden = false;
       if (speakerEl) speakerEl.textContent = entry.speakerName;
       if (roleEl) roleEl.textContent = entry.speakerRole || "";
+      if (portraitEl) {
+        if (entry.speakerPortrait) {
+          portraitEl.src = entry.speakerPortrait;
+          portraitEl.alt = `Potret ${entry.speakerName}`;
+          portraitEl.hidden = false;
+          portraitEl.onerror = () => { portraitEl.hidden = true; };
+        } else {
+          portraitEl.hidden = true;
+        }
+      }
     }
 
     // Gabungkan maklum balas pilihan terdahulu & kesan baris semasa
@@ -242,11 +259,76 @@ export class DialogueUI {
     this._renderActionArea(entry, true);
 
     if (textEl) {
+      textEl.className = "dialogue-text";
+      if (entry.textEffect) {
+        textEl.dataset.textEffect = entry.textEffect;
+      } else {
+        delete textEl.dataset.textEffect;
+      }
       this._startTypewriter(textEl, this._fullCurrentText, () => {
+        this._applyHorrorTextFx(textEl, this._fullCurrentText, entry.textEffect);
         this._renderActionArea(entry, false);
       });
     } else {
       this._renderActionArea(entry, false);
+    }
+  }
+
+  /**
+   * Menerapkan kesan teks bergetar / merah berdarah mengikut huruf untuk momen seram,
+   * sambil mematuhi Tetapan Screen Effects, Horror Intensity (Reduced) dan prefers-reduced-motion.
+   * @param {HTMLElement} targetEl
+   * @param {string} fullText
+   * @param {string|null} effectType
+   */
+  _applyHorrorTextFx(targetEl, fullText, effectType) {
+    if (!targetEl) return;
+    if (!effectType) {
+      targetEl.textContent = fullText;
+      return;
+    }
+
+    const settings = this._settingsManager.getSettings();
+    const reducedMotion = typeof window !== "undefined"
+      && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const allowMotion = settings.display.screenEffects
+      && settings.display.horrorIntensity !== "reduced"
+      && !reducedMotion;
+
+    targetEl.classList.add(`hx-text--${effectType}`);
+
+    if (!allowMotion) {
+      targetEl.textContent = fullText;
+      return;
+    }
+
+    // Pecahkan mengikut perkataan supaya baris membalut kemas tanpa memotong perkataan
+    targetEl.innerHTML = "";
+    const tokens = fullText.split(/(\s+)/);
+    let charIndex = 0;
+
+    for (const token of tokens) {
+      if (/^\s+$/.test(token)) {
+        targetEl.appendChild(document.createTextNode(token));
+        continue;
+      }
+
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "hx-word";
+
+      for (const ch of token) {
+        const span = document.createElement("span");
+        span.className = "hx-char";
+        if (effectType === "blood_drip" && charIndex % 5 === 1 && /[A-Za-z0-9]/.test(ch)) {
+          span.classList.add("hx-char--drip");
+        }
+        span.style.setProperty("--hx-delay", `${((charIndex * 53) % 420)}ms`);
+        span.textContent = ch;
+        wordSpan.appendChild(span);
+        charIndex += 1;
+      }
+
+      targetEl.appendChild(wordSpan);
     }
   }
 
@@ -289,7 +371,7 @@ export class DialogueUI {
 
     const textEl = document.getElementById("dialogue-text");
     if (textEl) {
-      textEl.textContent = this._fullCurrentText;
+      this._applyHorrorTextFx(textEl, this._fullCurrentText, this._currentEntry?.textEffect || null);
     }
 
     if (this._currentEntry) {
@@ -634,6 +716,8 @@ export class DialogueUI {
     const chapTitle = document.getElementById("gameplay-chapter-title");
     const locName = document.getElementById("gameplay-location-name");
     const progressFill = document.getElementById("hud-progress-fill");
+    const sceneVisualWrap = document.getElementById("gameplay-scene-visual");
+    const sceneVisualImg = document.getElementById("gameplay-scene-img");
 
     if (nameEl) nameEl.textContent = state.player.name || "Pelajar";
     if (trustText) trustText.textContent = `${rel.friend_trust}`;
@@ -644,6 +728,16 @@ export class DialogueUI {
     if (chapBadge && chapter) chapBadge.textContent = `CH 0${chapter.order}`;
     if (chapTitle && chapter) chapTitle.textContent = `${chapter.code} — ${chapter.title}`;
     if (locName && location) locName.textContent = location.name;
+
+    if (sceneVisualWrap && sceneVisualImg && location?.visualRef) {
+      if (sceneVisualImg.dataset.currentSrc !== location.visualRef) {
+        sceneVisualImg.dataset.currentSrc = location.visualRef;
+        sceneVisualImg.src = location.visualRef;
+        sceneVisualImg.alt = `Suasana ${location.name} BLOK C`;
+        sceneVisualWrap.hidden = false;
+        sceneVisualImg.onerror = () => { sceneVisualWrap.hidden = true; };
+      }
+    }
 
     if (progressFill) {
       // Minimum 8% supaya pemain nampak kedudukan permulaan babak
