@@ -1155,12 +1155,12 @@ Semua aset visual utama (100%) kini lengkap dalam format `.jpg` foto-realistik y
 - **Ikon & Pratonton 6 Item Inventori (`assets/images/items/`):**
   - Kesemua 6 item foto-realistik lengkap (`old_key.jpg`, `flashlight.jpg`, `notebook.jpg`, `old_photograph.jpg`, `cassette_recording.jpg`, `student_id.jpg`) dipaparkan pada senarai inventori dan pratonton besar panel butiran item bersama *fallback* `.svg`.
 
-## 21.2 Integrasi Audio 5 Kategori, 18 Aset Audio Sebenar & Kredit Pencipta
+## 21.2 Integrasi Audio 5 Kategori, 20 Aset Audio Sebenar & Kredit Pencipta
 
 - Dilaksanakan dalam `js/systems/horror-atmosphere.js` dengan pematuhan ketat dasar *autoplay* pelayar (hanya aktif selepas interaksi pertama pengguna) serta kawalan `Master Volume`, `Music Volume`, `SFX Volume`, dan `Mute`:
   1. **Muzik Latar Terhad (`assets/audio/music/` — 3 Trek Asli `.wav`):** `main_menu.wav`, `climax_rooftop.wav`, `ending_melancholy.wav` oleh Starless Studio.
   2. **Suasana Persekitaran (`assets/audio/ambient/` — 5 Fail `.mp3`):** `fluorescent_hum.mp3`, `corridor_dread.mp3`, `bathroom_drip.mp3`, `rooftop_wind.mp3`, `night_rain.mp3` (dipetakan kepada 7 lokasi dengan *fallback* Web Audio).
-  3. **SFX Interaksi (`assets/audio/sfx/`):** `door_creak.mp3`, `paper_rustle.mp3`, `key_jingle.mp3`, `unlock_latch.mp3` (+ `ui_click` prosedural).
+  3. **SFX Interaksi (`assets/audio/sfx/`):** `door_creak.mp3`, `paper_rustle.mp3`, `key_jingle.mp3`, `unlock_latch.mp3`, `flashlight_click.mp3`, `cassette_play.mp3` (+ `ui_click` prosedural).
   4. **SFX Paranormal & Suara Seram (`assets/audio/sfx/`):** `knocking.mp3`, `whisper.mp3`, `footsteps.mp3`, `stinger.mp3` (oleh **Proxima NT**), `ghost_laugh_malay.mp3` (oleh **sweety's thoughts..**).
   5. **SFX Jumpscare (`assets/audio/sfx/`):** `jumpscare.mp3` sebenar yang dimainkan automatik apabila `#jumpscare-overlay` tercetus.
 - **Kredit Pencipta Audio Rasmi (dipaparkan pada skrin Kredit & README):**

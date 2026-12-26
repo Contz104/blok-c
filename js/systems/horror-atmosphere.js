@@ -77,7 +77,9 @@ const SFX_ASSET_PATHS = Object.freeze({
   paper_rustle: "./assets/audio/sfx/paper_rustle.mp3",
   key_jingle: "./assets/audio/sfx/key_jingle.mp3",
   item_pickup: "./assets/audio/sfx/key_jingle.mp3",
-  unlock_latch: "./assets/audio/sfx/unlock_latch.mp3"
+  unlock_latch: "./assets/audio/sfx/unlock_latch.mp3",
+  flashlight_click: "./assets/audio/sfx/flashlight_click.mp3",
+  cassette_play: "./assets/audio/sfx/cassette_play.mp3"
 });
 
 export class HorrorAtmosphereSystem {
@@ -151,6 +153,18 @@ export class HorrorAtmosphereSystem {
 
     this._eventBus.on(EVENTS.ITEM_ACQUIRED, () => {
       this.playAudioCue("item_pickup");
+    });
+
+    this._eventBus.on(EVENTS.ITEM_USED, ({ itemId } = {}) => {
+      if (itemId === "flashlight") {
+        this.playAudioCue("flashlight_click");
+      } else if (itemId === "cassette_recording") {
+        this.playAudioCue("cassette_play");
+      } else if (itemId === "old_key") {
+        this.playAudioCue("key_jingle");
+      } else if (itemId === "notebook" || itemId === "old_photograph" || itemId === "student_id") {
+        this.playAudioCue("paper_rustle");
+      }
     });
 
     this._eventBus.on(EVENTS.EVIDENCE_DISCOVERED, () => {

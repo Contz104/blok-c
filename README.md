@@ -41,7 +41,7 @@ blok-c/
 │   ├── audio/
 │   │   ├── music/ (main_menu.wav, climax_rooftop.wav, ending_melancholy.wav)
 │   │   ├── ambient/ (5 fail suasana lokasi .mp3)
-│   │   └── sfx/ (10 fail SFX seram, interaksi & jumpscare .mp3)
+│   │   └── sfx/ (12 fail SFX seram, interaksi item & jumpscare .mp3)
 │   └── fonts/
 ├── css/
 │   ├── main.css
