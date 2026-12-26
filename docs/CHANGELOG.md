@@ -7,11 +7,11 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 ## [0.9.0-development] — Phase 09: Audio & Visual Polish (2026-12-27)
 
 ### Milestone 01 & 02 — Background Art, Character Portraits & Item Icons
-- Mengintegrasikan kesemua **16 aset visual foto-realistik** yang dioptimumkan web (~1 MB tambahan) bersama *fallback* vektor SVG:
+- Mengintegrasikan **20/20 aset visual foto-realistik lengkap** yang dioptimumkan web bersama *fallback* vektor SVG:
   - Menu Utama: `assets/images/backgrounds/main_menu.jpg`
   - 7 Lokasi Asrama Malaysia: `dormitory.jpg`, `corridor.jpg`, `bathroom.jpg`, `warden_office.jpg`, `old_storeroom.jpg`, `rooftop.jpg`, `locked_room.jpg`
   - 5 Potret Watak & 1 Visual Jumpscare: `protagonist.jpg`, `friend.jpg`, `warden.jpg`, `unknown_student.jpg`, `entity.jpg`, `entity_jumpscare.jpg`
-  - Ikon Item Inventori: `old_key.jpg`, `flashlight.jpg` (serta `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg`)
+  - 6 Item Inventori (termasuk pratonton besar pada panel butiran item): `old_key.jpg`, `flashlight.jpg`, `notebook.jpg`, `old_photograph.jpg`, `cassette_recording.jpg`, `student_id.jpg`
 
 ### Milestone 03 & 04 — Audio 5 Kategori, Kesan Teks Berdarah & Jumpscare Terkawal
 - Menaik taraf `js/systems/horror-atmosphere.js` dengan 5 kategori audio Web Audio API bebas hak cipta (muzik latar terhad bagi Menu/Kemuncak/Pengakhiran, 7 profil suasana lokasi berterusan, SFX interaksi automatik, SFX paranormal, serta SFX jumpscare + pengendalian selamat aset pilihan `assets/audio/sfx/jumpscare.mp3`) yang mematuhi dasar *autoplay*, `Master`/`Music`/`SFX`/`Mute`.

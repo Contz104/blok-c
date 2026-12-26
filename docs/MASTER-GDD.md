@@ -1142,9 +1142,9 @@ Sistem pengakhiran (`js/systems/ending-system.js` & `js/data/endings.json`) meni
 
 # 21. PHASE 09 — AUDIO, VISUAL, ANIMASI & AKSESIBILITI
 
-## 21.1 Inventori Aset Visual Rasmi (16 Aset Foto-Realistik + Fallback SVG — ~1.7 MB Keseluruhan)
+## 21.1 Inventori Aset Visual Rasmi (20/20 Aset Foto-Realistik Lengkap + Fallback SVG)
 
-Semua aset dioptimumkan khas untuk web (`.jpg` mampat berprestasi tinggi bersama *fallback* vektor `.svg`) tanpa tera air (*watermark*) dan tanpa API berbayar:
+Semua aset visual utama (100%) kini lengkap dalam format `.jpg` foto-realistik yang dioptimumkan untuk web bersama *fallback* vektor `.svg`, tanpa tera air (*watermark*) dan tanpa API berbayar:
 
 - **Latar Menu Utama (`assets/images/backgrounds/`):**
   - `main_menu.jpg` (pintu masuk asrama Malaysia waktu malam berhujan bersama tingkap nako dan lampu pendarfluor) dengan *fallback* `main_menu.svg`.
@@ -1152,9 +1152,8 @@ Semua aset dioptimumkan khas untuk web (`.jpg` mampat berprestasi tinggi bersama
   - Kesemua 7 lokasi menggunakan imej foto-realistik asrama Malaysia yang dioptimumkan (`dormitory.jpg`, `corridor.jpg`, `bathroom.jpg`, `warden_office.jpg`, `old_storeroom.jpg`, `rooftop.jpg`, `locked_room.jpg` — purata 90–143 KB setiap satu) dengan *fallback* vektor `.svg`, dipautkan melalui `visualRef` dalam `js/data/locations.json`.
 - **Potret 5 Watak & Visual Jumpscare (`assets/images/characters/`):**
   - Kesemua 6 aset foto-realistik (`protagonist.jpg`, `friend.jpg`, `warden.jpg`, `unknown_student.jpg`, `entity.jpg`, dan `entity_jumpscare.jpg` — 22–87 KB setiap satu) dipautkan terus melalui `portraitRef` / `jumpscareRef` dalam `js/data/characters.json` bersama *fallback* `.svg`.
-- **Ikon 6 Item Inventori (`assets/images/items/`):**
-  - Foto-realistik: `old_key.jpg`, `flashlight.jpg`.
-  - Vektor SVG asli (sedia menerima imej foto-realistik tambahan jika ditambah): `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg`.
+- **Ikon & Pratonton 6 Item Inventori (`assets/images/items/`):**
+  - Kesemua 6 item foto-realistik lengkap (`old_key.jpg`, `flashlight.jpg`, `notebook.jpg`, `old_photograph.jpg`, `cassette_recording.jpg`, `student_id.jpg`) dipaparkan pada senarai inventori dan pratonton besar panel butiran item bersama *fallback* `.svg`.
 
 ## 21.2 Integrasi Audio 5 Kategori & Sokongan Jumpscare
 

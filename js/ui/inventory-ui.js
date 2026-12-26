@@ -155,6 +155,18 @@ export class InventoryUI {
 
   _renderItemDetail(item, detailEl) {
     detailEl.hidden = false;
+    const previewWrap = document.getElementById("inv-detail-preview");
+    const previewImg = document.getElementById("inv-detail-image");
+    if (previewWrap && previewImg) {
+      if (item.iconRef) {
+        previewImg.src = item.iconRef;
+        previewImg.alt = item.name;
+        previewWrap.hidden = false;
+        previewImg.onerror = () => { previewWrap.hidden = true; };
+      } else {
+        previewWrap.hidden = true;
+      }
+    }
 
     const nameEl = document.getElementById("inv-detail-name");
     const catEl = document.getElementById("inv-detail-category");
