@@ -38,7 +38,8 @@ blok-c/
 │   │   ├── locations/ (7 latar lokasi asrama Malaysia)
 │   │   ├── characters/ (5 potret watak/entiti & visual jumpscare)
 │   │   └── items/ (6 ikon item inventori)
-│   ├── audio/ (sokongan fail audio luaran pilihan + Web Audio prosedural)
+│   ├── audio/
+│   │   └── music/ (main_menu.wav, climax_rooftop.wav, ending_melancholy.wav)
 │   └── fonts/
 ├── css/
 │   ├── main.css

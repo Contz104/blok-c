@@ -1158,7 +1158,11 @@ Semua aset visual utama (100%) kini lengkap dalam format `.jpg` foto-realistik y
 ## 21.2 Integrasi Audio 5 Kategori & Sokongan Jumpscare
 
 - Dilaksanakan dalam `js/systems/horror-atmosphere.js` menggunakan Web Audio API prosedural bebas hak cipta dengan pematuhan ketat dasar *autoplay* pelayar (hanya aktif selepas interaksi pertama pengguna) serta kawalan `Master Volume`, `Music Volume`, `SFX Volume`, dan `Mute`:
-  1. **Muzik Latar Terhad:** Pad ambien gelap hanya pada Menu Utama (`menu`), kemuncak Chapter 07 (`climax`), dan skrin Pengakhiran (`ending`), membiarkan kesunyian membina ketegangan semasa penerokaan.
+  1. **Muzik Latar Terhad (3 Trek Asli `.wav` Bebas Hak Cipta dalam `assets/audio/music/`):**
+     - `main_menu.wav` (gelap D-minor, piano bergema & hujan malam — Menu Utama)
+     - `climax_rooftop.wav` (sub-bass tegang, degupan jantung perlahan & angin bumbung — Kemuncak Chapter 07)
+     - `ending_melancholy.wav` (piano minimal sayu E-minor — Skrin Pengakhiran)
+     - Kesunyian dan suasana lokasi terus digunakan semasa penerokaan biasa untuk membina ketegangan.
   2. **Suasana Persekitaran Mengikut Lokasi:** 7 profil berterusan (`ceiling_fan_night`, `fluorescent_corridor`, `water_drip_echo`, `quiet_office`, `dusty_silence`, `night_wind`, `eerie_stillness`) tanpa memulakan semula profil yang sama secara berulang.
   3. **SFX Interaksi:** `ui_click`, `door_open`, `door_close`, `door_creak`, `item_pickup`, `paper_rustle`, `key_jingle`, `unlock_latch`.
   4. **SFX Paranormal:** `fluorescent_hum`, `knocking`, `footsteps`, `object_shift`, `whisper`, `distant_voice`, `wind_gust`, `stinger`.

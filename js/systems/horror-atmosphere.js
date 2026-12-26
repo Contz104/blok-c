@@ -47,6 +47,12 @@ const MUSIC_PRESETS = Object.freeze({
   ending: { freqs: [82.41, 123.47, 146.83], baseGain: 0.024 }    // E2-B2-D3 (sayu)
 });
 
+const MUSIC_TRACK_PATHS = Object.freeze({
+  menu: "./assets/audio/music/main_menu.wav",
+  climax: "./assets/audio/music/climax_rooftop.wav",
+  ending: "./assets/audio/music/ending_melancholy.wav"
+});
+
 export class HorrorAtmosphereSystem {
   /**
    * @param {{ config: object, eventBus: import("../core/event-bus.js").EventBus, settingsManager: import("../core/settings-manager.js").SettingsManager, fearSystem: import("./fear-system.js").FearSystem, locationFoundation: import("../engine/location-foundation.js").LocationFoundation }} options
@@ -62,16 +68,18 @@ export class HorrorAtmosphereSystem {
     this._audioUnlocked = false;
     this._activeSfxCount = 0;
     this._activeAmbientProfile = null;
-    this._activeMusicContext = "none";
+    this._activeMusicContext = "menu";
     this._fxTimers = new Map();
     this._lastVisualEffect = null;
     this._lastAudioCue = null;
     this._lastJumpscareAt = 0;
     this._gestureBound = false;
 
-    // Nod Web Audio berterusan bagi Suasana Lokasi & Muzik Latar terhad
+    // Nod Web Audio berterusan & elemen Audio HTML5 untuk trek muzik latar asli
     this._ambientNodes = null;
     this._musicNodes = null;
+    this._musicAudioEl = null;
+    this._musicAudioContextKey = null;
   }
 
   init() {
@@ -215,6 +223,7 @@ export class HorrorAtmosphereSystem {
       effectiveAmbientVolume: this.getEffectiveVolume("ambient"),
       activeAmbientProfile: this._activeAmbientProfile,
       activeMusicContext: this._activeMusicContext,
+      activeMusicTrack: MUSIC_TRACK_PATHS[this._activeMusicContext] || null,
       lastVisualEffect: this._lastVisualEffect,
       lastAudioCue: this._lastAudioCue
     };
@@ -408,13 +417,63 @@ export class HorrorAtmosphereSystem {
   }
 
   _syncMusicLoop() {
-    this._stopMusicLoop();
-    if (!this._audioUnlocked || !this._audioContext || this._audioContext.state !== "running") return;
-    if (this._activeMusicContext === "none") return;
+    if (!this._audioUnlocked || this._activeMusicContext === "none") {
+      this._stopMusicLoop();
+      return;
+    }
 
     const vol = this.getEffectiveVolume("music");
-    if (vol <= 0) return;
+    if (vol <= 0) {
+      this._stopMusicLoop();
+      return;
+    }
 
+    const trackPath = MUSIC_TRACK_PATHS[this._activeMusicContext] || null;
+
+    // Elak memulakan semula trek muzik yang sama sedang dimainkan
+    if (this._musicAudioEl && this._musicAudioContextKey === this._activeMusicContext) {
+      this._musicAudioEl.volume = Math.min(1, Math.max(0, vol * 0.65));
+      if (this._musicAudioEl.paused) {
+        this._musicAudioEl.play().catch(() => {});
+      }
+      return;
+    }
+
+    this._stopMusicLoop();
+
+    // Utamakan trek muzik asli BLOK C (.wav) dalam assets/audio/music/
+    if (trackPath && typeof Audio !== "undefined") {
+      try {
+        const audioEl = new Audio(trackPath);
+        audioEl.loop = true;
+        audioEl.preload = "auto";
+        audioEl.volume = Math.min(1, Math.max(0, vol * 0.65));
+        this._musicAudioEl = audioEl;
+        this._musicAudioContextKey = this._activeMusicContext;
+
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Fallback senyap kepada pad Web Audio jika mainan fail gagal/disekat
+            if (this._musicAudioEl === audioEl) {
+              this._musicAudioEl = null;
+              this._musicAudioContextKey = null;
+              this._startProceduralMusicFallback(vol);
+            }
+          });
+        }
+        return;
+      } catch {
+        this._musicAudioEl = null;
+        this._musicAudioContextKey = null;
+      }
+    }
+
+    this._startProceduralMusicFallback(vol);
+  }
+
+  _startProceduralMusicFallback(vol) {
+    if (!this._audioContext || this._audioContext.state !== "running") return;
     const preset = MUSIC_PRESETS[this._activeMusicContext];
     if (!preset) return;
 
@@ -439,6 +498,17 @@ export class HorrorAtmosphereSystem {
   }
 
   _stopMusicLoop() {
+    if (this._musicAudioEl) {
+      try {
+        this._musicAudioEl.pause();
+        this._musicAudioEl.currentTime = 0;
+      } catch {
+        // Abaikan jika elemen audio sudah dilepaskan
+      }
+      this._musicAudioEl = null;
+      this._musicAudioContextKey = null;
+    }
+
     if (!this._musicNodes) return;
     try {
       for (const o of this._musicNodes.oscs) {
@@ -453,6 +523,24 @@ export class HorrorAtmosphereSystem {
   }
 
   _updateContinuousAudioVolumes() {
+    const musVol = this.getEffectiveVolume("music");
+    if (musVol <= 0) {
+      this._stopMusicLoop();
+    } else if (this._musicAudioEl) {
+      this._musicAudioEl.volume = Math.min(1, Math.max(0, musVol * 0.65));
+      if (this._musicAudioEl.paused && this._audioUnlocked) {
+        this._musicAudioEl.play().catch(() => {});
+      }
+    } else if (this._musicNodes && this._audioContext && this._audioContext.state === "running") {
+      this._musicNodes.gain.setTargetAtTime(
+        this._musicNodes.preset.baseGain * musVol,
+        this._audioContext.currentTime,
+        0.12
+      );
+    } else if (this._activeMusicContext !== "none" && this._audioUnlocked) {
+      this._syncMusicLoop();
+    }
+
     if (!this._audioContext || this._audioContext.state !== "running") return;
 
     const ambVol = this.getEffectiveVolume("ambient");
@@ -466,19 +554,6 @@ export class HorrorAtmosphereSystem {
       );
     } else if (this._activeAmbientProfile) {
       this._syncAmbientLoop();
-    }
-
-    const musVol = this.getEffectiveVolume("music");
-    if (musVol <= 0) {
-      this._stopMusicLoop();
-    } else if (this._musicNodes) {
-      this._musicNodes.gain.setTargetAtTime(
-        this._musicNodes.preset.baseGain * musVol,
-        this._audioContext.currentTime,
-        0.12
-      );
-    } else if (this._activeMusicContext !== "none") {
-      this._syncMusicLoop();
     }
   }
 
