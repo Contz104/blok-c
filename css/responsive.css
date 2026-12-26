@@ -1,0 +1,47 @@
+/* ==========================================================================
+   BLOK C — Responsive Stylesheet
+   Developer: Starless Studio | Creator: Contz
+   Memastikan keserasian Desktop, Tablet dan Mobile tanpa horizontal overflow.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 1.5rem 1rem;
+  }
+
+  .foundation-screen {
+    gap: 1.5rem;
+  }
+
+  .foundation-card {
+    padding: 1.35rem 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .studio-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+  }
+
+  .foundation-summary {
+    font-size: 0.94rem;
+  }
+
+  .init-status {
+    font-size: 0.74rem;
+    max-width: 100%;
+    word-break: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1020 @@
+# BLOK C
+## MASTER GAME DESIGN DOCUMENT (GDD) & DEVELOPMENT INSTRUCTIONS
+
+**Developer:** Starless Studio  
+**Creator:** Contz  
+**Project Name:** BLOK C  
+**Genre:** Malaysian Supernatural Horror / Horror Exploration  
+**Platform:** Web Browser (Desktop & Mobile)  
+**Technology:** HTML5, CSS3, Vanilla JavaScript  
+**Hosting:** GitHub Pages  
+**GitHub:** https://github.com/Contz104  
+**Primary Language:** Bahasa Melayu  
+**Target Version:** v1.0.0  
+**Development Approach:** Phase-by-Phase / Milestone-by-Milestone
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Game Description
+
+BLOK C ialah permainan seram supernatural berasaskan penerokaan dan penceritaan yang mengambil tempat di sebuah asrama sekolah lama di Malaysia.
+
+Pemain mengawal seorang pelajar yang cuba membantu sahabat baiknya yang mengalami gangguan paranormal.
+
+Pada mulanya, gangguan tersebut hanya dialami oleh sahabat pemain. Namun, selepas pemain bersetuju untuk menyiasat kejadian itu, gangguan yang sama mula berlaku kepada pemain sendiri.
+
+Semakin jauh penyiasatan dilakukan, semakin banyak rahsia lama terbongkar. Pemain perlu meneroka kawasan asrama, mengumpulkan bukti, membaca dokumen lama, membuat keputusan dan memahami sejarah seorang bekas pelajar yang dipercayai masih menghantui bangunan tersebut.
+
+Setiap keputusan boleh mempengaruhi perkembangan cerita, hubungan dengan sahabat dan pengakhiran permainan.
+
+## 1.2 Core Concept
+
+BLOK C menggabungkan:
+
+- Malaysian supernatural horror.
+- Story-driven exploration.
+- Interactive dialogue.
+- Branching narrative.
+- Evidence collection.
+- Inventory management.
+- Paranormal encounters.
+- Psychological horror atmosphere.
+- Multiple endings.
+- Player decision consequences.
+
+## 1.3 Game Objectives
+
+Pemain perlu:
+
+1. Membantu sahabat yang mengalami gangguan paranormal.
+2. Menyiasat kejadian pelik di asrama.
+3. Meneroka lokasi yang mempunyai kaitan dengan gangguan.
+4. Mengumpulkan bukti dan petunjuk.
+5. Mengenal pasti identiti bekas pelajar yang menghantui asrama.
+6. Mengetahui sejarah dan perkara yang belum selesai.
+7. Membuat keputusan yang menentukan nasib diri sendiri dan sahabat.
+
+---
+
+# 2. PROJECT IDENTITY
+
+## 2.1 Official Name
+
+BLOK C
+
+Gunakan nama BLOK C untuk semua perkara berkaitan projek:
+
+- Project folder.
+- HTML title.
+- Main menu.
+- Game interface.
+- README.
+- GitHub repository description.
+- Credits.
+- Development documentation.
+
+Jangan gunakan nama projek lama MALAM TERAKHIR.
+
+## 2.2 Developer Identity
+
+**Studio:** Starless Studio  
+**Creator:** Contz
+
+## 2.3 Visual Identity
+
+Arah seni permainan:
+
+- Dark horror atmosphere.
+- Malaysian boarding school environment.
+- Dark and muted colour palette.
+- Black, dark grey and dark red as primary colours.
+- Limited lighting.
+- Shadows and silhouettes.
+- Atmospheric environmental details.
+- Subtle horror effects.
+- Realistic but manageable web-game visuals.
+
+Elakkan penggunaan visual yang terlalu berwarna-warni atau kelihatan seperti permainan kanak-kanak.
+
+## 2.4 Tagline
+
+Cadangan tagline:
+
+"Some doors should remain closed."
+
+Tagline ini boleh digunakan pada main menu sekiranya sesuai dengan reka bentuk akhir.
+
+---
+
+# 3. STORY AND NARRATIVE DESIGN
+
+## 3.1 Main Story
+
+Cerita bermula apabila protagonis tinggal di sebuah asrama sekolah lama yang dikenali sebagai BLOK C.
+
+Protagonis mempunyai seorang sahabat baik yang mula mengalami kejadian pelik.
+
+Sahabat tersebut mendakwa sering mendengar suara yang memanggil namanya, melihat kelibat seseorang di hujung koridor dan menyedari objek di dalam biliknya berubah kedudukan tanpa sebab.
+
+Pada mulanya, protagonis menganggap perkara itu mungkin disebabkan keletihan atau salah faham.
+
+Namun, sahabatnya semakin takut dan meminta bantuan untuk menyiasat kejadian tersebut.
+
+Protagonis akhirnya bersetuju.
+
+Ketika penyiasatan bermula, pemain akan menemui beberapa petunjuk yang menunjukkan kejadian tersebut mempunyai kaitan dengan seorang bekas pelajar yang pernah tinggal di asrama itu bertahun-tahun dahulu.
+
+Semakin banyak perkara disiasat, semakin kuat gangguan paranormal berlaku.
+
+Keadaan menjadi lebih serius apabila protagonis sendiri mula mengalami kejadian yang sama.
+
+Kini, individu yang pada awalnya ingin membantu sahabatnya turut menjadi sasaran gangguan.
+
+Pemain perlu menyiasat sejarah bekas pelajar tersebut, memahami sebab rohnya masih berada di BLOK C dan menentukan bagaimana semuanya akan berakhir.
+
+## 3.2 Main Mystery
+
+Identiti utama di sebalik gangguan ialah roh seorang bekas pelajar yang pernah tinggal di asrama BLOK C.
+
+Identiti, sejarah, sebab kematian atau kehilangan, hubungan dengan kawasan asrama dan perkara yang belum diselesaikan perlu didedahkan secara berperingkat.
+
+Jangan mendedahkan semua jawapan pada awal permainan.
+
+Pemain perlu mengumpulkan bukti dan menghubungkan maklumat untuk memahami keseluruhan misteri.
+
+Penting:
+
+- Entiti tersebut ialah roh bekas pelajar.
+- Jangan terus menggambarkannya sebagai makhluk jahat tanpa sebab.
+- Motif dan sejarahnya perlu mempunyai penjelasan.
+- Pemain perlu memahami perkara yang menyebabkan roh itu masih terikat dengan BLOK C.
+- Lore perlu konsisten sepanjang permainan.
+
+## 3.3 Storytelling Approach
+
+Gunakan gabungan:
+
+- Dialogue.
+- Environmental storytelling.
+- Old documents.
+- Photographs.
+- Personal belongings.
+- Audio recordings.
+- Paranormal encounters.
+- Character conversations.
+- Hidden clues.
+- Branching choices.
+
+Elakkan terlalu banyak exposition dalam satu dialog.
+
+Biarkan pemain menemui cerita melalui penerokaan.
+
+---
+
+# 4. MAIN CHARACTERS
+
+## 4.1 Protagonist
+
+**Age:** 18  
+**Role:** Main playable character  
+**Name:** Customizable by player
+
+Ciri-ciri:
+
+- Seorang pelajar yang tinggal di asrama.
+- Mempunyai hubungan rapat dengan sahabat utama.
+- Pada awalnya tidak percaya sepenuhnya terhadap gangguan paranormal.
+- Bersetuju membantu sahabat menyiasat kejadian.
+- Akhirnya mengalami gangguan yang sama.
+
+Pemain boleh menetapkan nama protagonis sebelum memulakan permainan.
+
+## 4.2 Best Friend
+
+**Role:** Major supporting character
+
+Sahabat baik protagonis ialah individu pertama yang mengalami gangguan paranormal.
+
+Ciri-ciri:
+
+- Mempunyai hubungan rapat dengan protagonis.
+- Mengalami gangguan sebelum protagonis.
+- Meminta bantuan protagonis.
+- Boleh menyertai protagonis dalam beberapa bahagian penerokaan.
+- Mempunyai perkembangan karakter tersendiri.
+- Nasibnya bergantung pada keputusan pemain.
+
+Friend Trust dan Friend Safety perlu menjadi pemboleh ubah penting dalam permainan.
+
+## 4.3 Warden
+
+**Role:** Supporting character
+
+Penjaga asrama BLOK C.
+
+Watak ini boleh memberikan maklumat mengenai sejarah bangunan, peraturan asrama dan kejadian lama.
+
+Tidak semua maklumat yang diberikan perlu lengkap atau benar.
+
+## 4.4 Unknown Student
+
+**Role:** Mysterious character
+
+Seorang individu yang mempunyai kaitan dengan misteri utama.
+
+Identiti dan peranannya perlu didedahkan secara berperingkat melalui penyiasatan.
+
+## 4.5 The Entity
+
+**Role:** Main supernatural entity
+
+Roh bekas pelajar yang mempunyai hubungan dengan sejarah BLOK C.
+
+Ciri-ciri:
+
+- Muncul dalam keadaan tertentu.
+- Mempunyai hubungan dengan lokasi dan objek tertentu.
+- Kehadirannya semakin ketara apabila cerita berkembang.
+- Sejarah dan motifnya didedahkan melalui bukti.
+- Peranan sebenar entiti hanya difahami selepas pemain menyelesaikan penyiasatan.
+
+---
+
+# 5. MAIN STORY CHAPTERS
+
+Permainan mempunyai tujuh chapter utama.
+
+## CHAPTER 01 — THE DISTURBANCE
+
+Pengenalan protagonis dan sahabat baik.
+
+Sahabat menceritakan gangguan yang dialaminya.
+
+Protagonis bersetuju membantu menyiasat.
+
+Fokus:
+
+- Character introduction.
+- Basic dialogue.
+- Initial story choices.
+- First investigation objective.
+
+## CHAPTER 02 — SOMETHING IS WATCHING
+
+Pemain mula meneroka kawasan asrama.
+
+Beberapa kejadian pelik berlaku dan petunjuk pertama ditemui.
+
+Fokus:
+
+- Exploration introduction.
+- First clues.
+- Environmental storytelling.
+- Initial paranormal atmosphere.
+
+## CHAPTER 03 — THE FIRST ENCOUNTER
+
+Protagonis mengalami sendiri kejadian paranormal.
+
+Pemain menemui bukti pertama yang mengaitkan gangguan dengan bekas pelajar.
+
+Fokus:
+
+- First major paranormal event.
+- Entity introduction.
+- Evidence discovery.
+- Character reactions.
+
+## CHAPTER 04 — IT FOLLOWS YOU
+
+Gangguan semakin kerap berlaku kepada protagonis.
+
+Hubungan dengan sahabat mula diuji.
+
+Keputusan pemain boleh mempengaruhi keselamatan dan kepercayaan sahabat.
+
+Fokus:
+
+- Friend Trust.
+- Friend Safety.
+- Branching dialogue.
+- Conditional events.
+- Increased horror intensity.
+
+## CHAPTER 05 — THE FORGOTTEN STUDENT
+
+Pemain menemui rekod lama, gambar, dokumen dan bilik yang mempunyai kaitan dengan bekas pelajar.
+
+Fokus:
+
+- Historical evidence.
+- Old student records.
+- Photographs.
+- Hidden locations.
+- Entity identity clues.
+
+## CHAPTER 06 — THE UNFINISHED PAST
+
+Sejarah sebenar bekas pelajar mula terbongkar.
+
+Pemain perlu menghubungkan semua bukti untuk memahami perkara yang berlaku dahulu.
+
+Fokus:
+
+- Main lore revelation.
+- Evidence connections.
+- Character revelations.
+- Entity motivation.
+- Final investigation preparation.
+
+## CHAPTER 07 — BLOK C
+
+Pemain menghadapi kemuncak cerita.
+
+Keputusan terakhir menentukan nasib protagonis, sahabat dan misteri BLOK C.
+
+Fokus:
+
+- Final encounter.
+- Major decisions.
+- Story resolution.
+- Multiple endings.
+
+---
+
+# 6. MAIN LOCATIONS
+
+Semua lokasi perlu mempunyai identiti visual dan fungsi gameplay tersendiri.
+
+## 6.1 Hostel Corridor
+
+- Laluan utama asrama.
+- Menghubungkan beberapa lokasi.
+- Tempat kejadian paranormal.
+- Boleh mempunyai petunjuk tersembunyi.
+
+## 6.2 Dormitory
+
+- Tempat protagonis dan sahabat tinggal.
+- Mengandungi barang peribadi.
+- Lokasi untuk membaca nota dan memeriksa objek.
+- Boleh mempunyai kejadian paranormal.
+
+## 6.3 Hostel Bathroom
+
+- Lokasi yang mempunyai suasana gelap dan sunyi.
+- Boleh menjadi lokasi penemuan bukti.
+- Digunakan untuk beberapa peristiwa cerita.
+
+## 6.4 Warden Office
+
+- Tempat menyimpan rekod asrama.
+- Mengandungi dokumen lama.
+- Berkaitan dengan sejarah pelajar terdahulu.
+
+## 6.5 Old Storeroom
+
+- Lokasi penyimpanan barang lama.
+- Mengandungi objek dan dokumen yang dilupakan.
+- Boleh dibuka selepas pemain menemui kunci tertentu.
+
+## 6.6 Hostel Rooftop
+
+- Lokasi penting untuk perkembangan cerita.
+- Mempunyai suasana terpencil.
+- Boleh digunakan dalam chapter tertentu.
+
+## 6.7 Additional Secret Location
+
+Boleh menambah lokasi rahsia seperti bilik terkunci atau bilik lama yang mempunyai kaitan dengan entiti.
+
+Lokasi tambahan mesti mempunyai fungsi naratif dan gameplay yang jelas.
+
+Jangan menambah lokasi sekadar untuk memenuhi jumlah kawasan.
+
+---
+
+# 7. CORE GAMEPLAY SYSTEMS
+
+## 7.1 Exploration System
+
+Pemain boleh:
+
+- Bergerak antara lokasi.
+- Memeriksa objek.
+- Membuka pintu.
+- Membaca dokumen.
+- Mengumpulkan barang.
+- Menggunakan item.
+- Menemui petunjuk.
+- Membuka kawasan baharu.
+- Mengaktifkan peristiwa tertentu.
+
+Setiap lokasi perlu mempunyai senarai interaksi yang jelas.
+
+## 7.2 Interaction System
+
+Sistem interaksi perlu menyokong:
+
+- Inspect.
+- Read.
+- Take.
+- Use.
+- Talk.
+- Open.
+- Unlock.
+- Investigate.
+- Continue.
+
+Setiap tindakan perlu memberikan maklum balas kepada pemain.
+
+Jangan sediakan butang yang tidak mempunyai fungsi.
+
+## 7.3 Dialogue System
+
+Sistem dialog perlu menyokong:
+
+- Character name.
+- Dialogue text.
+- Multiple choices.
+- Conditional choices.
+- Story flags.
+- Character reactions.
+- Relationship changes.
+- Chapter progression.
+
+Dialog perlu menggunakan Bahasa Melayu Malaysia yang semula jadi.
+
+Elakkan bahasa Indonesia dan ayat yang terlalu formal untuk perbualan pelajar.
+
+## 7.4 Inventory System
+
+Pemain boleh mengumpulkan dan menggunakan item.
+
+Item permulaan atau item yang boleh ditemui:
+
+1. Old Key.
+2. Flashlight.
+3. Notebook.
+4. Old Photograph.
+5. Cassette Recording.
+6. Student ID.
+
+Item perlu mempunyai:
+
+- Item ID.
+- Name.
+- Description.
+- Image or icon.
+- Item category.
+- Usable status.
+- Related story flags.
+
+Jangan masukkan semua item dalam inventory sejak awal permainan.
+
+Item perlu diperoleh melalui gameplay.
+
+## 7.5 Evidence & Investigation Journal
+
+Pemain mempunyai jurnal penyiasatan.
+
+Kategori bukti:
+
+- Documents.
+- Photographs.
+- Audio Records.
+- Personal Belongings.
+- Paranormal Evidence.
+
+Setiap bukti perlu mempunyai:
+
+- Evidence ID.
+- Evidence name.
+- Description.
+- Discovery location.
+- Chapter association.
+- Related character.
+- Related story flags.
+
+Jurnal perlu mengemas kini maklumat apabila pemain menemui bukti baharu.
+
+Bukti tertentu boleh diperlukan untuk membuka dialog, lokasi atau ending.
+
+## 7.6 Story Progression
+
+Cerita dikawal melalui chapter, story flags dan event conditions.
+
+Contoh:
+
+```js
+const storyFlags = {
+  helpedFriend: false,
+  trustedFriend: false,
+  discoveredOldRecords: false,
+  discoveredStudentIdentity: false,
+  discoveredEntityPast: false,
+  completedMainInvestigation: false
+};
+```
+
+Pastikan semua story flags mempunyai tujuan yang jelas.
+
+Elakkan penggunaan flag yang bertindih atau tidak digunakan.
+
+## 7.7 Friend Relationship System
+
+Sistem hubungan sahabat mempunyai pemboleh ubah:
+
+- friend_trust
+- friend_safety
+- friend_clues
+- friend_story_flags
+
+Friend Trust menentukan tahap kepercayaan sahabat terhadap protagonis.
+
+Friend Safety menggambarkan keadaan keselamatan sahabat dalam perkembangan cerita.
+
+Friend Clues menyimpan maklumat yang diperoleh bersama sahabat.
+
+Pilihan dialog dan tindakan pemain boleh mengubah nilai tersebut.
+
+## 7.8 Player Status System
+
+Status pemain boleh merangkumi:
+
+- Condition.
+- Fear.
+- Focus.
+- Exploration Progress.
+
+Setiap status perlu mempunyai fungsi gameplay yang munasabah.
+
+Jangan gunakan sistem status yang hanya bersifat hiasan.
+
+## 7.9 Fear System
+
+Fear meningkat berdasarkan:
+
+- Paranormal encounters.
+- Dark locations.
+- Unexpected events.
+- Certain discoveries.
+- Story progression.
+
+Kesan Fear boleh mempengaruhi:
+
+- Dialogue presentation.
+- Narrative descriptions.
+- Visual effects.
+- Availability of certain choices.
+- Temporary screen effects.
+
+Fear tidak boleh mengambil alih kawalan pemain secara rawak atau menghalang permainan daripada diteruskan.
+
+## 7.10 Paranormal Event System
+
+Peristiwa paranormal boleh dicetuskan berdasarkan:
+
+- Location.
+- Chapter.
+- Story flags.
+- Evidence discovered.
+- Player actions.
+- Friend status.
+
+Contoh peristiwa:
+
+- Lampu berkelip.
+- Bunyi dari koridor.
+- Pintu terbuka sendiri.
+- Suara dari lokasi tertentu.
+- Kelibat muncul seketika.
+- Objek berubah kedudukan.
+- Gangguan pada paparan.
+
+Jangan gunakan jumpscare secara berlebihan.
+
+Setiap kejadian perlu menyumbang kepada suasana atau penceritaan.
+
+---
+
+# 8. BRANCHING STORY & ENDING SYSTEM
+
+## 8.1 Player Choices
+
+Keputusan pemain perlu mempunyai kesan yang boleh dilihat.
+
+Pilihan boleh mempengaruhi:
+
+- Friend Trust.
+- Friend Safety.
+- Evidence collection.
+- Available locations.
+- Dialogue.
+- Paranormal events.
+- Chapter progression.
+- Ending.
+
+Jangan jadikan semua pilihan sekadar dialog kosmetik.
+
+## 8.2 Main Endings
+
+Empat pengakhiran utama dicadangkan.
+
+### ENDING 01 — TOGETHER AGAIN
+
+Protagonis dan sahabat berjaya keluar selepas menyelesaikan misteri.
+
+Ending ini memberi fokus kepada survival dan hubungan persahabatan.
+
+### ENDING 02 — THE FORGOTTEN
+
+Misteri tidak dapat diselesaikan sepenuhnya.
+
+Nasib sahabat tidak diketahui dengan jelas.
+
+Sebahagian rahsia BLOK C kekal tersembunyi.
+
+### ENDING 03 — THE TRUTH
+
+Pemain berjaya mengumpulkan bukti penting dan memahami sejarah bekas pelajar.
+
+Misteri utama diselesaikan.
+
+### ENDING 04 — LAST NIGHT
+
+Secret ending yang memerlukan pemain menemui rahsia tertentu dan membuat keputusan khusus.
+
+Ending ini mendedahkan satu kejutan besar berkaitan keseluruhan misteri.
+
+## 8.3 Ending Conditions
+
+Ending perlu ditentukan menggunakan:
+
+- Evidence collected.
+- Story flags.
+- Friend Trust.
+- Friend Safety.
+- Chapter progression.
+- Final decisions.
+- Secret discoveries.
+
+Syarat sebenar setiap ending perlu dibangunkan dan diuji semasa Phase 08.
+
+Jangan menjadikan ending boleh dicapai hanya dengan memilih satu jawapan tanpa mengambil kira perkembangan permainan sebelumnya.
+
+---
+
+# 9. AUDIO DESIGN
+
+## 9.1 Ambient Audio
+
+Contoh audio:
+
+- Wind.
+- Rain.
+- Thunder.
+- Ceiling fan.
+- Fluorescent light hum.
+- Distant footsteps.
+- Night insects.
+- Empty corridor ambience.
+
+## 9.2 Sound Effects
+
+Contoh:
+
+- Door opening.
+- Door closing.
+- Footsteps.
+- Object movement.
+- Key interaction.
+- Paper movement.
+- Light switch.
+- Paranormal stinger.
+
+## 9.3 Music
+
+Gunakan muzik latar yang sesuai dengan suasana.
+
+Muzik perlu digunakan secara terkawal.
+
+Jangan jadikan setiap lokasi mempunyai muzik yang terlalu kuat.
+
+## 9.4 Audio Rules
+
+- Audio hanya dimainkan selepas kebenaran atau interaksi pengguna jika diperlukan oleh browser.
+- Sediakan kawalan volume.
+- Sediakan pilihan mute.
+- Jangan autoplay audio sebelum interaksi pengguna.
+- Pastikan audio tidak mengganggu fungsi utama permainan.
+- Gunakan aset original, royalty-free atau aset yang mempunyai lesen penggunaan yang sesuai.
+
+---
+
+# 10. VISUAL EFFECTS & ATMOSPHERE
+
+Kesan visual yang boleh digunakan:
+
+- Screen flicker.
+- Vignette.
+- Text distortion.
+- Subtle screen shake.
+- Fade transitions.
+- Temporary visual interference.
+- Dark overlays.
+- Flashlight lighting effect.
+
+Kesan visual perlu digunakan dengan sederhana.
+
+Sediakan pilihan untuk:
+
+- Reduce screen effects.
+- Disable screen shake.
+- Reduce horror intensity.
+
+Jangan gunakan kesan yang boleh menyebabkan pemain sukar membaca teks atau mengawal permainan.
+
+---
+
+# 11. USER INTERFACE DESIGN
+
+## 11.1 Main Menu
+
+Main menu perlu mempunyai:
+
+- New Game.
+- Continue.
+- Load Game.
+- Settings.
+- Credits.
+
+Continue perlu dikawal berdasarkan kewujudan save yang sah.
+
+Jangan paparkan butang Continue sebagai aktif jika tiada save.
+
+## 11.2 Gameplay Interface
+
+Paparan gameplay perlu mengandungi:
+
+- Current location.
+- Story text.
+- Character dialogue.
+- Interaction options.
+- Inventory access.
+- Evidence Journal access.
+- Player Status.
+- Navigation controls.
+
+UI perlu mudah digunakan dan tidak memenuhi skrin dengan elemen yang tidak diperlukan.
+
+## 11.3 Settings
+
+Settings perlu merangkumi:
+
+- Master Volume.
+- Music Volume.
+- SFX Volume.
+- Text Speed.
+- Screen Effects On/Off.
+- Screen Shake On/Off.
+- Horror Intensity.
+- Language.
+
+Bahasa utama permainan ialah Bahasa Melayu.
+
+## 11.4 Responsive Design
+
+Permainan perlu menyokong:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile browser.
+
+Pastikan:
+
+- Teks boleh dibaca.
+- Butang mempunyai saiz sesuai.
+- Tiada horizontal overflow.
+- Layout menyesuaikan saiz skrin.
+- Inventory dan journal mudah digunakan pada telefon.
+- Dialog tidak terpotong.
+- Navigasi tidak memerlukan ketepatan klik yang terlalu tinggi.
+
+---
+
+# 12. SAVE & LOAD SYSTEM
+
+Gunakan LocalStorage untuk penyimpanan data versi pertama.
+
+Sistem perlu menyokong:
+
+- New Game.
+- Autosave.
+- Manual Save.
+- Load Game.
+- Continue.
+- Save validation.
+- Save versioning.
+
+Data yang perlu disimpan:
+
+- Player name.
+- Current chapter.
+- Current location.
+- Story progress.
+- Story flags.
+- Inventory.
+- Evidence.
+- Friend Trust.
+- Friend Safety.
+- Player status.
+- Settings.
+- Ending progress.
+
+Pastikan sistem save boleh mengendalikan data lama dengan selamat.
+
+Jangan padam save pemain tanpa sebab.
+
+Sediakan mesej yang jelas jika data save tidak boleh dibaca.
+
+---
+
+# 13. TECHNICAL REQUIREMENTS
+
+## 13.1 Technology Stack
+
+Gunakan:
+
+- HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- JSON for game data where appropriate.
+- LocalStorage for save data.
+
+Jangan gunakan framework berat tanpa sebab teknikal yang kukuh.
+
+## 13.2 Hosting
+
+Platform hosting utama ialah GitHub Pages.
+
+Permainan perlu boleh dijalankan melalui URL GitHub Pages tanpa backend wajib.
+
+## 13.3 Cost Requirements
+
+Semua pembangunan perlu mengutamakan pilihan percuma.
+
+Jangan gunakan:
+
+- Paid API.
+- Paid hosting.
+- Paid database.
+- Subscription-based service.
+- Paid asset dependencies.
+
+Jika memerlukan AI untuk pembangunan atau penghasilan kandungan, utamakan pilihan percuma seperti Gemini Free dan ChatGPT Free.
+
+Jangan bina fungsi yang bergantung kepada API berbayar.
+
+## 13.4 Architecture
+
+Gunakan seni bina modular.
+
+Pisahkan:
+
+- Game engine.
+- Story data.
+- Location data.
+- Character data.
+- Inventory.
+- Evidence.
+- Save system.
+- UI.
+- Audio.
+- Visual effects.
+
+Jangan letakkan keseluruhan permainan dalam satu fail JavaScript yang terlalu besar.
+
+## 13.5 Proposed Project Structure
+
+```text
+BLOK-C/
+│
+├── index.html
+├── README.md
+│
+├── assets/
+│   ├── images/
+│   │   ├── backgrounds/
+│   │   ├── locations/
+│   │   ├── characters/
+│   │   ├── items/
+│   │   └── ui/
+│   │
+│   ├── audio/
+│   │   ├── ambient/
+│   │   ├── sfx/
+│   │   └── music/
+│   │
+│   └── fonts/
+│
+├── css/
+│   ├── main.css
+│   ├── menu.css
+│   ├── gameplay.css
+│   └── responsive.css
+│
+├── js/
+│   ├── main.js
+│   │
+│   ├── engine/
+│   │   ├── story-engine.js
+│   │   ├── exploration-engine.js
+│   │   ├── interaction-engine.js
+│   │   └── save-engine.js
+│   │
+│   ├── systems/
+│   │   ├── inventory.js
+│   │   ├── evidence.js
+│   │   ├── player-status.js
+│   │   ├── fear-system.js
+│   │   ├── relationship.js
+│   │   ├── event-system.js
+│   │   └── ending-system.js
+│   │
+│   ├── ui/
+│   │   ├── menu-ui.js
+│   │   ├── gameplay-ui.js
+│   │   ├── dialogue-ui.js
+│   │   └── settings-ui.js
+│   │
+│   └── data/
+│       ├── chapters.json
+│       ├── locations.json
+│       ├── characters.json
+│       ├── items.json
+│       ├── clues.json
+│       └── events.json
+│
+└── docs/
+    ├── MASTER-GDD.md
+    ├── DEVELOPMENT-ROADMAP.md
+    └── CHANGELOG.md
+```
+
+Save data sebenar disimpan dalam LocalStorage, bukan dalam folder `saves/`.
+
+---
+
+# 14. DEVELOPMENT ROADMAP
+
+Rujuk `docs/DEVELOPMENT-ROADMAP.md` untuk senarai penuh 10 Phase / 50 Milestone dan status semasa pembangunan.
+
+---
+
+# 15. DEVELOPMENT RULES
+
+1. **GDD as Source of Truth:** Dokumen ini ialah rujukan utama projek.
+2. **Milestone-Based Development:** Bina satu milestone pada satu masa, jalankan ujian dan sediakan laporan sebelum meneruskan.
+3. **Preserve Existing Functionality:** Kekalkan keserasian dan jangan overwrite keseluruhan projek tanpa sebab.
+4. **Code Quality:** Modular, nama pemboleh ubah jelas, pisahkan data daripada enjin, dan sediakan pengendalian ralat.
+5. **No Fake Functionality:** Semua butang dan interaksi mesti mempunyai fungsi sebenar.
+6. **Free Technology Only:** Hanya teknologi dan aset percuma tanpa API berbayar.
+7. **Testing:** Jalankan ujian, semak console browser, dan sahkan susun atur responsif selepas perubahan penting.
+8. **Documentation:** Pastikan dokumentasi sentiasa selari dengan implementasi sebenar.
+9. **Scope Control:** Fokus kepada skop v1.0.0 terlebih dahulu.
+
+---
+
+# 16. MILESTONE REPORT FORMAT
+
+Setiap milestone yang diselesaikan mesti disertakan dengan **MILESTONE COMPLETION REPORT** merangkumi:
+
+1. Objective
+2. Implemented Features
+3. Files Created or Modified
+4. Testing Results
+5. Issues Found
+6. Remaining Tasks
+7. Acceptance Criteria
+8. Next Milestone
+
+---
+
+# 17. FINAL v1.0.0 REQUIREMENTS
+
+- Functional main menu (New Game, Continue, Load Game, Settings, Credits)
+- Customizable protagonist name
+- Seven complete story chapters
+- Functional & branching dialogue system
+- Exploration system, location navigation & object interaction
+- Inventory system, evidence collection & investigation journal
+- Friend Trust, Friend Safety, Player Status, Fear & Paranormal Event systems
+- Four main endings including secret ending
+- Autosave, Manual Save & Load system (LocalStorage)
+- Audio integration & visual effects with accessibility controls
+- Responsive desktop and mobile UI
+- GitHub Pages deployment, README & Credits

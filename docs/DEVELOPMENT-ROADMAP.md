@@ -1,0 +1,178 @@
+# BLOK C — DEVELOPMENT ROADMAP
+
+**Developer:** Starless Studio  
+**Creator:** Contz  
+**Target Release:** v1.0.0  
+**Structure:** 10 Phases × 5 Milestones = 50 Milestones  
+**Source of Truth:** `docs/MASTER-GDD.md`
+
+---
+
+## Overall Progress Overview
+
+| Phase | Name | Milestones Completed | Status |
+| :--- | :--- | :---: | :--- |
+| Phase 01 | Project Foundation | 1 / 5 | In Progress |
+| Phase 02 | Main Menu & UI | 0 / 5 | Pending |
+| Phase 03 | Core Story Engine | 0 / 5 | Pending |
+| Phase 04 | Exploration System | 0 / 5 | Pending |
+| Phase 05 | Inventory & Evidence | 0 / 5 | Pending |
+| Phase 06 | Player & Horror Systems | 0 / 5 | Pending |
+| Phase 07 | Main Story Content | 0 / 5 | Pending |
+| Phase 08 | Ending & Save Systems | 0 / 5 | Pending |
+| Phase 09 | Audio & Visual Polish | 0 / 5 | Pending |
+| Phase 10 | Testing & Release | 0 / 5 | Pending |
+
+---
+
+## PHASE 01 — PROJECT FOUNDATION
+
+**Objective:** Membina asas projek dan struktur teknikal.
+
+### MILESTONE 01 — Project Initialization `[COMPLETED]`
+- **Objective:** Menyediakan struktur folder asas projek, halaman HTML utama, fail dokumentasi, serta fail permulaan CSS dan JavaScript supaya projek boleh dibuka dengan stabil dalam browser.
+- **Detailed Requirements:**
+  - Struktur folder modular (`assets/`, `css/`, `js/`, `docs/`).
+  - Fail `index.html` dengan identiti rasmi BLOK C dan pautan relatif (mesra GitHub Pages).
+  - Fail `README.md`, `docs/MASTER-GDD.md`, `docs/DEVELOPMENT-ROADMAP.md`, dan `docs/CHANGELOG.md`.
+  - Fail permulaan `css/main.css`, `css/menu.css`, `css/gameplay.css`, `css/responsive.css`, dan `js/main.js`.
+  - Tiada butang palsu atau fungsi yang belum dibangunkan.
+- **Expected Results:** Projek dibuka dalam browser dengan suasana gelap BLOK C, susun atur responsif tanpa horizontal overflow, dan sifar ralat di console.
+- **Acceptance Criteria:**
+  - Semua folder dan fail asas wujud mengikut struktur modular.
+  - `index.html` memaparkan tajuk rasmi BLOK C, identiti Starless Studio / Contz, dan tagline.
+  - CSS dan ES Module `js/main.js` dimuatkan tanpa ralat (HTTP 200 & 0 console errors).
+  - Paparan desktop dan mobile bebas daripada horizontal overflow.
+
+### MILESTONE 02 — Core Architecture `[PENDING]`
+- Sediakan struktur JavaScript modular.
+- Wujudkan entry point.
+- Tetapkan cara modul berkomunikasi (event bus / module registry).
+- Pastikan struktur mudah dikembangkan.
+
+### MILESTONE 03 — Game Configuration `[PENDING]`
+- Tetapkan konfigurasi permainan.
+- Tetapkan nama dan versi permainan.
+- Tetapkan konfigurasi bahasa.
+- Tetapkan konfigurasi platform dan paparan.
+
+### MILESTONE 04 — Initial Game Engine `[PENDING]`
+- Sediakan asas game initialization.
+- Sediakan state permainan.
+- Sediakan pengurusan lokasi semasa.
+- Sediakan asas event handling.
+
+### MILESTONE 05 — Foundation Testing `[PENDING]`
+- Uji struktur projek.
+- Uji pemuatan fail.
+- Uji JavaScript modules.
+- Uji desktop dan mobile browser.
+- Selesaikan isu asas.
+
+---
+
+## PHASE 02 — MAIN MENU & UI
+
+**Objective:** Membina sistem menu dan antaramuka.
+
+- [ ] **MILESTONE 01 — Main Menu Structure:** New Game, Continue, Load Game, Settings, Credits.
+- [ ] **MILESTONE 02 — Main Menu Visual Design:** Identiti visual BLOK C, latar belakang seram, tipografi, visual hierarchy, hover & interaction feedback.
+- [ ] **MILESTONE 03 — Navigation System:** Sistem navigasi menu, page transition, back navigation, pengesahan semua butang berfungsi.
+- [ ] **MILESTONE 04 — Settings Interface:** Kawalan audio, text speed, visual effects options, simpan tetapan dalam LocalStorage.
+- [ ] **MILESTONE 05 — Responsive UI:** Pengoptimuman desktop, tablet dan mobile (overflow, teks, saiz butang).
+
+---
+
+## PHASE 03 — CORE STORY ENGINE
+
+**Objective:** Membina enjin dialog dan perkembangan cerita.
+
+- [ ] **MILESTONE 01 — Dialogue Engine:** Paparan dialog, nama karakter, teks dialog, text progression.
+- [ ] **MILESTONE 02 — Dialogue Choices:** Multiple-choice dialogue, pilihan pemain, respons berbeza, cegah klik berulang tidak sengaja.
+- [ ] **MILESTONE 03 — Story Flags:** Story flag manager, nilai boolean/data diperlukan, simpan state, kawal perkembangan cerita.
+- [ ] **MILESTONE 04 — Conditional Dialogue:** Conditional choices, dialog berdasarkan bukti, hubungan dan chapter.
+- [ ] **MILESTONE 05 — Chapter Progression:** Chapter manager, transisi chapter, simpan story progress, ujian flow cerita asas.
+
+---
+
+## PHASE 04 — EXPLORATION SYSTEM
+
+**Objective:** Membina sistem penerokaan lokasi.
+
+- [ ] **MILESTONE 01 — Location System:** Location data, location display, pertukaran lokasi, nama & deskripsi lokasi.
+- [ ] **MILESTONE 02 — Location Navigation:** Navigasi antara lokasi, laluan dibenarkan, lokasi terkunci, maklumat destinasi.
+- [ ] **MILESTONE 03 — Object Interaction:** Inspect, Open, Read, Take, Use.
+- [ ] **MILESTONE 04 — Locked Areas:** Sistem kunci, penggunaan item untuk membuka kawasan, syarat story flags, mesej sekatan.
+- [ ] **MILESTONE 05 — Exploration Progress:** Jejak lokasi diterokai, objek diperiksa, sokongan lokasi rahsia, ujian menyeluruh.
+
+---
+
+## PHASE 05 — INVENTORY & EVIDENCE
+
+**Objective:** Membina sistem item dan penyiasatan.
+
+- [ ] **MILESTONE 01 — Inventory System:** Tambah/buang item, paparan item & deskripsi.
+- [ ] **MILESTONE 02 — Item Usage:** Interaksi item pada objek, syarat tertentu, halang penggunaan konteks salah.
+- [ ] **MILESTONE 03 — Evidence Collection:** Pangkalan data bukti, penemuan bukti, lokasi penemuan, kaitan chapter.
+- [ ] **MILESTONE 04 — Investigation Journal:** Jurnal bukti, kategori bukti, deskripsi & senarai bukti terkumpul.
+- [ ] **MILESTONE 05 — Investigation Progression:** Hubungan bukti dengan story flags, buka dialog & lokasi berdasarkan bukti, ujian menyeluruh.
+
+---
+
+## PHASE 06 — PLAYER & HORROR SYSTEMS
+
+**Objective:** Membina sistem status dan suasana seram.
+
+- [ ] **MILESTONE 01 — Player Status:** Condition, Fear, Focus, Exploration Progress (semua berfungsi dalam gameplay).
+- [ ] **MILESTONE 02 — Fear System:** Kiraan Fear, fear triggers, kesan naratif, had dan balancing.
+- [ ] **MILESTONE 03 — Paranormal Events:** Event triggers berdasarkan lokasi, chapter dan syarat story flags.
+- [ ] **MILESTONE 04 — Horror Atmosphere:** Screen flicker, vignette, subtle distortion, transition effects.
+- [ ] **MILESTONE 05 — Horror System Testing:** Ujian semua event, Fear progression, visual effects, accessibility options & kelancaran gameplay.
+
+---
+
+## PHASE 07 — MAIN STORY CONTENT
+
+**Objective:** Memasukkan keseluruhan kandungan cerita.
+
+- [ ] **MILESTONE 01 — Chapter 01 & 02:** The Disturbance & Something Is Watching.
+- [ ] **MILESTONE 02 — Chapter 03 & 04:** The First Encounter & It Follows You (Friend Trust, Friend Safety, branching events).
+- [ ] **MILESTONE 03 — Chapter 05:** The Forgotten Student (rekod lama, gambar, objek, identiti entiti).
+- [ ] **MILESTONE 04 — Chapter 06:** The Unfinished Past (sejarah entiti, pendedahan lore, hubungan bukti).
+- [ ] **MILESTONE 05 — Chapter 07:** BLOK C (kemuncak cerita, keputusan akhir, hubungan dengan ending system).
+
+---
+
+## PHASE 08 — ENDING & SAVE SYSTEMS
+
+**Objective:** Melengkapkan sistem penyimpanan dan pengakhiran.
+
+- [ ] **MILESTONE 01 — Save Architecture:** Struktur data save, serialization, save validation, version handling.
+- [ ] **MILESTONE 02 — Autosave & Manual Save:** Autosave, manual save, save checkpoints, paparan status save.
+- [ ] **MILESTONE 03 — Load & Continue:** Load Game, Continue, pemilihan save, ujian pemulihan state.
+- [ ] **MILESTONE 04 — Main Ending System:** Together Again, The Forgotten, The Truth & syarat ending.
+- [ ] **MILESTONE 05 — Secret Ending & Save Testing:** Last Night, syarat secret ending, ujian semua ending & save/load selepas tamat permainan.
+
+---
+
+## PHASE 09 — AUDIO & VISUAL POLISH
+
+**Objective:** Menambah kandungan audio, visual dan penambahbaikan pengalaman.
+
+- [ ] **MILESTONE 01 — Background Art:** Visual latar lokasi utama (Dormitory, Corridor, Bathroom, Warden Office, Old Storeroom, Rooftop, Secret Location).
+- [ ] **MILESTONE 02 — Character & Item Art:** Visual karakter (jika diperlukan), ikon item & visual bukti dengan lesen sah/percuma.
+- [ ] **MILESTONE 03 — Audio Integration:** Ambient audio, SFX, music, kawalan audio & ujian kebenaran browser.
+- [ ] **MILESTONE 04 — Animation & Atmosphere Polish:** Animasi transisi, penambahbaikan kesan seram, dialog & maklum balas interaksi.
+- [ ] **MILESTONE 05 — Mobile & Accessibility Polish:** Ujian semua saiz skrin, kawalan audio, visual accessibility, keterbacaan teks & prestasi.
+
+---
+
+## PHASE 10 — TESTING & RELEASE
+
+**Objective:** Memastikan BLOK C stabil dan bersedia untuk diterbitkan.
+
+- [ ] **MILESTONE 01 — Functional Testing:** Main menu, dialogue, exploration, inventory, evidence, player status.
+- [ ] **MILESTONE 02 — Story & Ending Testing:** Tujuh chapter, branching dialogue, Friend Trust & Safety, semua ending termasuk secret ending.
+- [ ] **MILESTONE 03 — Bug Fixing & Performance:** Pembaikan ralat JS, interaksi rosak, isu save, isu UI & pengoptimuman prestasi.
+- [ ] **MILESTONE 04 — Deployment:** Penyediaan repositori GitHub, GitHub Pages, semakan relative paths & ujian deployment sebenar.
+- [ ] **MILESTONE 05 — Final Release v1.0.0:** Lengkapkan README, Credits, Changelog, pengesahan akhir & penetapan versi v1.0.0.

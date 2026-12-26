@@ -1,0 +1,18 @@
+# Sistem Operasi
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Log & Fail Sementara
+*.log
+tmp/
+temp/
+
+# Kebergantungan (jika ada alat pengujian tempatan)
+node_modules/
