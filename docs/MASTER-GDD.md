@@ -745,11 +745,12 @@ Jangan gunakan kesan yang boleh menyebabkan pemain sukar membaca teks atau menga
 
 Main menu perlu mempunyai:
 
-- New Game.
-- Continue.
-- Load Game.
-- Settings.
-- Credits.
+- New Game (`Permainan Baharu` — input nama protagonis & permulaan state sesi).
+- Continue (`Sambung Permainan` — aktif hanya apabila fail simpanan sah wujud dalam LocalStorage).
+- Load Game (`Muatkan Permainan` — memaparkan fail simpanan sebenar dari LocalStorage tanpa slot rekaan).
+- Settings (`Tetapan` — audio, kelajuan teks, kesan visual, tahap seram, bahasa rasmi Bahasa Melayu & tetapan asal).
+- Credits (`Kredit` — BLOK C, Starless Studio, Contz, versi permainan).
+- Exit (`Keluar` — paparan mesra pelayar web memandangkan pelayar menyekat penutupan tab automatik).
 
 Continue perlu dikawal berdasarkan kewujudan save yang sah.
 

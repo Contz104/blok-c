@@ -1,28 +1,33 @@
 /* ==========================================================================
    BLOK C — Main Stylesheet
    Developer: Starless Studio | Creator: Contz
-   Phase 01 — Project Foundation (Palet Seram Asrama & Token Susun Atur Portrait)
+   Palet seram asrama Malaysia, tipografi, suasana terkawal & komponen asas UI.
    ========================================================================== */
 
 :root {
-  /* Palet Warna Rasmi BLOK C (Gelap, Redup, Merah Gelap) */
-  --color-bg-deep: #070709;
-  --color-bg-primary: #0d0d11;
-  --color-bg-surface: #14141a;
-  --color-bg-elevated: #1c1c24;
-  --color-bg-paper-dark: #171513;
+  /* Palet Warna Rasmi BLOK C (Hitam, Kelabu Gelap, Merah Gelap Redup) */
+  --color-bg-deep: #060608;
+  --color-bg-primary: #0c0c10;
+  --color-bg-surface: #131318;
+  --color-bg-elevated: #1b1a21;
+  --color-bg-panel: rgba(17, 16, 21, 0.9);
 
-  --color-accent-red: #7a161c;
-  --color-accent-red-bright: #a31f27;
-  --color-accent-red-muted: rgba(122, 22, 28, 0.28);
+  --color-accent-red: #78171d;
+  --color-accent-red-bright: #a8232b;
+  --color-accent-red-soft: rgba(120, 23, 29, 0.24);
+  --color-accent-red-glow: rgba(168, 35, 43, 0.34);
 
-  --color-text-primary: #dbd7cf;
-  --color-text-secondary: #a19c93;
-  --color-text-muted: #706c65;
+  --color-text-primary: #e0dad0;
+  --color-text-secondary: #a59f95;
+  --color-text-muted: #767169;
 
-  --color-border-subtle: rgba(219, 215, 207, 0.09);
-  --color-border-accent: rgba(163, 31, 39, 0.45);
-  --color-status-error: #d9534f;
+  --color-border-subtle: rgba(224, 218, 208, 0.1);
+  --color-border-strong: rgba(224, 218, 208, 0.2);
+  --color-border-accent: rgba(168, 35, 43, 0.55);
+
+  --color-focus-ring: #d65159;
+  --color-error-text: #f3c4c7;
+  --color-error-bg: rgba(120, 23, 29, 0.34);
 
   /* Tipografi */
   --font-display: "Georgia", "Times New Roman", serif;
@@ -30,12 +35,12 @@
   --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Consolas", "Courier New", monospace;
 
-  /* Token Susun Atur Portrait Text-Adventure (Rujukan Fasa 02+) */
-  --layout-portrait-max: 540px;
+  /* Skala Susun Atur Portrait Text-Adventure */
+  --layout-portrait-max: 520px;
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --transition-fast: 180ms ease;
-  --transition-base: 320ms ease;
+  --radius-md: 6px;
+  --transition-fast: 160ms ease;
+  --transition-screen: 260ms ease;
 }
 
 *,
@@ -54,9 +59,50 @@ body {
   background-color: var(--color-bg-deep);
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Bar skrol gelap selaras suasana seram */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #363440 #0b0b0f;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b0b0f;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #363440;
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-red);
+}
+
+/* ==========================================================================
+   Bekas Utama & Lapisan Suasana Asrama Lama (CSS Tulen)
+   ========================================================================== */
 
 .app-shell {
   position: relative;
@@ -64,178 +110,253 @@ body {
   min-height: 100dvh;
   width: 100%;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 1.5rem 1rem;
   background:
-    radial-gradient(circle at 50% 24%, rgba(122, 22, 28, 0.14), transparent 55%),
-    linear-gradient(180deg, #0b0b0f 0%, #070709 65%, #050507 100%);
-  padding: 2rem 1.25rem;
+    linear-gradient(180deg, #0b0b0f 0%, #070709 55%, #040406 100%);
 }
 
-.atmosphere-vignette {
+.atmosphere-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 45%,
-    rgba(0, 0, 0, 0.72) 100%
-  );
   z-index: 1;
 }
 
-/* Skrin Asas Phase 01 (Berpusat Menegak Mengikut Arah Portrait) */
-.foundation-screen {
+/* Bayangan siluet koridor dan dinding konkrit asrama lama */
+.atmosphere-corridor {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      transparent 22%,
+      transparent 78%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+}
+
+/* Cahaya malap lampu pendarfluor di bahagian atas pintu masuk */
+.atmosphere-lamp {
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 8%, rgba(214, 210, 198, 0.075), transparent 70%),
+    radial-gradient(circle at 50% 24%, rgba(120, 23, 29, 0.16), transparent 58%);
+  animation: fluorescentBreath 9s ease-in-out infinite;
+}
+
+.atmosphere-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 38%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+@keyframes fluorescentBreath {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  47% {
+    opacity: 0.96;
+  }
+  49% {
+    opacity: 0.68;
+  }
+  51% {
+    opacity: 0.95;
+  }
+  78% {
+    opacity: 0.88;
+  }
+}
+
+/* Kesan tetapan pengguna: Kesan Skrin Dimatikan / Tahap Seram Dikurangkan */
+html[data-screen-effects="off"] .atmosphere-lamp {
+  animation: none;
+  opacity: 0.75;
+}
+
+html[data-screen-effects="off"] .atmosphere-corridor {
+  opacity: 0.35;
+}
+
+html[data-screen-effects="off"] .screen {
+  transition: none;
+}
+
+html[data-horror-intensity="reduced"] .atmosphere-lamp {
+  animation: none;
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 10%, rgba(214, 210, 198, 0.06), transparent 72%),
+    radial-gradient(circle at 50% 24%, rgba(120, 23, 29, 0.08), transparent 58%);
+}
+
+html[data-horror-intensity="reduced"] .atmosphere-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+}
+
+/* Bingkai Menegak Portrait Text-Adventure */
+.portrait-frame {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: var(--layout-portrait-max);
   display: flex;
   flex-direction: column;
-  align-items: center;
+}
+
+.boot-error {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: var(--color-error-text);
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-accent-red-bright);
+  border-radius: var(--radius-sm);
   text-align: center;
-  gap: 1.75rem;
 }
 
-.foundation-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
-}
+/* ==========================================================================
+   Transisi Skrin & Komponen Butang Bersama
+   ========================================================================== */
 
-.studio-label {
-  margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.game-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.65rem, 9vw, 4.4rem);
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
-  line-height: 1.1;
-  color: var(--color-text-primary);
-  text-shadow: 0 0 28px var(--color-accent-red-muted);
-}
-
-.game-tagline {
-  margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-  color: var(--color-text-secondary);
-}
-
-.foundation-card {
+.screen {
   width: 100%;
-  padding: 1.75rem 1.5rem;
-  background-color: rgba(20, 20, 26, 0.82);
-  border: 1px solid var(--color-border-subtle);
-  border-top: 2px solid var(--color-accent-red);
-  border-radius: var(--radius-sm);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transition-screen), transform var(--transition-screen);
 }
 
-.divider-line {
-  width: 56px;
+.screen--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0.25rem 0;
+}
+
+.ornament-divider__line {
+  flex: 1;
   height: 1px;
-  margin: 0 auto 1.25rem;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-accent-red-bright),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
 }
 
-.foundation-summary {
-  margin: 0 0 1.25rem;
-  font-family: var(--font-story);
-  font-size: 1rem;
-  color: var(--color-text-secondary);
+.ornament-divider__diamond {
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-accent-red-bright);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--color-accent-red-glow);
 }
 
-.init-status {
-  margin: 0;
-  display: inline-block;
-  padding: 0.4rem 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--color-text-secondary);
-  background-color: rgba(7, 7, 9, 0.75);
-  border: 1px solid var(--color-border-subtle);
+.ornament-divider--subtle {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.ornament-divider--subtle .ornament-divider__diamond {
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-accent-red);
+}
+
+/* Butang Standard */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
-.init-status--ready {
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--color-accent-red);
+  border-color: var(--color-accent-red-bright);
+  color: #f4efe8;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: #911c23;
+  border-color: #c22c35;
+}
+
+.btn--secondary {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border-strong);
   color: var(--color-text-primary);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: #24232d;
   border-color: var(--color-border-accent);
 }
 
-.init-status--error {
-  color: #f3c6c6;
-  border-color: var(--color-status-error);
-  background-color: rgba(122, 22, 28, 0.35);
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
 }
 
-.foundation-meta {
-  margin: 1.25rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--color-border-subtle);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 1rem;
-  text-align: left;
+.btn--ghost:hover:not(:disabled) {
+  background-color: rgba(224, 218, 208, 0.05);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
 }
 
-.foundation-meta__item {
-  margin: 0;
-  padding: 0.5rem 0.65rem;
-  background-color: rgba(7, 7, 9, 0.45);
+.btn--sm {
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.foundation-meta__item dt {
-  margin: 0 0 0.2rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.foundation-meta__item dd {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.btn-back:hover {
   color: var(--color-text-primary);
-  word-break: break-word;
-}
-
-.noscript-warning {
-  margin: 1rem 0 0;
-  padding: 0.75rem;
-  font-size: 0.875rem;
-  color: #f0c2c5;
-  background-color: rgba(122, 22, 28, 0.25);
-  border: 1px solid var(--color-accent-red);
-  border-radius: var(--radius-sm);
-}
-
-.foundation-footer {
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-}
-
-.foundation-footer p {
-  margin: 0;
+  border-color: var(--color-border-accent);
+  background-color: rgba(120, 23, 29, 0.16);
 }

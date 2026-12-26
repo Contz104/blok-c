@@ -12,6 +12,8 @@ import { EventBus, EVENTS } from "../core/event-bus.js";
 import { ErrorHandler, ERROR_SEVERITY } from "../core/error-handler.js";
 import { ModuleRegistry } from "../core/module-registry.js";
 import { StateManager, GAME_STATES } from "../core/state-manager.js";
+import { SettingsManager } from "../core/settings-manager.js";
+import { SaveInspector } from "../core/save-inspector.js";
 import { LocationFoundation } from "./location-foundation.js";
 import { StoryFoundation } from "./story-foundation.js";
 
@@ -68,6 +70,18 @@ export class GameEngine {
         eventBus: this._eventBus
       });
 
+      const settingsManager = new SettingsManager({
+        config: this._config,
+        eventBus: this._eventBus,
+        errorHandler: this._errorHandler,
+        stateManager
+      });
+
+      const saveInspector = new SaveInspector({
+        config: this._config,
+        errorHandler: this._errorHandler
+      });
+
       const locationFoundation = new LocationFoundation({
         config: this._config,
         stateManager
@@ -79,6 +93,8 @@ export class GameEngine {
       });
 
       this._registry.register("state", stateManager);
+      this._registry.register("settings", settingsManager, { dependencies: ["state"] });
+      this._registry.register("saves", saveInspector, { dependencies: ["state"] });
       this._registry.register("locations", locationFoundation, { dependencies: ["state"] });
       this._registry.register("story", storyFoundation, { dependencies: ["state"] });
 

@@ -18,7 +18,13 @@ export const EVENTS = Object.freeze({
   STATE_CHANGED: "state:changed",
   LOCATION_CHANGED: "location:changed",
   CHAPTER_CHANGED: "chapter:changed",
-  FLAG_CHANGED: "story:flag:changed"
+  FLAG_CHANGED: "story:flag:changed",
+  SETTINGS_LOADED: "settings:loaded",
+  SETTINGS_CHANGED: "settings:changed",
+  SETTINGS_RESET: "settings:reset",
+  SCREEN_CHANGED: "ui:screen:changed",
+  NEW_GAME_STARTED: "game:new:started",
+  SAVE_LOADED: "game:save:loaded"
 });
 
 export class EventBus {

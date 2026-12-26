@@ -280,9 +280,79 @@ export class StateManager {
     return current;
   }
 
+  updateSettings(nextSettings) {
+    if (!nextSettings || typeof nextSettings !== "object") {
+      throw new TypeError("Data tetapan tidak sah.");
+    }
+
+    const previous = cloneValue(this._state.settings);
+    this._state.settings = cloneValue(nextSettings);
+    this._touch("settings", previous, this.getSection("settings"));
+    return this.getSection("settings");
+  }
+
+  /**
+   * Memulihkan data asas permainan daripada rekod simpanan yang telah disahkan.
+   * @param {object} saveData
+   */
+  hydrateFromSave(saveData) {
+    if (!saveData || typeof saveData !== "object") {
+      throw new TypeError("Data simpanan tidak sah untuk dipulihkan.");
+    }
+
+    const base = createInitialState(this._config);
+    const preservedSettings = cloneValue(this._state.settings);
+
+    if (typeof saveData.currentChapter === "string" && saveData.currentChapter.trim() !== "") {
+      base.currentChapter = saveData.currentChapter;
+    }
+
+    if (typeof saveData.currentLocation === "string" && saveData.currentLocation.trim() !== "") {
+      base.currentLocation = saveData.currentLocation;
+    }
+
+    if (saveData.player && typeof saveData.player.name === "string") {
+      base.player.name = saveData.player.name.trim();
+    }
+
+    if (Array.isArray(saveData.inventory)) {
+      base.inventory = cloneValue(saveData.inventory);
+    }
+
+    if (Array.isArray(saveData.evidence)) {
+      base.evidence = cloneValue(saveData.evidence);
+    }
+
+    if (saveData.storyFlags && typeof saveData.storyFlags === "object") {
+      base.storyFlags = { ...base.storyFlags, ...saveData.storyFlags };
+    }
+
+    if (saveData.friendRelationship && typeof saveData.friendRelationship === "object") {
+      base.friendRelationship = {
+        ...base.friendRelationship,
+        ...cloneValue(saveData.friendRelationship)
+      };
+    }
+
+    if (saveData.playerStatus && typeof saveData.playerStatus === "object") {
+      base.playerStatus = {
+        ...base.playerStatus,
+        ...cloneValue(saveData.playerStatus)
+      };
+    }
+
+    base.settings = preservedSettings;
+    const previous = this.getState();
+    this._state = base;
+    this._touch("hydrateFromSave", previous, this.getState());
+    return this.getState();
+  }
+
   reset() {
     const previous = this.getState();
+    const preservedSettings = cloneValue(this._state.settings);
     this._state = createInitialState(this._config);
+    this._state.settings = preservedSettings;
     this._touch("reset", previous, this.getState());
     return this.getState();
   }

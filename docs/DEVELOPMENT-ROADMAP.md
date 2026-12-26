@@ -13,7 +13,7 @@
 | Phase | Name | Milestones Completed | Status |
 | :--- | :--- | :---: | :--- |
 | Phase 01 | Project Foundation | 5 / 5 | Completed |
-| Phase 02 | Main Menu & UI | 0 / 5 | Pending |
+| Phase 02 | Main Menu & UI | 5 / 5 | Completed |
 | Phase 03 | Core Story Engine | 0 / 5 | Pending |
 | Phase 04 | Exploration System | 0 / 5 | Pending |
 | Phase 05 | Inventory & Evidence | 0 / 5 | Pending |
@@ -76,11 +76,11 @@
 
 **Objective:** Membina sistem menu dan antaramuka.
 
-- [ ] **MILESTONE 01 — Main Menu Structure:** New Game, Continue, Load Game, Settings, Credits.
-- [ ] **MILESTONE 02 — Main Menu Visual Design:** Identiti visual BLOK C, latar belakang seram, tipografi, visual hierarchy, hover & interaction feedback.
-- [ ] **MILESTONE 03 — Navigation System:** Sistem navigasi menu, page transition, back navigation, pengesahan semua butang berfungsi.
-- [ ] **MILESTONE 04 — Settings Interface:** Kawalan audio, text speed, visual effects options, simpan tetapan dalam LocalStorage.
-- [ ] **MILESTONE 05 — Responsive UI:** Pengoptimuman desktop, tablet dan mobile (overflow, teks, saiz butang).
+- [x] **MILESTONE 01 — Main Menu Structure:** Permainan Baharu (borang nama protagonis & pengesahan sesi), Sambung Permainan (semakan simpanan sah), Muatkan Permainan (tanpa slot palsu), Tetapan, Kredit, dan Keluar (mesra pelayar).
+- [x] **MILESTONE 02 — Main Menu Visual Design:** Identiti visual seram asrama lama Malaysia (hitam, kelabu gelap, merah gelap), suasana koridor/pendarfluor CSS tulen, tipografi serif, hierarki jelas, dan maklum balas hover/aktif.
+- [x] **MILESTONE 03 — Navigation System:** Pengawal navigasi (`js/ui/navigation-controller.js`) dengan sejarah kembali, transisi *fade* ringan, sokongan kekunci `Escape`, pengesahan sasaran tidak sah, dan fungsi sebenar pada setiap butang.
+- [x] **MILESTONE 04 — Settings Interface:** Pengurus tetapan (`js/core/settings-manager.js`) & UI (`js/ui/settings-ui.js`) bagi kawalan audio, bisukan, kelajuan teks, kesan skrin, gegaran skrin, tahap seram, bahasa rasmi Bahasa Melayu, simpanan LocalStorage, pemulihan data rosak, dan Tetapan Asal.
+- [x] **MILESTONE 05 — Responsive UI:** Pengoptimuman Desktop (`1280x800`), Mudah Alih Portrait (`375x812`) dan Landscape (`812x375`) dengan 0 *horizontal overflow*, 8/8 ujian fungsi lulus dalam Chrome, semakan Edge, dan audit Bahasa Melayu Malaysia (0 perkataan Indonesia).
 
 ---
 

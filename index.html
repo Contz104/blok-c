@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-screen-effects="on" data-screen-shake="on" data-horror-intensity="normal" data-text-speed="normal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BLOK C — Permainan seram supernatural Malaysia berasaskan penerokaan dan penceritaan oleh Starless Studio.">
   <meta name="author" content="Contz — Starless Studio">
-  <meta name="theme-color" content="#08080a">
+  <meta name="theme-color" content="#070709">
   <title>BLOK C — Starless Studio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308080a'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%237a161c' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='bold' fill='%23dbd7cf' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 
@@ -16,53 +16,445 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <div class="atmosphere-vignette" aria-hidden="true"></div>
+    <!-- Lapisan suasana koridor asrama gelap (CSS tulen, terkawal oleh tetapan kesan skrin) -->
+    <div class="atmosphere-layer atmosphere-corridor" aria-hidden="true"></div>
+    <div class="atmosphere-layer atmosphere-lamp" aria-hidden="true"></div>
+    <div class="atmosphere-layer atmosphere-vignette" aria-hidden="true"></div>
 
-    <main class="foundation-screen" role="main" aria-labelledby="game-title">
-      <header class="foundation-header">
-        <p class="studio-label" id="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</p>
-        <h1 id="game-title" class="game-title">BLOK C</h1>
-        <p class="game-tagline" id="game-tagline">&ldquo;Some doors should remain closed.&rdquo;</p>
-      </header>
+    <div class="portrait-frame">
+      <div id="app-boot-error" class="boot-error" role="alert" hidden></div>
 
-      <section class="foundation-card" aria-label="Status Asas Sistem">
-        <div class="divider-line" aria-hidden="true"></div>
-        <p id="foundation-summary" class="foundation-summary">
-          Sebuah asrama sekolah lama. Satu gangguan yang tidak pernah reda.
-          Asas teknikal sistem sedang dimuatkan.
-        </p>
-        <p id="init-status" class="init-status" role="status" aria-live="polite">
-          Memulakan asas sistem...
-        </p>
-        <dl id="foundation-meta" class="foundation-meta" aria-label="Maklumat Asas Sistem" hidden>
-          <div class="foundation-meta__item">
-            <dt>Versi</dt>
-            <dd id="meta-version">-</dd>
+      <noscript>
+        <div class="boot-error">
+          JavaScript diperlukan untuk menjalankan BLOK C. Sila aktifkan JavaScript dalam tetapan pelayar anda.
+        </div>
+      </noscript>
+
+      <!-- =================================================================
+           SKRIN 1: MENU UTAMA
+           ================================================================= -->
+      <section class="screen screen--menu screen--active" data-screen="main-menu" aria-labelledby="menu-game-title">
+        <div class="menu-top-bar">
+          <span id="menu-studio-label" class="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</span>
+          <span id="menu-version-badge" class="version-pill">v0.2.0-development</span>
+        </div>
+
+        <header class="menu-hero">
+          <div class="doorway-arch" aria-hidden="true">
+            <span class="doorway-arch__plaque">ASRAMA LAMA</span>
           </div>
-          <div class="foundation-meta__item">
-            <dt>Fasa</dt>
-            <dd id="meta-phase">-</dd>
+          <h1 id="menu-game-title" class="game-title" tabindex="-1">BLOK C</h1>
+          <p id="menu-game-tagline" class="game-tagline">&ldquo;Some doors should remain closed.&rdquo;</p>
+        </header>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-divider__line"></span>
+          <span class="ornament-divider__diamond"></span>
+          <span class="ornament-divider__line"></span>
+        </div>
+
+        <nav class="menu-nav" aria-label="Menu Utama BLOK C">
+          <button type="button" id="btn-new-game" class="menu-btn menu-btn--primary">
+            <span class="menu-btn__marker" aria-hidden="true">&#9670;</span>
+            <span class="menu-btn__content">
+              <span class="menu-btn__label">Permainan Baharu</span>
+              <span class="menu-btn__hint">Mulakan penyiasatan di BLOK C</span>
+            </span>
+          </button>
+
+          <button type="button" id="btn-continue" class="menu-btn menu-btn--disabled" disabled aria-disabled="true">
+            <span class="menu-btn__marker" aria-hidden="true">&#9671;</span>
+            <span class="menu-btn__content">
+              <span class="menu-btn__label">Sambung Permainan</span>
+              <span id="continue-hint" class="menu-btn__hint">Tiada fail simpanan ditemui</span>
+            </span>
+          </button>
+
+          <button type="button" id="btn-load-game" class="menu-btn">
+            <span class="menu-btn__marker" aria-hidden="true">&#9671;</span>
+            <span class="menu-btn__content">
+              <span class="menu-btn__label">Muatkan Permainan</span>
+              <span class="menu-btn__hint">Semak fail simpanan sedia ada</span>
+            </span>
+          </button>
+
+          <button type="button" id="btn-settings" class="menu-btn">
+            <span class="menu-btn__marker" aria-hidden="true">&#9671;</span>
+            <span class="menu-btn__content">
+              <span class="menu-btn__label">Tetapan</span>
+              <span class="menu-btn__hint">Audio, kelajuan teks dan kesan visual</span>
+            </span>
+          </button>
+
+          <div class="menu-nav__secondary-row">
+            <button type="button" id="btn-credits" class="menu-btn menu-btn--compact">
+              <span class="menu-btn__marker" aria-hidden="true">&#9671;</span>
+              <span class="menu-btn__label">Kredit</span>
+            </button>
+
+            <button type="button" id="btn-exit" class="menu-btn menu-btn--compact menu-btn--quiet">
+              <span class="menu-btn__marker" aria-hidden="true">&#10005;</span>
+              <span class="menu-btn__label">Keluar</span>
+            </button>
           </div>
-          <div class="foundation-meta__item">
-            <dt>Modul Teras</dt>
-            <dd id="meta-modules">-</dd>
-          </div>
-          <div class="foundation-meta__item">
-            <dt>Struktur Data</dt>
-            <dd id="meta-data">-</dd>
-          </div>
-        </dl>
-        <noscript>
-          <p class="noscript-warning">
-            JavaScript diperlukan untuk menjalankan BLOK C. Sila aktifkan JavaScript dalam tetapan pelayar anda.
-          </p>
-        </noscript>
+        </nav>
+
+        <footer class="menu-footer">
+          <p id="menu-footer-text">BLOK C &bull; Starless Studio &bull; Dicipta oleh Contz</p>
+        </footer>
       </section>
 
-      <footer class="foundation-footer">
-        <p id="footer-credits">BLOK C &bull; Starless Studio &bull; Dicipta oleh Contz</p>
-      </footer>
-    </main>
+      <!-- =================================================================
+           SKRIN 2: PERMAINAN BAHARU (NAMA PROTAGONIS)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="new-game" aria-labelledby="new-game-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Menu Utama">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">REKOD PELAJAR</span>
+        </header>
+
+        <div class="panel-body">
+          <h2 id="new-game-heading" class="panel-title" tabindex="-1">Permainan Baharu</h2>
+          <p class="panel-lead">
+            Sebelum melangkah ke koridor BLOK C, rekodkan nama watak kau terlebih dahulu.
+          </p>
+
+          <div class="ornament-divider ornament-divider--subtle" aria-hidden="true">
+            <span class="ornament-divider__line"></span>
+            <span class="ornament-divider__diamond"></span>
+            <span class="ornament-divider__line"></span>
+          </div>
+
+          <form id="new-game-form" class="form-stack" novalidate>
+            <div class="field-group">
+              <label for="protagonist-name-input" class="field-label">Nama Pelajar</label>
+              <input
+                type="text"
+                id="protagonist-name-input"
+                name="protagonistName"
+                class="text-input"
+                maxlength="24"
+                autocomplete="off"
+                placeholder="Contoh: Adam, Aiman, Syafiq..."
+                data-autofocus
+                required
+              >
+              <p class="field-help">Nama ini akan digunakan dalam dialog dan rekod penyiasatan sepanjang permainan.</p>
+              <p id="new-game-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="panel-actions">
+              <button type="submit" id="btn-start-investigation" class="btn btn--primary">
+                Mula Penyiasatan
+              </button>
+              <button type="button" class="btn btn--ghost" data-nav-back>
+                Kembali
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 3: PENGESAHAN SESI SEDIA (BATAS JUJUR PHASE 02)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="session-ready" aria-labelledby="session-ready-heading" hidden>
+        <header class="panel-header">
+          <span id="session-badge" class="status-badge">Sesi Baharu Disiapkan</span>
+          <span class="panel-header__tag">BLOK C</span>
+        </header>
+
+        <div class="panel-body">
+          <h2 id="session-ready-heading" class="panel-title" tabindex="-1">Rekod Penyiasatan Sedia</h2>
+
+          <dl class="dossier-list">
+            <div class="dossier-list__row">
+              <dt>Nama Pelajar</dt>
+              <dd id="session-player-name">-</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Babak Semasa</dt>
+              <dd id="session-chapter-name">-</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Lokasi Permulaan</dt>
+              <dd id="session-location-name">-</dd>
+            </div>
+          </dl>
+
+          <p id="session-location-desc" class="dossier-quote"></p>
+
+          <div class="info-note">
+            <p>
+              State asas permainan telah berjaya dimulakan. Enjin dialog dan babak cerita penuh akan diaktifkan pada <strong>Phase 03 — Core Story Engine</strong>.
+            </p>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" id="btn-session-home" class="btn btn--primary" data-nav-home>
+              Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 4: MUATKAN PERMAINAN
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="load-game" aria-labelledby="load-game-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Menu Utama">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">SIMPANAN</span>
+        </header>
+
+        <div class="panel-body">
+          <h2 id="load-game-heading" class="panel-title" tabindex="-1">Muatkan Permainan</h2>
+          <p id="load-status-message" class="panel-status" role="status" aria-live="polite">
+            Menyemak fail simpanan...
+          </p>
+
+          <div id="load-slots-container" class="save-list"></div>
+
+          <div class="panel-actions panel-actions--split">
+            <button type="button" id="btn-refresh-saves" class="btn btn--secondary">
+              Semak Semula
+            </button>
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 5: TETAPAN
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="settings" aria-labelledby="settings-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Menu Utama">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">KONFIGURASI</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="settings-heading" class="panel-title" tabindex="-1">Tetapan</h2>
+          <p id="settings-feedback" class="feedback-toast" role="status" aria-live="polite"></p>
+
+          <!-- Seksyen Audio -->
+          <fieldset class="settings-section">
+            <legend class="settings-section__title">Audio</legend>
+
+            <div class="setting-row setting-row--toggle">
+              <div class="setting-row__label-group">
+                <label for="setting-audio-muted" class="setting-label">Bisukan Semua Audio</label>
+                <span id="val-audio-muted" class="setting-value">Aktif</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-audio-muted">
+                <span class="switch__track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div id="audio-sliders-group" class="sliders-stack">
+              <div class="setting-row">
+                <div class="setting-row__label-group">
+                  <label for="setting-master-volume" class="setting-label">Kelantangan Utama</label>
+                  <output id="val-master-volume" for="setting-master-volume" class="setting-value">80%</output>
+                </div>
+                <input type="range" id="setting-master-volume" class="range-input" min="0" max="100" step="5" value="80">
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-row__label-group">
+                  <label for="setting-music-volume" class="setting-label">Kelantangan Muzik</label>
+                  <output id="val-music-volume" for="setting-music-volume" class="setting-value">60%</output>
+                </div>
+                <input type="range" id="setting-music-volume" class="range-input" min="0" max="100" step="5" value="60">
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-row__label-group">
+                  <label for="setting-sfx-volume" class="setting-label">Kelantangan Kesan Bunyi (SFX)</label>
+                  <output id="val-sfx-volume" for="setting-sfx-volume" class="setting-value">80%</output>
+                </div>
+                <input type="range" id="setting-sfx-volume" class="range-input" min="0" max="100" step="5" value="80">
+              </div>
+            </div>
+
+            <p class="settings-note">
+              Tetapan audio disimpan secara automatik dan akan digunakan sebaik sahaja sistem audio diaktifkan pada Phase 09.
+            </p>
+          </fieldset>
+
+          <!-- Seksyen Teks -->
+          <fieldset class="settings-section">
+            <legend class="settings-section__title">Teks</legend>
+            <div class="setting-row">
+              <span class="setting-label">Kelajuan Teks</span>
+              <div class="segmented-group" role="radiogroup" aria-label="Kelajuan Teks">
+                <label class="segmented-option">
+                  <input type="radio" name="text-speed" value="slow">
+                  <span>Perlahan</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="text-speed" value="normal" checked>
+                  <span>Sederhana</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="text-speed" value="fast">
+                  <span>Pantas</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Seksyen Visual -->
+          <fieldset class="settings-section">
+            <legend class="settings-section__title">Visual &amp; Suasana</legend>
+
+            <div class="setting-row setting-row--toggle">
+              <div class="setting-row__label-group">
+                <label for="setting-screen-effects" class="setting-label">Kesan Skrin</label>
+                <span id="val-screen-effects" class="setting-value">Aktif</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-screen-effects" checked>
+                <span class="switch__track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="setting-row setting-row--toggle">
+              <div class="setting-row__label-group">
+                <label for="setting-screen-shake" class="setting-label">Gegaran Skrin</label>
+                <span id="val-screen-shake" class="setting-value">Aktif</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-screen-shake" checked>
+                <span class="switch__track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <span class="setting-label">Tahap Seram</span>
+              <div class="segmented-group segmented-group--two" role="radiogroup" aria-label="Tahap Seram">
+                <label class="segmented-option">
+                  <input type="radio" name="horror-intensity" value="reduced">
+                  <span>Dikurangkan</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="horror-intensity" value="normal" checked>
+                  <span>Biasa</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Seksyen Bahasa -->
+          <fieldset class="settings-section">
+            <legend class="settings-section__title">Bahasa</legend>
+            <div class="setting-row setting-row--static">
+              <span class="setting-label">Bahasa Paparan</span>
+              <span id="setting-language-value" class="language-badge">Bahasa Melayu (Malaysia)</span>
+            </div>
+            <p class="settings-note">
+              Bahasa Melayu Malaysia ialah bahasa utama rasmi bagi BLOK C v1.0.0.
+            </p>
+          </fieldset>
+
+          <div class="panel-actions panel-actions--split">
+            <button type="button" id="btn-settings-reset" class="btn btn--secondary">
+              Tetapan Asal
+            </button>
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 6: KREDIT
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="credits" aria-labelledby="credits-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Menu Utama">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">KREDIT</span>
+        </header>
+
+        <div class="panel-body">
+          <h2 id="credits-heading" class="panel-title" tabindex="-1">Kredit</h2>
+
+          <div class="credits-emblem">
+            <p id="credits-title" class="credits-emblem__title">BLOK C</p>
+            <p class="credits-emblem__subtitle">Permainan Seram Supernatural Malaysia</p>
+          </div>
+
+          <dl class="dossier-list">
+            <div class="dossier-list__row">
+              <dt>Pembangun</dt>
+              <dd id="credits-developer">Starless Studio</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Pencipta</dt>
+              <dd id="credits-creator">Contz</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Versi</dt>
+              <dd id="credits-version">v0.2.0-development</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Bahasa Utama</dt>
+              <dd id="credits-language">Bahasa Melayu</dd>
+            </div>
+          </dl>
+
+          <p class="credits-note">
+            Dibangunkan khas untuk pelayar web desktop dan mudah alih menggunakan HTML5, CSS3 dan Vanilla JavaScript.
+          </p>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 7: KELUAR (MESRA PELAYAR WEB)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="exit-screen" aria-labelledby="exit-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Menu Utama">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">BLOK C</span>
+        </header>
+
+        <div class="panel-body">
+          <h2 id="exit-heading" class="panel-title" tabindex="-1">Tinggalkan BLOK C?</h2>
+          <p class="panel-lead">
+            Pelayar web tidak membenarkan halaman ditutup secara automatik atas faktor keselamatan.
+          </p>
+          <p class="dossier-quote">
+            Kau boleh menutup tab pelayar ini terus jika ingin berhenti, atau patah balik ke Menu Utama untuk meneruskan penyiasatan.
+          </p>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn--primary" data-nav-home>
+              Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script type="module" src="./js/main.js"></script>
