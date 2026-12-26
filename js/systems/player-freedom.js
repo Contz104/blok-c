@@ -457,7 +457,9 @@ export class PlayerFreedomSystem {
       },
       evidenceDiscovery: {
         count: (state.evidence || []).length,
-        items: [...(state.evidence || [])]
+        items: [...(state.evidence || [])],
+        notesCount: (state.investigation?.notes || []).length,
+        missedOptionalCount: (state.investigation?.missedOptional || []).length
       },
       optionalObjectiveCompletion: {
         total: objectives.length,

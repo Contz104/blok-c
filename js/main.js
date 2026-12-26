@@ -14,6 +14,8 @@ import { MenuUI } from "./ui/menu-ui.js";
 import { SettingsUI } from "./ui/settings-ui.js";
 import { DialogueUI } from "./ui/dialogue-ui.js";
 import { ExplorationUI } from "./ui/exploration-ui.js";
+import { InventoryUI } from "./ui/inventory-ui.js";
+import { JournalUI } from "./ui/journal-ui.js";
 
 function showFatalError(errorRecord) {
   const banner = document.getElementById("app-boot-error");
@@ -51,6 +53,12 @@ async function bootstrap() {
   const explorationUI = new ExplorationUI({ engine, navigation });
   explorationUI.init();
 
+  const inventoryUI = new InventoryUI({ engine, navigation });
+  inventoryUI.init();
+
+  const journalUI = new JournalUI({ engine, navigation });
+  journalUI.init();
+
   document.body.dataset.appReady = "true";
 
   if (GAME_CONFIG.environment.exposeDebugInterface) {
@@ -61,7 +69,9 @@ async function bootstrap() {
       menuUI,
       settingsUI,
       dialogueUI,
-      explorationUI
+      explorationUI,
+      inventoryUI,
+      journalUI
     });
   }
 

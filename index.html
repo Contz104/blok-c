@@ -307,21 +307,140 @@
           </section>
         </div>
 
-        <!-- BAR AKSES BAWAH PORTRAIT TEXT-ADVENTURE (HANYA FUNGSI SEBENAR PHASE 03–04) -->
+        <!-- BAR AKSES BAWAH PORTRAIT TEXT-ADVENTURE (FUNGSI SEBENAR PHASE 03–05) -->
         <nav class="gameplay-dock" aria-label="Navigasi Pantas Permainan">
           <button type="button" id="dock-btn-explore" class="dock-btn">
             <span class="dock-btn__icon" aria-hidden="true">&#9672;</span>
             <span class="dock-btn__label">Teroka</span>
           </button>
+          <button type="button" id="dock-btn-inventory" class="dock-btn">
+            <span class="dock-btn__icon" aria-hidden="true">&#9635;</span>
+            <span class="dock-btn__label">Beg <span id="dock-inventory-count" class="dock-btn__badge">0</span></span>
+          </button>
+          <button type="button" id="dock-btn-journal" class="dock-btn">
+            <span class="dock-btn__icon" aria-hidden="true">&#9783;</span>
+            <span class="dock-btn__label">Jurnal <span id="dock-journal-count" class="dock-btn__badge">0</span></span>
+          </button>
           <button type="button" id="dock-btn-progress" class="dock-btn">
             <span class="dock-btn__icon" aria-hidden="true">&#9737;</span>
             <span class="dock-btn__label">Kemajuan <span id="dock-progress-pct" class="dock-btn__badge">0%</span></span>
           </button>
-          <button type="button" id="dock-btn-chapters" class="dock-btn">
-            <span class="dock-btn__icon" aria-hidden="true">&#9776;</span>
-            <span class="dock-btn__label">7 Chapter</span>
-          </button>
         </nav>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 3D: INVENTORI (BEG PELAJAR — PHASE 05)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="inventory-screen" aria-labelledby="inventory-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">INVENTORI</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="inventory-heading" class="panel-title" tabindex="-1">Beg &amp; Barang</h2>
+          <p id="inventory-current-location" class="panel-status">Lokasi semasa: -</p>
+          <p id="inventory-feedback" class="explore-result explore-result__text" role="status" aria-live="polite" hidden></p>
+
+          <article id="inv-document-viewer" class="document-viewer" hidden>
+            <div class="document-viewer__head">
+              <span id="inv-doc-title" class="document-viewer__title"></span>
+              <button type="button" id="btn-close-inv-doc" class="btn-doc-close">Tutup</button>
+            </div>
+            <pre id="inv-doc-body" class="document-viewer__body"></pre>
+          </article>
+
+          <div id="inventory-items-list" class="inventory-list"></div>
+
+          <article id="inventory-detail-panel" class="inv-detail" hidden>
+            <div class="explore-card__head">
+              <h3 id="inv-detail-name" class="inv-detail__title">-</h3>
+              <span id="inv-detail-category" class="mini-badge">-</span>
+            </div>
+            <p id="inv-detail-desc" class="inv-detail__desc"></p>
+            <p id="inv-detail-meta" class="journal-card__meta"></p>
+            <p id="inv-detail-hint" class="settings-note" hidden></p>
+            <div id="inv-detail-actions" class="explore-card__actions"></div>
+          </article>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 3E: JURNAL PENYIASATAN & BUKTI (PHASE 05)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="journal-screen" aria-labelledby="journal-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">JURNAL BUKTI</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="journal-heading" class="panel-title" tabindex="-1">Jurnal Penyiasatan</h2>
+          <p class="panel-lead">
+            Hanya bukti dan nota yang benar-benar kau temui direkodkan di sini. Kau bebas memilih bukti mana yang ingin disiasat.
+          </p>
+
+          <div class="journal-summary-grid" aria-label="Ringkasan Kemajuan Penyiasatan">
+            <div class="journal-stat">
+              <span class="journal-stat__label">Utama</span>
+              <span id="journal-prog-main" class="journal-stat__val">0/0</span>
+            </div>
+            <div class="journal-stat">
+              <span class="journal-stat__label">Pilihan</span>
+              <span id="journal-prog-opt" class="journal-stat__val">0/0</span>
+            </div>
+            <div class="journal-stat">
+              <span class="journal-stat__label">Rahsia</span>
+              <span id="journal-prog-secret" class="journal-stat__val">0/0</span>
+            </div>
+            <div class="journal-stat">
+              <span class="journal-stat__label">Nota</span>
+              <span id="journal-prog-notes" class="journal-stat__val">0</span>
+            </div>
+          </div>
+
+          <div class="journal-tabs" role="tablist" aria-label="Kategori Bukti">
+            <button type="button" class="journal-tab journal-tab--active" role="tab" aria-selected="true" data-journal-tab="all">
+              Semua <span data-tab-count>0</span>
+            </button>
+            <button type="button" class="journal-tab" role="tab" aria-selected="false" data-journal-tab="documents">
+              Dokumen <span data-tab-count>0</span>
+            </button>
+            <button type="button" class="journal-tab" role="tab" aria-selected="false" data-journal-tab="photographs">
+              Gambar <span data-tab-count>0</span>
+            </button>
+            <button type="button" class="journal-tab" role="tab" aria-selected="false" data-journal-tab="audio_records">
+              Audio <span data-tab-count>0</span>
+            </button>
+            <button type="button" class="journal-tab" role="tab" aria-selected="false" data-journal-tab="personal_belongings">
+              Peribadi <span data-tab-count>0</span>
+            </button>
+            <button type="button" class="journal-tab" role="tab" aria-selected="false" data-journal-tab="paranormal_evidence">
+              Paranormal <span data-tab-count>0</span>
+            </button>
+            <button type="button" class="journal-tab" role="tab" aria-selected="false" data-journal-tab="notes">
+              Nota <span data-tab-count>0</span>
+            </button>
+          </div>
+
+          <div id="journal-entries-list" class="journal-list"></div>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
       </section>
 
       <!-- =================================================================

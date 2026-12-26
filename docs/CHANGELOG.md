@@ -4,6 +4,19 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.5.0-development] — Phase 05: Inventory & Evidence (2026-12-26)
+
+### Milestone 04 & 05 — Investigation Journal, Progression & Verification
+- Membina `js/ui/inventory-ui.js` (`Beg & Barang`) dan `js/ui/journal-ui.js` (`Jurnal Penyiasatan`) dengan 6 bahagian (Dokumen, Gambar, Rakaman Audio, Barang Peribadi, Bukti Paranormal, Nota Penyiasatan), bar akses bawah 4 butang (`Teroka`, `Beg`, `Jurnal`, `Kemajuan`), dan ringkasan kemajuan **Utama / Pilihan / Rahsia**.
+- Menjalankan kesemua 15 skop ujian Phase 05 dalam Chrome Headless (6/6 kumpulan ujian lulus, 15 modul teras, 0 ralat konsol), semakan Edge, tangkapan skrin desktop & mudah alih (`0` *horizontal overflow*), dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+
+### Milestone 01, 02 & 03 — Inventory System, Item Usage & Evidence Collection
+- Membina `js/systems/inventory.js` & `js/data/items.json` (6 item rasmi: `old_key`, `flashlight`, `notebook`, `old_photograph`, `cassette_recording`, `student_id`) dengan pencegahan duplikasi item unik, kawalan buang item dibenarkan, dan penggunaan kontekstual tanpa menghabiskan item bukan *consumable*.
+- Membina `js/systems/evidence.js` & `js/data/clues.json` (10 bukti merentasi 5 kategori rasmi) dengan pencegahan duplikasi, nota penyiasatan berasaskan penemuan sebenar sahaja, dan sokongan `markOptionalMissed()` selaras prinsip Player Freedom.
+- Mengintegrasikan `InventorySystem` & `EvidenceSystem` ke dalam `InteractionEngine`, `PlayerFreedomSystem` (persediaan Ending), dan `GameEngine` (15 modul teras; versi `0.5.0-development`).
+
+---
+
 ## [0.4.0-development] — Phase 04: Exploration System (2026-12-26)
 
 ### Milestone 05 — Exploration Progress, UI & Verification

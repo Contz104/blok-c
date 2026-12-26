@@ -108,6 +108,10 @@ export function createInitialState(config = GAME_CONFIG) {
 
     inventory: [],
     evidence: [],
+    investigation: {
+      notes: [],
+      missedOptional: []
+    },
     storyFlags: createInitialStoryFlags(),
     storyProgress: createInitialStoryProgress(),
     playerFreedom: createInitialPlayerFreedom(),
@@ -495,6 +499,33 @@ export class StateManager {
     return this._state.inventory.some((entry) => (typeof entry === "string" ? entry === itemId : entry?.id === itemId));
   }
 
+  updateInventory(updater) {
+    const previous = cloneValue(this._state.inventory);
+    const draft = cloneValue(this._state.inventory);
+    const next = typeof updater === "function" ? (updater(draft) || draft) : cloneValue(updater);
+    this._state.inventory = Array.isArray(next) ? next : previous;
+    this._touch("inventory", previous, this.getSection("inventory"));
+    return this.getSection("inventory");
+  }
+
+  updateEvidence(updater) {
+    const previous = cloneValue(this._state.evidence);
+    const draft = cloneValue(this._state.evidence);
+    const next = typeof updater === "function" ? (updater(draft) || draft) : cloneValue(updater);
+    this._state.evidence = Array.isArray(next) ? next : previous;
+    this._touch("evidence", previous, this.getSection("evidence"));
+    return this.getSection("evidence");
+  }
+
+  updateInvestigation(updater) {
+    const previous = cloneValue(this._state.investigation);
+    const draft = cloneValue(this._state.investigation);
+    const next = typeof updater === "function" ? (updater(draft) || draft) : { ...draft, ...cloneValue(updater) };
+    this._state.investigation = next;
+    this._touch("investigation", previous, this.getSection("investigation"));
+    return this.getSection("investigation");
+  }
+
   /**
    * Antaramuka integrasi bersih untuk menambah bukti unik (sedia untuk Evidence System Phase 05).
    * @param {{ id: string, name: string, category?: string, description?: string, locationId?: string, chapterId?: string }} evidence
@@ -569,6 +600,13 @@ export class StateManager {
 
     if (Array.isArray(saveData.evidence)) {
       base.evidence = cloneValue(saveData.evidence);
+    }
+
+    if (saveData.investigation && typeof saveData.investigation === "object") {
+      base.investigation = {
+        notes: Array.isArray(saveData.investigation.notes) ? cloneValue(saveData.investigation.notes) : [],
+        missedOptional: Array.isArray(saveData.investigation.missedOptional) ? cloneValue(saveData.investigation.missedOptional) : []
+      };
     }
 
     if (saveData.storyFlags && typeof saveData.storyFlags === "object") {

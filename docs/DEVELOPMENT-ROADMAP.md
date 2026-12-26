@@ -16,7 +16,7 @@
 | Phase 02 | Main Menu & UI | 5 / 5 | Completed |
 | Phase 03 | Core Story Engine | 5 / 5 | Completed |
 | Phase 04 | Exploration System | 5 / 5 | Completed |
-| Phase 05 | Inventory & Evidence | 0 / 5 | Pending |
+| Phase 05 | Inventory & Evidence | 5 / 5 | Completed |
 | Phase 06 | Player & Horror Systems | 0 / 5 | Pending |
 | Phase 07 | Main Story Content | 0 / 5 | Pending |
 | Phase 08 | Ending & Save Systems | 0 / 5 | Pending |
@@ -117,13 +117,13 @@
 
 ## PHASE 05 — INVENTORY & EVIDENCE
 
-**Objective:** Membina sistem item dan penyiasatan.
+**Objective:** Membina sistem item, penggunaan item, pengumpulan bukti dan jurnal penyiasatan selari prinsip Player Freedom.
 
-- [ ] **MILESTONE 01 — Inventory System:** Tambah/buang item, paparan item & deskripsi.
-- [ ] **MILESTONE 02 — Item Usage:** Interaksi item pada objek, syarat tertentu, halang penggunaan konteks salah.
-- [ ] **MILESTONE 03 — Evidence Collection:** Pangkalan data bukti, penemuan bukti, lokasi penemuan, kaitan chapter.
-- [ ] **MILESTONE 04 — Investigation Journal:** Jurnal bukti, kategori bukti, deskripsi & senarai bukti terkumpul.
-- [ ] **MILESTONE 05 — Investigation Progression:** Hubungan bukti dengan story flags, buka dialog & lokasi berdasarkan bukti, ujian menyeluruh.
+- [x] **MILESTONE 01 — Inventory System:** `js/systems/inventory.js`, `js/data/items.json` (6 item rasmi) & `js/ui/inventory-ui.js` — tambah/buang item dibenarkan, pemilihan, pemeriksa butiran, metadata lokasi & chapter, pencegahan duplikasi item unik, dan paparan kosong.
+- [x] **MILESTONE 02 — Item Usage:** Penggunaan kontekstual semua 6 item (`old_key`, `flashlight`, `notebook`, `old_photograph`, `cassette_recording`, `student_id`), pengesahan sasaran sah/tidak sah tanpa menghabiskan item bukan *consumable* atau merosakkan state.
+- [x] **MILESTONE 03 — Evidence Collection:** `js/systems/evidence.js` & `js/data/clues.json` (10 bukti merentasi kesemua 5 kategori: Dokumen, Gambar, Rakaman Audio, Barang Peribadi, Bukti Paranormal) dengan pencegahan duplikasi dan rekod nota automatik hanya bagi penemuan sebenar.
+- [x] **MILESTONE 04 — Investigation Journal:** `js/ui/journal-ui.js` memaparkan 6 bahagian (5 kategori bukti + Nota Penyiasatan), tab penapisan dengan bilangan langsung, mesej kosong tanpa mendedahkan bukti belum ditemui, serta akses terus dari bar bawah *portrait text-adventure*.
+- [x] **MILESTONE 05 — Investigation Progression & Testing:** Penjejakan **Penyiasatan Utama**, **Pilihan**, dan **Penemuan Rahsia** bersepadu dengan `StoryEngine` & `EndingPreparation`, disahkan melalui kesemua 15 skop ujian Chrome Headless, semakan Edge, dan audit Bahasa Melayu.
 
 ---
 

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Pangkalan data bukti penyiasatan BLOK C merentasi 5 kategori rasmi (Phase 05 Evidence & Investigation Journal).",
+  "categories": [
+    { "id": "documents", "label": "Dokumen" },
+    { "id": "photographs", "label": "Gambar" },
+    { "id": "audio_records", "label": "Rakaman Audio" },
+    { "id": "personal_belongings", "label": "Barang Peribadi" },
+    { "id": "paranormal_evidence", "label": "Bukti Paranormal" }
+  ],
+  "evidence": [
+    {
+      "id": "ev_student_records",
+      "name": "Rekod Penghuni 2009 (Hafizuddin)",
+      "category": "documents",
+      "classification": "main",
+      "description": "Buku daftar asrama sesi 2009 mencatatkan kehilangan pelajar bernama Hafizuddin bin Salleh (5 Sains, Dormitori 2B) pada 14 Ogos 2009. Siasatan dalaman ditutup atas arahan pengurusan lama.",
+      "discoveryMethod": "Membaca Buku Rekod Pelajar Lama di Pejabat Warden",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": ["discoveredOldRecords"],
+      "relatedItems": [],
+      "journalNote": {
+        "id": "note_student_records",
+        "title": "Kehilangan Pelajar 14 Ogos 2009",
+        "text": "Rekod di Pejabat Warden menunjukkan Hafizuddin bin Salleh hilang pada 14 Ogos 2009 dan kes itu ditutup secara senyap."
+      }
+    },
+    {
+      "id": "ev_disciplinary_memo",
+      "name": "Laporan Dalaman Ogos 2009",
+      "category": "documents",
+      "classification": "optional",
+      "description": "Memo sulit bertarikh 16 Ogos 2009 merekodkan aduan pintu stor tingkat bawah sering dikunci dari luar, lalu bilik belakang stor ditutup terus daripada pelajar.",
+      "discoveryMethod": "Membuka kabinet berkunci dan membaca laporan di Pejabat Warden",
+      "relatedCharacter": "Cikgu Razak / Pengurusan Lama",
+      "relatedFlags": ["discoveredOldRecords"],
+      "relatedItems": ["old_key"],
+      "journalNote": {
+        "id": "note_disciplinary_memo",
+        "title": "Bilik Belakang Stor Ditutup",
+        "text": "Dua hari selepas kehilangan Hafizuddin, pihak pengurusan mengarahkan bilik belakang stor tingkat bawah ditutup sepenuhnya."
+      }
+    },
+    {
+      "id": "ev_hidden_letter",
+      "name": "Surat Tersembunyi Hafizuddin",
+      "category": "documents",
+      "classification": "secret",
+      "description": "Surat bertarikh 13 Ogos 2009 mendedahkan Hafizuddin tidak melarikan diri—seseorang mengunci pintu stor dari luar ketika dia cuba mengambil semula buku rekod yang hilang.",
+      "discoveryMethod": "Membaca surat di bawah kaca meja dalam Bilik Lama Terkunci",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": ["discoveredStudentIdentity"],
+      "relatedItems": [],
+      "journalNote": {
+        "id": "note_hidden_letter",
+        "title": "Kebenaran Malam 13 Ogos",
+        "text": "Hafizuddin tidak melarikan diri dari asrama. Dia dikunci di dalam bilik stor ketika cuba mendapatkan semula rekod yang hilang."
+      }
+    },
+    {
+      "id": "ev_old_photo",
+      "name": "Gambar Pelajar Lama (2009)",
+      "category": "photographs",
+      "classification": "optional",
+      "description": "Gambar kelas tahun 2009 yang ditemui di dalam kotak barang tidak dituntut di Bilik Stor Lama. Seorang pelajar di barisan belakang dibulatkan dengan dakwat hitam.",
+      "discoveryMethod": "Menemui gambar lama di dalam kotak di Bilik Stor Lama",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": [],
+      "relatedItems": ["old_photograph"],
+      "journalNote": {
+        "id": "note_old_photo",
+        "title": "Wajah Yang Dibulatkan",
+        "text": "Ada seseorang sengaja membulatkan wajah seorang pelajar sesi 2009 dalam gambar kelas yang tersimpan di Bilik Stor Lama."
+      }
+    },
+    {
+      "id": "ev_cassette_voice",
+      "name": "Rakaman Suara Kaset 2009",
+      "category": "audio_records",
+      "classification": "optional",
+      "description": "Transkrip rakaman kaset lama memaparkan suara remaja yang tercungap-cungap mengetuk pintu besi: \"Tolong buka pintu ni... aku tahu kau masih dekat luar. Jangan tinggalkan aku dalam gelap.\"",
+      "discoveryMethod": "Menyemak Rakaman Kaset Lama daripada inventori",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": ["discoveredEntityPast"],
+      "relatedItems": ["cassette_recording"],
+      "journalNote": {
+        "id": "note_cassette_voice",
+        "title": "Suara di Sebalik Pintu Besi",
+        "text": "Rakaman kaset lama menyimpan suara pelajar yang terkunci dalam gelap sambil memanggil orang di luar pintu."
+      }
+    },
+    {
+      "id": "ev_student_id",
+      "name": "Kad Pelajar Lama (2009)",
+      "category": "personal_belongings",
+      "classification": "optional",
+      "description": "Kad pelajar retak bertarikh 2009 dengan nama separa 'Hafiz... — 5 Sains' yang ditemui terselit di sudut gelap Tandas Asrama.",
+      "discoveryMethod": "Menyuluh sudut gelap Tandas Asrama menggunakan Lampu Suluh",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": [],
+      "relatedItems": ["student_id", "flashlight"],
+      "journalNote": {
+        "id": "note_student_id",
+        "title": "Kad Pelajar di Tandas",
+        "text": "Kad pelajar tahun 2009 milik 'Hafiz' ditemui di sudut gelap tandas, tidak jauh dari tempat Farid ternampak kelibat."
+      }
+    },
+    {
+      "id": "ev_bed_carving",
+      "name": "Ukiran Tarikh di Katil Dormitori",
+      "category": "paranormal_evidence",
+      "classification": "optional",
+      "description": "Tarikh '14.08.2009' terukir halus di bawah bingkai besi katil dormitori—tarikh yang sama dengan kejadian lama di BLOK C.",
+      "discoveryMethod": "Menyiasat katil besi di Dormitori",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": [],
+      "relatedItems": [],
+      "journalNote": {
+        "id": "note_bed_carving",
+        "title": "Tarikh 14.08.2009",
+        "text": "Tarikh 14 Ogos 2009 terukir di bawah katil dormitori kau sendiri."
+      }
+    },
+    {
+      "id": "ev_wall_scratch",
+      "name": "Tulisan Dinding Koridor",
+      "category": "paranormal_evidence",
+      "classification": "optional",
+      "description": "Tulisan lama 'Jangan tutup pintu itu' terdedah semula di bawah lapisan cat dinding Koridor Asrama.",
+      "discoveryMethod": "Menyiasat contengan di dinding Koridor Asrama",
+      "relatedCharacter": "Entiti BLOK C",
+      "relatedFlags": [],
+      "relatedItems": [],
+      "journalNote": {
+        "id": "note_wall_scratch",
+        "title": "Amaran Pada Dinding",
+        "text": "Seseorang pernah mencakar ayat 'Jangan tutup pintu itu' di dinding koridor tingkat dua."
+      }
+    },
+    {
+      "id": "ev_mirror_handprint",
+      "name": "Kesan Tapak Tangan pada Cermin",
+      "category": "paranormal_evidence",
+      "classification": "optional",
+      "description": "Kesan wap berbentuk tapak tangan muncul secara ganjil pada cermin Tandas Asrama yang kosong sebelum hilang perlahan-lahan.",
+      "discoveryMethod": "Menyiasat cermin sinki di Tandas Asrama",
+      "relatedCharacter": "Entiti BLOK C",
+      "relatedFlags": [],
+      "relatedItems": [],
+      "journalNote": {
+        "id": "note_mirror_handprint",
+        "title": "Kesan Wap di Tandas",
+        "text": "Tandas asrama menunjukkan gangguan fizikal yang jelas walaupun tiada sesiapa di dalamnya."
+      }
+    },
+    {
+      "id": "ev_rooftop_initials",
+      "name": "Inisial 'H.S.' di Tangki Air",
+      "category": "paranormal_evidence",
+      "classification": "optional",
+      "description": "Inisial 'H.S.' digores dalam pada tangga besi tangki air di Bumbung Asrama.",
+      "discoveryMethod": "Menyiasat Tangki Air Utama di Bumbung Asrama",
+      "relatedCharacter": "Pelajar Lama (Hafizuddin)",
+      "relatedFlags": [],
+      "relatedItems": [],
+      "journalNote": {
+        "id": "note_rooftop_initials",
+        "title": "Jejak Inisial H.S.",
+        "text": "Inisial 'H.S.' di tangki air bumbung sepadan dengan nama Hafizuddin bin Salleh."
+      }
+    }
+  ]
+}

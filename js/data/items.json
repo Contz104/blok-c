@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Pangkalan data item permainan BLOK C (Phase 05 Inventory System).",
+  "items": [
+    {
+      "id": "old_key",
+      "name": "Kunci Lama",
+      "category": "key",
+      "categoryLabel": "Kunci",
+      "description": "Kunci besi berkarat dengan tag kertas pudar bertulis 'STOR BAWAH'. Sesuai untuk mangga atau kabinet lama tertentu di BLOK C.",
+      "iconRef": "./assets/images/items/old_key.webp",
+      "unique": true,
+      "usable": true,
+      "consumable": false,
+      "removable": false,
+      "usageHint": "Gunakan di hadapan pintu Bilik Stor Lama atau kabinet fail berkunci di Pejabat Warden.",
+      "relatedFlags": []
+    },
+    {
+      "id": "flashlight",
+      "name": "Lampu Suluh",
+      "category": "tool",
+      "categoryLabel": "Peralatan",
+      "description": "Lampu suluh logam lama milik kau. Cahayanya sedikit malap tetapi cukup untuk menerangi sudut gelap di asrama.",
+      "iconRef": "./assets/images/items/flashlight.webp",
+      "unique": true,
+      "usable": true,
+      "consumable": false,
+      "removable": false,
+      "usageHint": "Gunakan di kawasan gelap seperti sudut belakang Tandas Asrama atau Bilik Stor Lama.",
+      "relatedFlags": []
+    },
+    {
+      "id": "notebook",
+      "name": "Buku Nota Farid",
+      "category": "document",
+      "categoryLabel": "Dokumen",
+      "description": "Buku latihan berkulit biru milik Farid yang merekodkan masa dan corak gangguan yang dialaminya di BLOK C.",
+      "iconRef": "./assets/images/items/notebook.webp",
+      "unique": true,
+      "usable": true,
+      "consumable": false,
+      "removable": true,
+      "usageHint": "Boleh dibuka bila-bila masa untuk menyemak catatan waktu gangguan Farid.",
+      "relatedFlags": ["helpedFriend"]
+    },
+    {
+      "id": "old_photograph",
+      "name": "Gambar Lama",
+      "category": "photograph",
+      "categoryLabel": "Gambar",
+      "description": "Gambar kelas sesi 2009 yang pudar dan kekuningan. Wajah seorang pelajar di barisan belakang dibulatkan dengan dakwat hitam.",
+      "iconRef": "./assets/images/items/old_photograph.webp",
+      "unique": true,
+      "usable": true,
+      "consumable": false,
+      "removable": true,
+      "usageHint": "Teliti butiran gambar atau bandingkan dengan rekod pelajar yang ditemui.",
+      "relatedFlags": ["discoveredOldRecords", "discoveredStudentIdentity"]
+    },
+    {
+      "id": "cassette_recording",
+      "name": "Rakaman Kaset Lama",
+      "category": "audio",
+      "categoryLabel": "Audio",
+      "description": "Pita kaset lama berlabel tulisan tangan 'Untuk sesiapa yang jumpa'. Pita magnetiknya masih elok dan boleh diperiksa.",
+      "iconRef": "./assets/images/items/cassette_recording.webp",
+      "unique": true,
+      "usable": true,
+      "consumable": false,
+      "removable": true,
+      "usageHint": "Semak rakaman kaset untuk mendapatkan transkrip suara yang tersimpan.",
+      "relatedFlags": ["discoveredEntityPast"]
+    },
+    {
+      "id": "student_id",
+      "name": "Kad Pelajar Lama",
+      "category": "personal_belonging",
+      "categoryLabel": "Barang Peribadi",
+      "description": "Kad pelajar tahun 2009 yang retak di penjuru. Nama di hadapannya masih boleh dibaca separuh: 'Hafiz... — Tingkatan 5 Sains'.",
+      "iconRef": "./assets/images/items/student_id.webp",
+      "unique": true,
+      "usable": true,
+      "consumable": false,
+      "removable": false,
+      "usageHint": "Teliti butiran kad pelajar dan padankan dengan rekod penghuni asrama.",
+      "relatedFlags": ["discoveredStudentIdentity"]
+    }
+  ]
+}

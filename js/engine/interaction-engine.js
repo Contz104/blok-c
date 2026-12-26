@@ -32,7 +32,9 @@ export class InteractionEngine {
     locationFoundation,
     storyFoundation,
     explorationEngine,
-    consequenceSystem
+    consequenceSystem,
+    inventorySystem = null,
+    evidenceSystem = null
   }) {
     this._eventBus = eventBus;
     this._stateManager = stateManager;
@@ -40,6 +42,8 @@ export class InteractionEngine {
     this._storyFoundation = storyFoundation;
     this._explorationEngine = explorationEngine;
     this._consequenceSystem = consequenceSystem;
+    this._inventorySystem = inventorySystem;
+    this._evidenceSystem = evidenceSystem;
   }
 
   init() {
@@ -187,47 +191,70 @@ export class InteractionEngine {
       }
     });
 
-    // Tambah item unik (tanpa duplikasi apabila diulang)
+    // Tambah item unik melalui InventorySystem (tanpa duplikasi)
     let itemAdded = null;
     if (resolvedAction.item) {
-      const added = this._stateManager.addInventoryItem(resolvedAction.item);
-      if (added) {
-        itemAdded = resolvedAction.item;
-        this._stateManager.updateExploration((draft) => {
-          if (!draft.itemsDiscovered.includes(resolvedAction.item.id)) {
-            draft.itemsDiscovered.push(resolvedAction.item.id);
-          }
-        });
-        feedback.push(`Item diperoleh: ${resolvedAction.item.name}`);
-        this._eventBus.emit(EVENTS.ITEM_ACQUIRED, {
-          item: resolvedAction.item,
+      if (this._inventorySystem) {
+        const invRes = this._inventorySystem.addItem(resolvedAction.item, {
           locationId: currentLocId,
-          objectId: obj.id
+          chapterId: state.currentChapter
         });
+        if (invRes.added) {
+          itemAdded = invRes.item;
+          feedback.push(`Item diperoleh: ${invRes.item.name}`);
+        }
+      } else {
+        const added = this._stateManager.addInventoryItem(resolvedAction.item);
+        if (added) {
+          itemAdded = resolvedAction.item;
+          this._stateManager.updateExploration((draft) => {
+            if (!draft.itemsDiscovered.includes(resolvedAction.item.id)) {
+              draft.itemsDiscovered.push(resolvedAction.item.id);
+            }
+          });
+          feedback.push(`Item diperoleh: ${resolvedAction.item.name}`);
+          this._eventBus.emit(EVENTS.ITEM_ACQUIRED, {
+            item: resolvedAction.item,
+            locationId: currentLocId,
+            objectId: obj.id
+          });
+        }
       }
     }
 
-    // Tambah bukti unik (tanpa duplikasi apabila diulang)
+    // Tambah bukti unik melalui EvidenceSystem (tanpa duplikasi)
     let evidenceAdded = null;
     if (resolvedAction.evidence) {
-      const added = this._stateManager.addEvidence({
-        ...resolvedAction.evidence,
-        locationId: currentLocId,
-        chapterId: state.currentChapter
-      });
-      if (added) {
-        evidenceAdded = resolvedAction.evidence;
-        this._stateManager.updateExploration((draft) => {
-          if (!draft.evidenceDiscovered.includes(resolvedAction.evidence.id)) {
-            draft.evidenceDiscovered.push(resolvedAction.evidence.id);
-          }
-        });
-        feedback.push(`Bukti baharu ditemui: ${resolvedAction.evidence.name}`);
-        this._eventBus.emit(EVENTS.EVIDENCE_DISCOVERED, {
-          evidence: resolvedAction.evidence,
+      if (this._evidenceSystem) {
+        const evRes = this._evidenceSystem.collectEvidence(resolvedAction.evidence, {
           locationId: currentLocId,
-          objectId: obj.id
+          chapterId: state.currentChapter,
+          method: `${resolvedAction.label || actionType}: ${obj.name}`
         });
+        if (evRes.added) {
+          evidenceAdded = evRes.evidence;
+          feedback.push(`Bukti baharu ditemui: ${evRes.evidence.name}`);
+        }
+      } else {
+        const added = this._stateManager.addEvidence({
+          ...resolvedAction.evidence,
+          locationId: currentLocId,
+          chapterId: state.currentChapter
+        });
+        if (added) {
+          evidenceAdded = resolvedAction.evidence;
+          this._stateManager.updateExploration((draft) => {
+            if (!draft.evidenceDiscovered.includes(resolvedAction.evidence.id)) {
+              draft.evidenceDiscovered.push(resolvedAction.evidence.id);
+            }
+          });
+          feedback.push(`Bukti baharu ditemui: ${resolvedAction.evidence.name}`);
+          this._eventBus.emit(EVENTS.EVIDENCE_DISCOVERED, {
+            evidence: resolvedAction.evidence,
+            locationId: currentLocId,
+            objectId: obj.id
+          });
+        }
       }
     }
 

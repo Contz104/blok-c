@@ -455,56 +455,33 @@ Elakkan bahasa Indonesia dan ayat yang terlalu formal untuk perbualan pelajar.
 
 ## 7.4 Inventory System
 
-Pemain boleh mengumpulkan dan menggunakan item.
+Pemain boleh mengumpulkan, memeriksa, menggunakan dan (jika dibenarkan) mengeluarkan item melalui `js/systems/inventory.js` & `js/ui/inventory-ui.js` dengan pangkalan data `js/data/items.json`.
 
-Item permulaan atau item yang boleh ditemui:
+Item rasmi yang boleh ditemui melalui penerokaan (tiada item diberikan secara automatik pada awal permainan):
 
-1. Old Key.
-2. Flashlight.
-3. Notebook.
-4. Old Photograph.
-5. Cassette Recording.
-6. Student ID.
+1. `old_key` (Kunci Lama) — membuka kunci Bilik Stor Lama dan kabinet berkunci di Pejabat Warden (tidak membuka pintu tidak berkaitan dan tidak habis digunakan).
+2. `flashlight` (Lampu Suluh) — menyuluh sudut gelap Tandas Asrama dan kawasan gelap asrama.
+3. `notebook` (Buku Nota Farid) — menyemak catatan masa gangguan Farid dan merekod nota penyiasatan.
+4. `old_photograph` (Gambar Lama) — meneliti gambar kelas 2009 dan memadankannya dengan rekod pelajar apabila ditemui.
+5. `cassette_recording` (Rakaman Kaset Lama) — memaparkan transkrip rakaman 2009 serta menemui bukti audio `ev_cassette_voice` (main balik audio diaktifkan pada Phase 09).
+6. `student_id` (Kad Pelajar Lama) — menyemak identiti pelajar 2009 dan mengesahkan padanan dengan rekod rasmi.
 
-Item perlu mempunyai:
-
-- Item ID.
-- Name.
-- Description.
-- Image or icon.
-- Item category.
-- Usable status.
-- Related story flags.
-
-Jangan masukkan semua item dalam inventory sejak awal permainan.
-
-Item perlu diperoleh melalui gameplay.
+Setiap item menyokong: `id`, `name`, `description`, `category`, `iconRef`, `quantity`, `unique`, `usable`, `consumable`, `removable`, `usageHint`, `acquiredLocationId`, `acquiredChapterId`, `currentState`, `usedCount`, dan `relatedFlags`. Item unik dilindungi daripada duplikasi, dan penggunaan tidak sah memberikan maklum balas jelas tanpa merosakkan state permainan.
 
 ## 7.5 Evidence & Investigation Journal
 
-Pemain mempunyai jurnal penyiasatan.
+Sistem pengumpulan bukti (`js/systems/evidence.js` + `js/data/clues.json`) dan Jurnal Penyiasatan (`js/ui/journal-ui.js`) menyokong 5 kategori bukti rasmi serta bahagian Nota Penyiasatan:
 
-Kategori bukti:
+- `documents` (Dokumen)
+- `photographs` (Gambar)
+- `audio_records` (Rakaman Audio)
+- `personal_belongings` (Barang Peribadi)
+- `paranormal_evidence` (Bukti Paranormal)
+- `notes` (Nota Penyiasatan — dijana hanya daripada penemuan sebenar pemain)
 
-- Documents.
-- Photographs.
-- Audio Records.
-- Personal Belongings.
-- Paranormal Evidence.
+Setiap rekod bukti menyokong: `id`, `name`, `description`, `category`, `classification` (`main`/`optional`/`secret`), `discoveryLocationId`, `discoveryChapterId`, `discoveryMethod`, `relatedCharacter`, `relatedFlags`, `relatedItems`, dan `investigationStatus`.
 
-Setiap bukti perlu mempunyai:
-
-- Evidence ID.
-- Evidence name.
-- Description.
-- Discovery location.
-- Chapter association.
-- Related character.
-- Related story flags.
-
-Jurnal perlu mengemas kini maklumat apabila pemain menemui bukti baharu.
-
-Bukti tertentu boleh diperlukan untuk membuka dialog, lokasi atau ending.
+**Prinsip Player Freedom:** Bukti yang belum ditemui tidak pernah didedahkan dalam jurnal; pemain bebas mengabaikan bukti pilihan (`markOptionalMissed`) tanpa sekatan cerita atau Game Over, dan kemajuan dipisahkan secara jelas kepada **Penyiasatan Utama**, **Pilihan**, dan **Penemuan Rahsia** untuk integrasi Ending System (Phase 08).
 
 ## 7.6 Story Progression
 

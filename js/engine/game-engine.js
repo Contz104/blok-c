@@ -18,6 +18,8 @@ import { StoryFlagsSystem } from "../systems/story-flags.js";
 import { RelationshipSystem } from "../systems/relationship.js";
 import { PlayerFreedomSystem } from "../systems/player-freedom.js";
 import { ConsequenceSystem } from "../systems/consequence-system.js";
+import { InventorySystem } from "../systems/inventory.js";
+import { EvidenceSystem } from "../systems/evidence.js";
 import { LocationFoundation } from "./location-foundation.js";
 import { StoryFoundation } from "./story-foundation.js";
 import { DialogueEngine } from "./dialogue-engine.js";
@@ -146,6 +148,22 @@ export class GameEngine {
         playerFreedom
       });
 
+      const inventorySystem = new InventorySystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager,
+        locationFoundation,
+        storyFoundation
+      });
+
+      const evidenceSystem = new EvidenceSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager,
+        locationFoundation,
+        storyFoundation
+      });
+
       const explorationEngine = new ExplorationEngine({
         eventBus: this._eventBus,
         stateManager,
@@ -161,7 +179,16 @@ export class GameEngine {
         locationFoundation,
         storyFoundation,
         explorationEngine,
-        consequenceSystem
+        consequenceSystem,
+        inventorySystem,
+        evidenceSystem
+      });
+
+      inventorySystem.bindServices({
+        exploration: explorationEngine,
+        interaction: interactionEngine,
+        evidence: evidenceSystem,
+        storyFlags
       });
 
       this._registry.register("state", stateManager);
@@ -172,6 +199,12 @@ export class GameEngine {
       this._registry.register("freedom", playerFreedom, { dependencies: ["state"] });
       this._registry.register("locations", locationFoundation, { dependencies: ["state"] });
       this._registry.register("story", storyFoundation, { dependencies: ["state"] });
+      this._registry.register("inventory", inventorySystem, {
+        dependencies: ["state", "locations", "story"]
+      });
+      this._registry.register("evidence", evidenceSystem, {
+        dependencies: ["state", "locations", "story"]
+      });
       this._registry.register("consequences", consequenceSystem, {
         dependencies: ["state", "flags", "relationship", "freedom", "story"]
       });
@@ -182,10 +215,10 @@ export class GameEngine {
         dependencies: ["state", "flags", "freedom", "consequences", "locations", "story", "dialogue"]
       });
       this._registry.register("exploration", explorationEngine, {
-        dependencies: ["state", "locations", "story", "freedom", "consequences"]
+        dependencies: ["state", "locations", "story", "freedom", "consequences", "inventory", "evidence"]
       });
       this._registry.register("interaction", interactionEngine, {
-        dependencies: ["state", "locations", "story", "consequences", "exploration"]
+        dependencies: ["state", "locations", "story", "consequences", "inventory", "evidence", "exploration"]
       });
 
       // 3. Mulakan semua modul mengikut urutan kebergantungan

@@ -909,9 +909,9 @@
 /* Bar Akses Bawah Portrait Text-Adventure */
 .gameplay-dock {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.4rem;
-  padding: 0.6rem 0.85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.6rem 0.75rem;
   background-color: rgba(7, 7, 10, 0.92);
   border-top: 1px solid var(--color-border-subtle);
 }
@@ -948,4 +948,190 @@
 
 .dock-btn__badge {
   color: #e4c0c2;
+}
+
+/* ==========================================================================
+   Inventori & Jurnal Penyiasatan (Phase 05)
+   ========================================================================== */
+
+.inventory-list,
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.inv-item-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.72rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  background-color: rgba(8, 8, 12, 0.82);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.inv-item-btn:hover,
+.inv-item-btn--selected {
+  background-color: rgba(28, 18, 22, 0.92);
+  border-color: var(--color-border-accent);
+  border-left-color: var(--color-accent-red-bright);
+}
+
+.inv-item-btn__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.inv-item-btn__name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.inv-item-btn__meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.inv-detail {
+  padding: 0.95rem 1rem;
+  background-color: rgba(11, 10, 15, 0.92);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inv-detail__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-text-primary);
+}
+
+.inv-detail__desc {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+}
+
+.journal-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.journal-stat {
+  padding: 0.5rem 0.55rem;
+  background-color: rgba(8, 8, 12, 0.72);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.journal-stat__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.journal-stat__val {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.journal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.journal-tab {
+  min-height: 34px;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  background-color: rgba(10, 10, 14, 0.85);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.journal-tab--active,
+.journal-tab:hover {
+  color: #f4efe8;
+  background-color: var(--color-accent-red-soft);
+  border-color: var(--color-border-accent);
+}
+
+.journal-card {
+  padding: 0.9rem 1rem;
+  background-color: rgba(8, 8, 12, 0.84);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-accent-red);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.journal-card--note {
+  border-left-color: #6c879e;
+}
+
+.journal-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.journal-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--color-text-primary);
+}
+
+.journal-card__desc {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.journal-card__meta,
+.journal-card__method {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
 }
