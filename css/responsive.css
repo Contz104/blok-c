@@ -143,6 +143,27 @@
     align-items: flex-start;
     gap: 0.3rem;
   }
+
+  .exploration-stage {
+    padding: 0.85rem 0.85rem 1rem;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .explore-action-btn {
+    min-height: 42px;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .gameplay-dock {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .dock-btn {
+    font-size: 0.68rem;
+    padding: 0.38rem 0.3rem;
+  }
 }
 
 /* Skrin Sangat Kecil (320px - 359px) */

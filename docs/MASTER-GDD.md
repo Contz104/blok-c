@@ -402,15 +402,19 @@ Jangan menambah lokasi sekadar untuk memenuhi jumlah kawasan.
 
 Pemain boleh:
 
-- Bergerak antara lokasi.
-- Memeriksa objek.
-- Membuka pintu.
-- Membaca dokumen.
-- Mengumpulkan barang.
-- Menggunakan item.
-- Menemui petunjuk.
-- Membuka kawasan baharu.
-- Mengaktifkan peristiwa tertentu.
+- Bergerak antara lokasi bersambung secara bebas tanpa urutan tetap yang dipaksa.
+- Kembali ke lokasi sebelumnya (`goBackToPreviousLocation`) tanpa gelung tidak terhingga.
+- Memeriksa objek, membuka pintu/bekas, membaca dokumen rasmi, mengambil item, menggunakan item, membuka kunci, menyiasat petunjuk, dan bercakap dengan watak.
+- Menolak atau mengabaikan kemasukan ke kawasan tertentu (`refuseLocation`) serta melangkau objek pilihan selaras prinsip **Player Freedom**.
+- Membuka kawasan terkunci melalui item/kunci, syarat cerita, laluan alternatif (`alternativeConditions`), atau *override* daripada `ConsequenceSystem`.
+- Menjejak kemajuan penerokaan secara berasingan bagi **Cerita Utama**, **Penerokaan Pilihan**, dan **Penemuan Rahsia** tanpa mewajibkan 100% penerokaan untuk menamatkan cerita.
+
+Seni bina Exploration System (Phase 04):
+
+- **Location Data (`js/data/locations.json`, schemaVersion 2):** Memisahkan data 6 lokasi utama + 1 lokasi rahsia beserta deskripsi suasana, `visualRef`, `moodPreset`, `connections`, `unlockRequirement`, `paranormalPool`, dan senarai `objects` daripada enjin.
+- **Exploration Engine (`js/engine/exploration-engine.js`):** Mengurus navigasi, `LOCATION_ACCESS` (`AVAILABLE`, `UNLOCKABLE_WITH_ITEM`, `LOCKED`, `TEMPORARILY_INACCESSIBLE`), pembukaan kunci, penolakan lokasi, dan penjejakan kemajuan (`StateManager.exploration`).
+- **Interaction Engine (`js/engine/interaction-engine.js`):** Mengurus 8 tindakan (`inspect`, `read`, `take`, `use`, `open`, `unlock`, `investigate`, `talk`), kemas kini `objectStates`, pencegahan duplikasi item/bukti melalui antaramuka `StateManager.addInventoryItem()` / `addEvidence()` (sedia untuk Phase 05), dan kesan melalui `ConsequenceSystem`.
+- **Exploration UI (`js/ui/exploration-ui.js`):** Memaparkan mod penerokaan dalam bingkai *portrait text-adventure* bersama pembaca dokumen rasmi, kad objek/laluan, bar akses bawah (`Teroka`, `Kemajuan`, `7 Chapter`), dan skrin `Kemajuan Penerokaan`.
 
 Setiap lokasi perlu mempunyai senarai interaksi yang jelas.
 

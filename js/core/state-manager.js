@@ -127,9 +127,17 @@ export function createInitialState(config = GAME_CONFIG) {
     },
 
     exploration: {
-      visitedLocations: [],
+      discoveredLocations: [gameplay.initialLocationId],
+      visitedLocations: [gameplay.initialLocationId],
+      unlockedLocations: [gameplay.initialLocationId],
+      refusedLocations: [],
+      locationHistory: [],
       inspectedObjects: [],
-      unlockedLocations: [gameplay.initialLocationId]
+      documentsRead: [],
+      itemsDiscovered: [],
+      evidenceDiscovered: [],
+      objectStates: {},
+      explorationDecisions: []
     },
 
     settings: getDefaultSettings(config),
@@ -435,6 +443,91 @@ export class StateManager {
     return current;
   }
 
+  updateExploration(updater) {
+    const previous = cloneValue(this._state.exploration);
+
+    if (typeof updater === "function") {
+      const draft = cloneValue(this._state.exploration);
+      const next = updater(draft) || draft;
+      this._state.exploration = cloneValue(next);
+    } else if (updater && typeof updater === "object") {
+      this._state.exploration = {
+        ...this._state.exploration,
+        ...cloneValue(updater)
+      };
+    } else {
+      throw new TypeError("Kemas kini exploration mestilah objek atau fungsi.");
+    }
+
+    const current = cloneValue(this._state.exploration);
+    this._touch("exploration", previous, current);
+    return current;
+  }
+
+  /**
+   * Antaramuka integrasi bersih untuk menambah item unik (sedia untuk Inventory System Phase 05).
+   * @param {{ id: string, name: string, description?: string, category?: string }} item
+   * @returns {boolean} True jika item baharu ditambah (false jika sudah wujud).
+   */
+  addInventoryItem(item) {
+    const id = typeof item === "string" ? item.trim() : item?.id?.trim();
+    if (!id) return false;
+
+    const exists = this._state.inventory.some((entry) => (typeof entry === "string" ? entry === id : entry?.id === id));
+    if (exists) return false;
+
+    const record = typeof item === "string"
+      ? { id, name: id, description: "", category: "general", acquiredAt: new Date().toISOString() }
+      : {
+        id,
+        name: item.name || id,
+        description: item.description || "",
+        category: item.category || "general",
+        acquiredAt: new Date().toISOString()
+      };
+
+    this._state.inventory.push(record);
+    this._touch("inventory", null, record);
+    return true;
+  }
+
+  hasInventoryItem(itemId) {
+    return this._state.inventory.some((entry) => (typeof entry === "string" ? entry === itemId : entry?.id === itemId));
+  }
+
+  /**
+   * Antaramuka integrasi bersih untuk menambah bukti unik (sedia untuk Evidence System Phase 05).
+   * @param {{ id: string, name: string, category?: string, description?: string, locationId?: string, chapterId?: string }} evidence
+   * @returns {boolean} True jika bukti baharu ditemui (false jika sudah direkodkan).
+   */
+  addEvidence(evidence) {
+    const id = typeof evidence === "string" ? evidence.trim() : evidence?.id?.trim();
+    if (!id) return false;
+
+    const exists = this._state.evidence.some((entry) => (typeof entry === "string" ? entry === id : entry?.id === id));
+    if (exists) return false;
+
+    const record = typeof evidence === "string"
+      ? { id, name: id, discoveredAt: new Date().toISOString() }
+      : {
+        id,
+        name: evidence.name || id,
+        category: evidence.category || "document",
+        description: evidence.description || "",
+        locationId: evidence.locationId || this._state.currentLocation,
+        chapterId: evidence.chapterId || this._state.currentChapter,
+        discoveredAt: new Date().toISOString()
+      };
+
+    this._state.evidence.push(record);
+    this._touch("evidence", null, record);
+    return true;
+  }
+
+  hasEvidence(evidenceId) {
+    return this._state.evidence.some((entry) => (typeof entry === "string" ? entry === evidenceId : entry?.id === evidenceId));
+  }
+
   updateSettings(nextSettings) {
     if (!nextSettings || typeof nextSettings !== "object") {
       throw new TypeError("Data tetapan tidak sah.");
@@ -531,6 +624,25 @@ export class StateManager {
       base.playerStatus = {
         ...base.playerStatus,
         ...cloneValue(saveData.playerStatus)
+      };
+    }
+
+    if (saveData.exploration && typeof saveData.exploration === "object") {
+      const savedExp = cloneValue(saveData.exploration);
+      base.exploration = {
+        ...base.exploration,
+        ...savedExp,
+        discoveredLocations: Array.isArray(savedExp.discoveredLocations) ? savedExp.discoveredLocations : base.exploration.discoveredLocations,
+        visitedLocations: Array.isArray(savedExp.visitedLocations) ? savedExp.visitedLocations : base.exploration.visitedLocations,
+        unlockedLocations: Array.isArray(savedExp.unlockedLocations) ? savedExp.unlockedLocations : base.exploration.unlockedLocations,
+        refusedLocations: Array.isArray(savedExp.refusedLocations) ? savedExp.refusedLocations : [],
+        locationHistory: Array.isArray(savedExp.locationHistory) ? savedExp.locationHistory : [],
+        inspectedObjects: Array.isArray(savedExp.inspectedObjects) ? savedExp.inspectedObjects : [],
+        documentsRead: Array.isArray(savedExp.documentsRead) ? savedExp.documentsRead : [],
+        itemsDiscovered: Array.isArray(savedExp.itemsDiscovered) ? savedExp.itemsDiscovered : [],
+        evidenceDiscovered: Array.isArray(savedExp.evidenceDiscovered) ? savedExp.evidenceDiscovered : [],
+        objectStates: savedExp.objectStates && typeof savedExp.objectStates === "object" ? savedExp.objectStates : {},
+        explorationDecisions: Array.isArray(savedExp.explorationDecisions) ? savedExp.explorationDecisions : []
       };
     }
 

@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "BLOK C",
-  "description": "Struktur data asas bagi lokasi utama dan lokasi rahsia di asrama BLOK C (Phase 01 Foundation).",
+  "description": "Data lokasi penuh dan objek interaksi untuk sistem penerokaan asrama BLOK C (Phase 04 Exploration System).",
   "locations": [
     {
       "id": "dormitory",
@@ -9,11 +9,144 @@
       "englishRef": "Dormitory",
       "floor": "Tingkat 2",
       "category": "main",
-      "shortDescription": "Bilik tidur asrama tempat kau dan sahabat baik kau tinggal. Katil besi tersusun rapat dalam cahaya lampu yang malap.",
+      "classification": "main_story",
+      "visualRef": "./assets/images/locations/dormitory.webp",
+      "moodPreset": "dormitory",
+      "shortDescription": "Bilik tidur asrama tempat kau dan Farid tinggal. Katil besi tersusun rapat di bawah cahaya lampu malap.",
+      "atmosphereDescription": "Kipas siling berpusing perlahan dengan bunyi besi berkeriut. Angin malam masuk melalui tingkap nako yang sedikit renggang, membawa bau hujan dari padang sekolah.",
       "connections": ["corridor"],
       "initiallyUnlocked": true,
+      "chapterAvailability": { "minOrder": 1, "maxOrder": 7 },
       "unlockRequirement": null,
-      "tags": ["safe_start", "personal"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["object_shift", "door_knock"],
+      "storyFlags": [],
+      "tags": ["safe_start", "personal"],
+      "objects": [
+        {
+          "id": "dorm_bed",
+          "name": "Katil Besi Kau",
+          "classification": "optional",
+          "initialState": "normal",
+          "description": "Katil dua tingkat lama dengan palang besi yang sudah sedikit berkarat.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Cadar masih kemas, tetapi kau perasan ada kesan calar halus pada besi hujung katil—seakan-akan pernah digores dengan paku bertahun-tahun dahulu."
+            },
+            {
+              "type": "investigate",
+              "label": "Siasat",
+              "resultText": "Di bawah bingkai katil, terukir tarikh pudar: '14.08.2009'. Seseorang pernah menulisnya dari bahagian bawah sebelum hilang dari rekod asrama.",
+              "evidence": {
+                "id": "ev_bed_carving",
+                "name": "Ukiran Tarikh di Katil Dormitori",
+                "category": "paranormal_evidence",
+                "description": "Tarikh '14.08.2009' yang terukir halus di bawah bingkai besi katil dormitori."
+              }
+            }
+          ]
+        },
+        {
+          "id": "dorm_friend_notebook",
+          "name": "Buku Nota Farid",
+          "classification": "optional",
+          "initialState": "on_desk",
+          "description": "Buku latihan berkulit biru milik Farid yang berubah kedudukan dari meja ke tepi bantal.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Halaman belakang buku nota itu kelihatan sedikit renyuk dan penuh dengan catatan tergesa-gesa tulisan tangan Farid."
+            },
+            {
+              "type": "read",
+              "label": "Baca",
+              "documentTitle": "Catatan Farid — Malam Ketiga",
+              "resultText": "Kau menyelak halaman belakang buku nota Farid.",
+              "documentContent": "11:15 malam — Dengar lagi bunyi tapak kaki berhenti betul-betul depan pintu dorm.\n11:40 malam — Lampu hujung koridor berkelip tiga kali. Ada budak pakai baju asrama lama berdiri tepi tandas.\nNota: Cikgu Razak cakap bilik stor tingkat bawah dah lama dikunci sejak kes pelajar hilang dulu. Tapi kunci simpanan pernah hilang dekat koridor."
+            },
+            {
+              "type": "take",
+              "label": "Ambil",
+              "requiredStates": ["on_desk"],
+              "nextState": "taken",
+              "resultText": "Kau mengambil buku nota Farid untuk rujukan sekiranya perlu menyemak semula catatannya.",
+              "item": {
+                "id": "notebook",
+                "name": "Buku Nota Farid",
+                "category": "document",
+                "description": "Buku nota milik Farid yang mencatat masa gangguan berlaku di BLOK C."
+              }
+            }
+          ]
+        },
+        {
+          "id": "dorm_wardrobe",
+          "name": "Almari Besi",
+          "classification": "optional",
+          "initialState": "closed",
+          "description": "Almari lokar hijau gelap yang menyimpan pakaian sekolah dan barang peribadi kau.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Pintu almari besi itu sedikit renggang. Engselnya berkarat dan berbunyi setiap kali dibuka."
+            },
+            {
+              "type": "open",
+              "label": "Buka",
+              "requiredStates": ["closed"],
+              "nextState": "open",
+              "resultText": "Pintu almari berkeriut perlahan. Di rak bawah terselit lampu suluh lama yang masih berfungsi."
+            },
+            {
+              "type": "take",
+              "label": "Ambil Lampu Suluh",
+              "requiredStates": ["open"],
+              "nextState": "emptied",
+              "resultText": "Kau mengambil lampu suluh dari dalam almari. Cahayanya sedikit malap tetapi cukup untuk menerangi sudut gelap asrama.",
+              "item": {
+                "id": "flashlight",
+                "name": "Lampu Suluh",
+                "category": "tool",
+                "description": "Lampu suluh logam lama milik kau. Berguna di kawasan asrama yang gelap."
+              }
+            }
+          ]
+        },
+        {
+          "id": "dorm_farid",
+          "name": "Farid",
+          "classification": "optional",
+          "initialState": "present",
+          "description": "Sahabat baik kau yang masih duduk di tepi katilnya sambil memandang ke arah pintu.",
+          "actions": [
+            {
+              "type": "talk",
+              "label": "Bercakap",
+              "variants": [
+                {
+                  "conditions": { "flags": { "abandonedFriend": true } },
+                  "resultText": "Farid hanya memandang dinding tanpa menoleh. \"Aku tak minta apa-apa dah. Buatlah hal kau sendiri.\""
+                },
+                {
+                  "conditions": { "flags": { "refusedFriend": true } },
+                  "resultText": "Farid menarik nafas perlahan. \"Tak apalah kalau kau tak nak masuk campur. Cuma... hati-hati bila keluar ke koridor malam ni.\""
+                },
+                {
+                  "conditions": { "flags": { "helpedFriend": true } },
+                  "resultText": "Farid merendahkan suara. \"Kalau kau jumpa apa-apa dekat koridor atau tandas, beritahu aku. Aku rasa kunci bilik stor dulu ada kaitan dengan benda ni.\""
+                },
+                {
+                  "resultText": "Farid kelihatan gelisah, memandang ke arah koridor luar yang gelap."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "corridor",
@@ -21,11 +154,127 @@
       "englishRef": "Hostel Corridor",
       "floor": "Tingkat 2",
       "category": "main",
+      "classification": "main_story",
+      "visualRef": "./assets/images/locations/corridor.webp",
+      "moodPreset": "corridor",
       "shortDescription": "Laluan panjang yang menghubungkan bilik-bilik asrama. Lampu pendarfluor di hujung lorong berdengung perlahan.",
+      "atmosphereDescription": "Lantai simen terasa sejuk di tapak kaki. Bayang-bayang tiang koridor memanjang di bawah cahaya lampu yang sesekali berkelip.",
       "connections": ["dormitory", "bathroom", "warden_office", "old_storeroom", "rooftop"],
       "initiallyUnlocked": true,
+      "chapterAvailability": { "minOrder": 1, "maxOrder": 7 },
       "unlockRequirement": null,
-      "tags": ["hub", "paranormal"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["light_flicker", "distant_footsteps", "corridor_shadow"],
+      "storyFlags": [],
+      "tags": ["hub", "paranormal"],
+      "objects": [
+        {
+          "id": "corridor_noticeboard",
+          "name": "Papan Kenyataan Asrama",
+          "classification": "optional",
+          "initialState": "normal",
+          "description": "Papan kenyataan berkaca kusam yang memaparkan jadual bertugas dan notis rasmi asrama.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Di celah notis baharu, terselit satu memo lama yang sudah kekuningan bertanda cop rasmi Warden BLOK C."
+            },
+            {
+              "type": "read",
+              "label": "Baca Notis Rasmi",
+              "documentTitle": "NOTIS RASMI ASRAMA BLOK C",
+              "resultText": "Kau membaca notis rasmi yang dilekatkan pada papan kenyataan.",
+              "documentContent": "PERINGATAN PERATURAN ASRAMA BLOK C\n\n1. Semua penghuni diwajibkan berada di dalam dormitori selewat-lewatnya jam 11.00 malam.\n2. Kawasan Bilik Stor Lama (Tingkat Bawah) dan Bumbung Asrama adalah kawasan larangan tanpa kebenaran bertulis Warden.\n3. Sebarang kehilangan barang peribadi atau gangguan hendaklah dilaporkan terus ke Pejabat Warden.\n\n— Cikgu Razak bin Osman, Warden Asrama BLOK C"
+            }
+          ]
+        },
+        {
+          "id": "corridor_lights",
+          "name": "Lampu Pendarfluor Berkelip",
+          "classification": "optional",
+          "initialState": "flickering",
+          "description": "Tiub lampu panjang di hujung lorong yang berdengung dan berkelip tanpa rentak.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Setiap kali cahaya lampu itu padam seketika, hujung koridor berhampiran pintu tandas kelihatan jauh lebih gelap daripada sepatutnya."
+            },
+            {
+              "type": "investigate",
+              "label": "Siasat",
+              "resultText": "Udara tepat di bawah lampu itu terasa luar biasa dingin. Dengungannya terhenti secara tiba-tiba selama dua saat sebelum menyala semula.",
+              "effects": {
+                "paranormalCue": {
+                  "id": "cue_corridor_cold_spot",
+                  "type": "cold_spot",
+                  "notice": "Suhu di hujung koridor jatuh mendadak buat seketika."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "corridor_abandoned_bag",
+          "name": "Beg Sekolah Terbiar",
+          "classification": "optional",
+          "initialState": "closed",
+          "description": "Beg kanvas lusuh yang ditinggalkan di sudut gelap bawah bangku kayu koridor.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Beg itu berhabuk tebal, seakan-akan sudah lama tidak disentuh sesiapa. Zip bahagian hadapannya sedikit terbuka."
+            },
+            {
+              "type": "open",
+              "label": "Buka",
+              "requiredStates": ["closed"],
+              "nextState": "open",
+              "resultText": "Di dalam poket hadapan beg itu terdapat segugus kunci besi berkarat dengan tag kertas bertulis 'STOR BAWAH'."
+            },
+            {
+              "type": "take",
+              "label": "Ambil Kunci Stor Lama",
+              "requiredStates": ["open"],
+              "nextState": "emptied",
+              "resultText": "Kau mengambil kunci stor lama itu. Tag kertasnya hampir koyak tetapi nombor bilik stor masih boleh dibaca.",
+              "item": {
+                "id": "old_key",
+                "name": "Kunci Lama",
+                "category": "key",
+                "description": "Kunci besi berkarat dengan tag kertas pudar bertulis 'STOR BAWAH'."
+              }
+            }
+          ]
+        },
+        {
+          "id": "corridor_wall_writing",
+          "name": "Contengan di Dinding",
+          "classification": "optional",
+          "initialState": "normal",
+          "description": "Garisan halus di dinding berhampiran tangga yang kelihatan seperti tulisan dicakar.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Cat dinding yang mengelupas menampakkan tulisan samar: 'Jangan tutup pintu itu'."
+            },
+            {
+              "type": "investigate",
+              "label": "Siasat",
+              "resultText": "Tulisan itu jelas sudah lama berada di bawah lapisan cat lama sebelum terdedah semula.",
+              "evidence": {
+                "id": "ev_wall_scratch",
+                "name": "Tulisan Dinding Koridor",
+                "category": "paranormal_evidence",
+                "description": "Tulisan lama 'Jangan tutup pintu itu' yang terdedah di bawah lapisan cat dinding koridor."
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "bathroom",
@@ -33,11 +282,109 @@
       "englishRef": "Hostel Bathroom",
       "floor": "Tingkat 2",
       "category": "main",
+      "classification": "optional",
+      "visualRef": "./assets/images/locations/bathroom.webp",
+      "moodPreset": "bathroom",
       "shortDescription": "Ruang yang lembap, gelap dan sunyi. Bunyi titisan air dari paip lama bergema di dinding jubin.",
+      "atmosphereDescription": "Bau lembap dan karat memenuhi ruang tandas. Salah satu lampu siling tidak menyala, meninggalkan bahagian belakang tandas dalam kegelapan.",
       "connections": ["corridor"],
       "initiallyUnlocked": true,
+      "chapterAvailability": { "minOrder": 1, "maxOrder": 7 },
       "unlockRequirement": null,
-      "tags": ["dark", "evidence"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["mirror_glimpse", "tap_turn_on"],
+      "storyFlags": [],
+      "tags": ["dark", "evidence", "optional_area"],
+      "objects": [
+        {
+          "id": "bathroom_mirror",
+          "name": "Cermin Sinki",
+          "classification": "optional",
+          "initialState": "normal",
+          "description": "Cermin panjang yang berbintik hitam di bahagian tepi akibat kelembapan bertahun-tahun.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Permukaan cermin itu sedikit berkabus walaupun tiada sesiapa mandi sejak petang tadi."
+            },
+            {
+              "type": "investigate",
+              "label": "Siasat",
+              "resultText": "Kesan wap pada cermin membentuk bekas tapak tangan kecil di sebelah kanan sebelum hilang perlahan-lahan.",
+              "evidence": {
+                "id": "ev_mirror_handprint",
+                "name": "Kesan Tapak Tangan pada Cermin",
+                "category": "paranormal_evidence",
+                "description": "Kesan wap berbentuk tapak tangan muncul secara ganjil pada cermin tandas yang kosong."
+              },
+              "effects": {
+                "paranormalCue": {
+                  "id": "cue_mirror_fog",
+                  "type": "visual_glimpse",
+                  "notice": "Kabus nipis pada cermin tandas pudar sebaik kau merapatinya."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bathroom_taps",
+          "name": "Paip Air Menitis",
+          "classification": "optional",
+          "initialState": "dripping",
+          "description": "Paip besi hujung sinki yang menitiskan air satu demi satu.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Bunyi titisan airnya sekata dan bergema di seluruh tandas yang sunyi."
+            },
+            {
+              "type": "use",
+              "label": "Tutup Paip",
+              "requiredStates": ["dripping"],
+              "nextState": "closed",
+              "resultText": "Kau memulas kepala paip hingga ketat. Titisan air berhenti, menjadikan ruang tandas terlalu sunyi."
+            }
+          ]
+        },
+        {
+          "id": "bathroom_dark_corner",
+          "name": "Sudut Gelap Berhampiran Lampu Rosak",
+          "classification": "optional",
+          "initialState": "dark",
+          "description": "Sudut belakang tandas yang gelap sepenuhnya akibat mentol terbakar.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Terlalu gelap untuk melihat lantai di sudut itu dengan jelas. Kau perlukan sumber cahaya jika mahu menyemaknya."
+            },
+            {
+              "type": "use",
+              "label": "Suluh dengan Lampu Suluh",
+              "requiredStates": ["dark"],
+              "requiredItem": "flashlight",
+              "invalidItemMessage": "Objek itu tidak dapat menerangi sudut gelap tersebut. Kau perlukan Lampu Suluh.",
+              "nextState": "illuminated",
+              "resultText": "Sebaik cahaya lampu suluh menyuluh lantai jubin, kau ternampak sekeping kad pelajar lama yang retak terselit di tepi saluran air.",
+              "item": {
+                "id": "student_id",
+                "name": "Kad Pelajar Lama",
+                "category": "personal_belonging",
+                "description": "Kad pelajar lama tahun 2009 yang pudar. Nama di hadapannya masih boleh dibaca separuh: 'Hafiz...'"
+              },
+              "evidence": {
+                "id": "ev_student_id",
+                "name": "Kad Pelajar Lama (2009)",
+                "category": "personal_belongings",
+                "description": "Kad pelajar lama bertarikh 2009 yang ditemui di sudut gelap tandas asrama."
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "warden_office",
@@ -45,14 +392,109 @@
       "englishRef": "Warden Office",
       "floor": "Tingkat 1",
       "category": "main",
+      "classification": "main_story",
+      "visualRef": "./assets/images/locations/warden_office.webp",
+      "moodPreset": "office",
       "shortDescription": "Bilik kecil yang dipenuhi kabinet fail lama dan buku rekod pelajar terdahulu.",
+      "atmosphereDescription": "Bau kertas lama dan dakwat menyelubungi bilik. Lampu meja tidak dipasang, hanya cahaya samar dari koridor masuk melalui tingkap kaca berkabut.",
       "connections": ["corridor"],
       "initiallyUnlocked": false,
+      "chapterAvailability": { "minOrder": 2, "maxOrder": 7 },
       "unlockRequirement": {
-        "type": "story_progress",
-        "key": "chapter_02"
+        "type": "condition",
+        "conditions": {
+          "chapter": { "minOrder": 2 }
+        },
+        "alternativeConditions": {
+          "anyOf": [
+            { "flags": { "helpedFriend": true } },
+            { "flags": { "refusedFriend": true } },
+            { "flags": { "abandonedFriend": true } }
+          ]
+        },
+        "lockedMessage": "Pintu Pejabat Warden masih ditutup rapat. Mungkin belum masanya untuk masuk ke sini."
       },
-      "tags": ["records", "npc_warden"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["paper_rustle"],
+      "storyFlags": ["discoveredOldRecords"],
+      "tags": ["records", "npc_warden"],
+      "objects": [
+        {
+          "id": "warden_student_records",
+          "name": "Buku Rekod Pelajar Lama",
+          "classification": "main",
+          "initialState": "closed",
+          "description": "Buku daftar penghuni asrama berkulit keras yang tersusun di rak belakang meja warden.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Buku rekod bagi tahun 2008–2010 kelihatan lebih lusuh berbanding buku daftar tahun lain."
+            },
+            {
+              "type": "read",
+              "label": "Baca Rekod",
+              "documentTitle": "DAFTAR PENGHUNI ASRAMA BLOK C (2009)",
+              "resultText": "Kau membuka halaman daftar tahun 2009 dan menemui satu catatan yang digariskan dengan dakwat merah.",
+              "documentContent": "REKOD PENGHUNI BLOK C — SESI 2009\nNama: Hafizuddin bin Salleh\nTingkatan: 5 Sains\nBilik: Dormitori 2B\nCatatan Pentadbiran: Dilaporkan hilang pada 14 Ogos 2009 selepas kejadian di tingkat bawah. Siasatan dalaman ditutup atas arahan pengurusan terdahulu.",
+              "effects": {
+                "setFlags": { "discoveredOldRecords": true },
+                "freedom": {
+                  "optionalObjective": {
+                    "id": "opt_read_old_records",
+                    "title": "Semak Rekod Lama BLOK C",
+                    "description": "Menemui catatan rasmi pelajar sesi 2009 di Pejabat Warden.",
+                    "status": "COMPLETED"
+                  }
+                }
+              },
+              "evidence": {
+                "id": "ev_student_records",
+                "name": "Rekod Penghuni 2009 (Hafizuddin)",
+                "category": "documents",
+                "description": "Rekod rasmi asrama mencatatkan kehilangan pelajar bernama Hafizuddin bin Salleh pada 14 Ogos 2009."
+              }
+            }
+          ]
+        },
+        {
+          "id": "warden_locked_cabinet",
+          "name": "Kabinet Fail Berkunci",
+          "classification": "optional",
+          "initialState": "locked",
+          "description": "Kabinet besi kelabu yang menyimpan fail laporan disiplin lama.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Laci paling bawah berkunci. Kuncinya kelihatan sama jenis dengan kunci besi lama asrama."
+            },
+            {
+              "type": "unlock",
+              "label": "Buka Kunci Kabinet",
+              "requiredStates": ["locked"],
+              "requiredItem": "old_key",
+              "invalidItemMessage": "Item itu tidak padan dengan lubang kunci kabinet ini.",
+              "nextState": "unlocked",
+              "resultText": "Kunci lama berpusing sedikit ketat sebelum laci kabinet berbunyi terbuka."
+            },
+            {
+              "type": "read",
+              "label": "Baca Laporan Disiplin",
+              "requiredStates": ["unlocked"],
+              "documentTitle": "LAPORAN DALAMAN SULIT — OGOS 2009",
+              "resultText": "Di dalam laci terdapat sepucuk laporan ringkas bertulis tangan.",
+              "documentContent": "LAPORAN DALAMAN ASRAMA\nTarikh: 16 Ogos 2009\n\nBeberapa pelajar mengadu bilik stor tingkat bawah sering dikunci dari luar ketika waktu rehat. Pihak asrama mengarahkan kunci pendua disimpan dan bilik belakang stor ditutup terus daripada kegunaan pelajar.",
+              "evidence": {
+                "id": "ev_disciplinary_memo",
+                "name": "Laporan Dalaman Ogos 2009",
+                "category": "documents",
+                "description": "Laporan sulit yang mengesahkan penutupan bilik belakang stor tingkat bawah pada Ogos 2009."
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "old_storeroom",
@@ -60,14 +502,119 @@
       "englishRef": "Old Storeroom",
       "floor": "Tingkat Bawah",
       "category": "main",
+      "classification": "optional",
+      "visualRef": "./assets/images/locations/old_storeroom.webp",
+      "moodPreset": "storeroom",
       "shortDescription": "Bilik penyimpanan barang lama yang berhabuk dan berkunci dari luar.",
+      "atmosphereDescription": "Udara di dalam bilik stor terasa hapak dan berat. Timbunan kerusi rosak, kotak rekod lama dan perabot patah hampir memenuhi ruang.",
       "connections": ["corridor", "locked_room"],
       "initiallyUnlocked": false,
+      "chapterAvailability": { "minOrder": 1, "maxOrder": 7 },
       "unlockRequirement": {
         "type": "item",
-        "key": "old_key"
+        "itemId": "old_key",
+        "lockedMessage": "Pintu Bilik Stor Lama dikunci dengan mangga besi berkarat. Kau perlukan kunci yang sesuai untuk membukanya.",
+        "unlockMessage": "Mangga besi berkarat itu akhirnya terbuka menggunakan Kunci Lama."
       },
-      "tags": ["locked", "dark", "evidence"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["object_drop", "whisper_storeroom"],
+      "storyFlags": [],
+      "tags": ["locked", "dark", "evidence"],
+      "objects": [
+        {
+          "id": "storeroom_boxes",
+          "name": "Kotak Barang Lama",
+          "classification": "optional",
+          "initialState": "closed",
+          "description": "Kotak kadbod lembap bertulis 'BARANG TIDAK DITUNTUT — 2009'.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Kotak itu diikat dengan tali rafia yang sudah reput."
+            },
+            {
+              "type": "open",
+              "label": "Buka Kotak",
+              "requiredStates": ["closed"],
+              "nextState": "open",
+              "resultText": "Di dalam kotak tersimpan beberapa buku teks lama dan sekeping gambar kelas yang sudah pudar."
+            },
+            {
+              "type": "take",
+              "label": "Ambil Gambar Lama",
+              "requiredStates": ["open"],
+              "nextState": "emptied",
+              "resultText": "Kau mengambil gambar lama itu. Salah seorang pelajar di barisan belakang kelihatan dibulatkan dengan dakwat hitam.",
+              "item": {
+                "id": "old_photograph",
+                "name": "Gambar Lama",
+                "category": "photograph",
+                "description": "Gambar kelas tahun 2009 dengan seorang pelajar dibulatkan di barisan belakang."
+              },
+              "evidence": {
+                "id": "ev_old_photo",
+                "name": "Gambar Pelajar Lama (2009)",
+                "category": "photographs",
+                "description": "Gambar kelas sesi 2009 yang ditemui di dalam kotak barang tidak dituntut di Bilik Stor Lama."
+              }
+            }
+          ]
+        },
+        {
+          "id": "storeroom_cassette",
+          "name": "Pita Kaset Lama",
+          "classification": "optional",
+          "initialState": "on_shelf",
+          "description": "Pita kaset kecil berlabel tulisan pudar di atas rak kayu yang condong.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Label pada pita kaset itu tertera tulisan ringkas: 'Untuk sesiapa yang jumpa'."
+            },
+            {
+              "type": "take",
+              "label": "Ambil Pita Kaset",
+              "requiredStates": ["on_shelf"],
+              "nextState": "taken",
+              "resultText": "Kau menyimpan pita kaset lama itu ke dalam beg.",
+              "item": {
+                "id": "cassette_recording",
+                "name": "Rakaman Kaset Lama",
+                "category": "audio",
+                "description": "Pita kaset lama bertanda 'Untuk sesiapa yang jumpa'."
+              }
+            }
+          ]
+        },
+        {
+          "id": "storeroom_furniture",
+          "name": "Timbunan Perabot Rosak",
+          "classification": "secret",
+          "initialState": "blocking",
+          "description": "Susunan meja dan kerusi patah yang rapat ke dinding belakang stor.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Di sebalik susunan kerusi yang bertimbun itu, kelihatan bingkai pintu kayu kecil yang sengaja ditutup rapat."
+            },
+            {
+              "type": "investigate",
+              "label": "Alihkan Perabot",
+              "requiredStates": ["blocking"],
+              "nextState": "cleared",
+              "resultText": "Kau mengalihkan dua kerusi kayu yang berat. Sebuah pintu bilik lama yang tersembunyi kini kelihatan jelas di dinding belakang stor.",
+              "effects": {
+                "freedom": {
+                  "unlockBranch": "found_hidden_storeroom_door"
+                }
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rooftop",
@@ -75,14 +622,72 @@
       "englishRef": "Hostel Rooftop",
       "floor": "Tingkat Atas",
       "category": "main",
+      "classification": "optional",
+      "visualRef": "./assets/images/locations/rooftop.webp",
+      "moodPreset": "rooftop",
       "shortDescription": "Kawasan terpencil di bahagian atas bangunan BLOK C yang terbuka kepada angin malam.",
+      "atmosphereDescription": "Langit malam gelap tanpa bintang. Angin kuat menderu melepasi tangki air besi dan pagar tepi bangunan lama.",
       "connections": ["corridor"],
       "initiallyUnlocked": false,
+      "chapterAvailability": { "minOrder": 2, "maxOrder": 7 },
       "unlockRequirement": {
-        "type": "story_progress",
-        "key": "chapter_04"
+        "type": "condition",
+        "conditions": {
+          "chapter": { "minOrder": 4 }
+        },
+        "alternativeConditions": {
+          "anyOf": [
+            { "flags": { "discoveredOldRecords": true } },
+            { "branches": ["found_hidden_storeroom_door"] }
+          ]
+        },
+        "lockedMessage": "Pintu besi ke Bumbung Asrama masih berkunci dari dalam. Belum ada laluan atau petunjuk yang membawa kau ke atas."
       },
-      "tags": ["isolated", "story_key"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["wind_whisper", "distant_silhouette"],
+      "storyFlags": [],
+      "tags": ["isolated", "story_key"],
+      "objects": [
+        {
+          "id": "rooftop_water_tank",
+          "name": "Tangki Air Utama",
+          "classification": "optional",
+          "initialState": "normal",
+          "description": "Tangki air besar berkarat yang berdiri di penjuru bumbung.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Bunyi air berkocak perlahan kedengaran dari dalam tangki yang sejuk."
+            },
+            {
+              "type": "investigate",
+              "label": "Siasat",
+              "resultText": "Di sisi tangga besi tangki air terdapat inisial 'H.S.' yang digores dalam bersama nota kecil terikat pada dawai karat.",
+              "evidence": {
+                "id": "ev_rooftop_initials",
+                "name": "Inisial 'H.S.' di Tangki Air",
+                "category": "paranormal_evidence",
+                "description": "Inisial 'H.S.' yang digores pada tangga besi tangki air di bumbung BLOK C."
+              }
+            }
+          ]
+        },
+        {
+          "id": "rooftop_railing",
+          "name": "Pagar Besi Bumbung",
+          "classification": "optional",
+          "initialState": "normal",
+          "description": "Pagar tepi bangunan yang menghadap kawasan sekolah dan padang gelap di bawah.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Dari sini kau boleh nampak seluruh tingkap BLOK C. Hanya satu tingkap di tingkat bawah kelihatan gelap pekat berbeza daripada yang lain."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "locked_room",
@@ -90,14 +695,68 @@
       "englishRef": "Locked Room (Secret Location)",
       "floor": "Tingkat Bawah",
       "category": "secret",
-      "shortDescription": "Sebuah bilik tersembunyi yang sudah lama tidak digunakan dan mempunyai kaitan rapat dengan sejarah BLOK C.",
+      "classification": "secret",
+      "visualRef": "./assets/images/locations/locked_room.webp",
+      "moodPreset": "secret",
+      "shortDescription": "Sebuah bilik tersembunyi di belakang Bilik Stor Lama yang sudah bertahun-tahun ditutup.",
+      "atmosphereDescription": "Bilik kecil ini senyap mutlak. Satu meja belajar lama masih berdiri di tengah ruang seolah-olah masa berhenti pada tahun 2009.",
       "connections": ["old_storeroom"],
       "initiallyUnlocked": false,
+      "chapterAvailability": { "minOrder": 1, "maxOrder": 7 },
       "unlockRequirement": {
-        "type": "story_flag",
-        "key": "discoveredOldRecords"
+        "type": "condition",
+        "conditions": {
+          "allOf": [
+            { "branches": ["found_hidden_storeroom_door"] },
+            {
+              "anyOf": [
+                { "flags": { "discoveredOldRecords": true } },
+                { "inventory": ["old_key"] }
+              ]
+            }
+          ]
+        },
+        "lockedMessage": "Laluan di belakang stor masih terhalang dan belum dapat dibuka."
       },
-      "tags": ["secret", "entity_lore"]
+      "paranormalAvailable": true,
+      "paranormalPool": ["entity_presence"],
+      "storyFlags": ["discoveredStudentIdentity"],
+      "tags": ["secret", "entity_lore"],
+      "objects": [
+        {
+          "id": "secret_desk",
+          "name": "Meja Belajar Terbiar",
+          "classification": "secret",
+          "initialState": "normal",
+          "description": "Meja kayu lama dengan sekeping surat yang dilipat kemas di bawah kaca meja.",
+          "actions": [
+            {
+              "type": "inspect",
+              "label": "Periksa",
+              "resultText": "Kertas surat di bawah kaca itu sudah kekuningan tetapi tulisan tangannya masih jelas dibaca."
+            },
+            {
+              "type": "read",
+              "label": "Baca Surat Tersembunyi",
+              "documentTitle": "Surat Tidak Pernah Dihantar (Ogos 2009)",
+              "resultText": "Kau mengeluarkan surat lama itu dengan berhati-hati.",
+              "documentContent": "13 Ogos 2009\n\nKalau aku tak sempat keluar malam esok, tolong beritahu keluarga aku bahawa aku tidak lari dari asrama. Ada orang kunci pintu stor dari luar masa aku cuba ambil semula buku rekod yang hilang.\n\n— Hafizuddin",
+              "effects": {
+                "setFlags": { "discoveredStudentIdentity": true },
+                "freedom": {
+                  "endingWeight": { "the_truth": 15, "last_night": 10 }
+                }
+              },
+              "evidence": {
+                "id": "ev_hidden_letter",
+                "name": "Surat Tersembunyi Hafizuddin",
+                "category": "documents",
+                "description": "Surat bertarikh 13 Ogos 2009 yang mendedahkan Hafizuddin dikunci di dalam bilik stor, bukannya melarikan diri."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

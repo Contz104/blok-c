@@ -205,7 +205,7 @@
           <span id="gameplay-location-name" class="gameplay-location-name">Dormitori</span>
         </div>
 
-        <div class="dialogue-stage">
+        <div id="dialogue-stage" class="dialogue-stage">
           <div id="dialogue-history" class="dialogue-history" aria-label="Rekod Dialog Terdahulu"></div>
 
           <article id="dialogue-current-card" class="dialogue-current-card" data-entry-type="narrative">
@@ -251,14 +251,128 @@
             </dl>
 
             <div class="panel-actions panel-actions--split">
+              <button type="button" id="btn-complete-explore" class="btn btn--primary">
+                Teroka Asrama
+              </button>
               <button type="button" id="btn-complete-chapters" class="btn btn--secondary">
                 Status 7 Chapter
               </button>
-              <button type="button" id="btn-session-home" class="btn btn--primary" data-nav-home>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-session-home" class="btn btn--ghost" data-nav-home>
                 Menu Utama
               </button>
             </div>
           </section>
+        </div>
+
+        <!-- MOD PENEROKAAN ASRAMA (PHASE 04 — EXPLORATION SYSTEM) -->
+        <div id="exploration-stage" class="exploration-stage" hidden>
+          <article class="location-banner">
+            <div class="location-banner__top">
+              <h3 id="explore-location-name" class="location-banner__title">Dormitori</h3>
+              <span id="explore-location-floor" class="location-banner__floor">Tingkat 2</span>
+            </div>
+            <p id="explore-location-desc" class="location-banner__desc"></p>
+            <p id="explore-location-atmo" class="location-banner__atmo"></p>
+          </article>
+
+          <section id="exploration-result-box" class="explore-result" aria-live="polite" hidden>
+            <h4 id="explore-result-title" class="explore-result__title"></h4>
+            <p id="explore-result-text" class="explore-result__text"></p>
+            <p id="explore-result-feedback" class="dialogue-feedback" hidden></p>
+
+            <article id="exploration-document-viewer" class="document-viewer" hidden>
+              <div class="document-viewer__head">
+                <span id="document-viewer-title" class="document-viewer__title"></span>
+                <button type="button" id="btn-close-document" class="btn-doc-close">Tutup</button>
+              </div>
+              <pre id="document-viewer-body" class="document-viewer__body"></pre>
+            </article>
+          </section>
+
+          <section class="explore-section" aria-labelledby="explore-objects-heading">
+            <h4 id="explore-objects-heading" class="explore-section__title">Objek &amp; Persekitaran</h4>
+            <div id="explore-objects-list" class="explore-list"></div>
+          </section>
+
+          <section class="explore-section" aria-labelledby="explore-routes-heading">
+            <div class="explore-section__head">
+              <h4 id="explore-routes-heading" class="explore-section__title">Laluan &amp; Lokasi Bersambung</h4>
+              <button type="button" id="btn-explore-prev-location" class="explore-action-btn" hidden>
+                &larr; Lokasi Sebelumnya
+              </button>
+            </div>
+            <div id="explore-routes-list" class="explore-list"></div>
+          </section>
+        </div>
+
+        <!-- BAR AKSES BAWAH PORTRAIT TEXT-ADVENTURE (HANYA FUNGSI SEBENAR PHASE 03–04) -->
+        <nav class="gameplay-dock" aria-label="Navigasi Pantas Permainan">
+          <button type="button" id="dock-btn-explore" class="dock-btn">
+            <span class="dock-btn__icon" aria-hidden="true">&#9672;</span>
+            <span class="dock-btn__label">Teroka</span>
+          </button>
+          <button type="button" id="dock-btn-progress" class="dock-btn">
+            <span class="dock-btn__icon" aria-hidden="true">&#9737;</span>
+            <span class="dock-btn__label">Kemajuan <span id="dock-progress-pct" class="dock-btn__badge">0%</span></span>
+          </button>
+          <button type="button" id="dock-btn-chapters" class="dock-btn">
+            <span class="dock-btn__icon" aria-hidden="true">&#9776;</span>
+            <span class="dock-btn__label">7 Chapter</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 3C: KEMAJUAN PENEROKAAN (UTAMA / PILIHAN / RAHSIA)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="exploration-progress" aria-labelledby="progress-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">PENEROKAAN</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="progress-heading" class="panel-title" tabindex="-1">Kemajuan Penerokaan</h2>
+          <p class="panel-lead">
+            Kau tidak diwajibkan mencapai 100% penerokaan. Terokai kawasan yang kau rasa perlu atau abaikan mana-mana laluan pilihan.
+          </p>
+
+          <dl class="dossier-list">
+            <div class="dossier-list__row">
+              <dt>Kemajuan Keseluruhan</dt>
+              <dd id="prog-overall-pct">0%</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Cerita Utama (Lokasi / Objek)</dt>
+              <dd><span id="prog-main-locations">0 / 0</span> &bull; <span id="prog-main-objects">0 / 0</span></dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Penerokaan Pilihan (Lokasi / Objek)</dt>
+              <dd><span id="prog-opt-locations">0 / 0</span> &bull; <span id="prog-opt-objects">0 / 0</span></dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Kawasan Diabaikan / Ditolak</dt>
+              <dd id="prog-refused-count">0</dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Penemuan Rahsia (Lokasi / Objek)</dt>
+              <dd><span id="prog-secret-locations">0 / 0</span> &bull; <span id="prog-secret-objects">0 / 0</span></dd>
+            </div>
+            <div class="dossier-list__row">
+              <dt>Dokumen Dibaca / Item / Bukti</dt>
+              <dd><span id="prog-docs-read">0</span> dok &bull; <span id="prog-items-found">0</span> item &bull; <span id="prog-evidence-found">0</span> bukti</dd>
+            </div>
+          </dl>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
         </div>
       </section>
 

@@ -594,3 +594,358 @@
   font-size: 0.72rem;
   color: var(--color-text-muted);
 }
+
+/* ==========================================================================
+   Mod Penerokaan Asrama & Bar Akses Bawah (Phase 04)
+   ========================================================================== */
+
+.exploration-stage {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.location-banner {
+  padding: 1rem 1.05rem;
+  background: linear-gradient(180deg, rgba(16, 15, 20, 0.92) 0%, rgba(9, 9, 13, 0.9) 100%);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-accent-red);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.exploration-stage[data-location-mood="secret"] .location-banner {
+  border-left-color: #c8323c;
+  box-shadow: 0 0 24px rgba(120, 23, 29, 0.25);
+}
+
+.location-banner__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.location-banner__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+}
+
+.location-banner__floor {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c78b8e;
+}
+
+.location-banner__desc {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.94rem;
+  color: var(--color-text-primary);
+}
+
+.location-banner__atmo {
+  margin: 0;
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.explore-result {
+  padding: 0.9rem 1rem;
+  background-color: rgba(14, 12, 16, 0.92);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.explore-result--warn {
+  border-color: #9e6b34;
+  background-color: rgba(42, 28, 16, 0.45);
+}
+
+.explore-result__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4c0c2;
+}
+
+.explore-result__text {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+/* Pembaca Dokumen Rasmi */
+.document-viewer {
+  margin-top: 0.35rem;
+  padding: 0.85rem 0.95rem;
+  background-color: #141210;
+  border: 1px solid rgba(214, 200, 175, 0.22);
+  border-radius: var(--radius-sm);
+}
+
+.document-viewer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(214, 200, 175, 0.14);
+}
+
+.document-viewer__title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ded2be;
+}
+
+.btn-doc-close {
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.document-viewer__body {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: #d6cbb8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.explore-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.explore-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.explore-section__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.explore-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.explore-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.explore-card,
+.route-card {
+  padding: 0.85rem 0.95rem;
+  background-color: rgba(8, 8, 12, 0.82);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.explore-card--inspected {
+  border-left: 3px solid rgba(224, 218, 208, 0.25);
+}
+
+.route-card--available {
+  border-left: 3px solid #4f947f;
+}
+
+.route-card--unlockable_with_item {
+  border-left: 3px solid var(--color-accent-red-bright);
+}
+
+.route-card--locked,
+.route-card--temporarily_inaccessible {
+  border-left: 3px solid var(--color-text-muted);
+  opacity: 0.82;
+}
+
+.explore-card__head,
+.route-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.explore-card__title,
+.route-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--color-text-primary);
+}
+
+.route-card__floor {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+.explore-card__badges {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.mini-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 0.12rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+
+.mini-badge--main,
+.mini-badge--main_story {
+  border-color: var(--color-border-accent);
+  color: #e9c2c4;
+  background-color: var(--color-accent-red-soft);
+}
+
+.mini-badge--secret {
+  border-color: #a36a2d;
+  color: #e7cca8;
+  background-color: rgba(163, 106, 45, 0.2);
+}
+
+.mini-badge--seen {
+  color: var(--color-text-muted);
+}
+
+.explore-card__desc,
+.route-card__meta {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.explore-card__actions,
+.route-card__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.explore-action-btn {
+  min-height: 38px;
+  padding: 0.4rem 0.78rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.explore-action-btn:hover {
+  background-color: rgba(120, 23, 29, 0.26);
+  border-color: var(--color-border-accent);
+}
+
+.explore-action-btn--accent {
+  background-color: rgba(120, 23, 29, 0.36);
+  border-color: var(--color-border-accent);
+}
+
+.explore-action-btn--quiet {
+  color: var(--color-text-muted);
+  border-color: var(--color-border-subtle);
+  background-color: transparent;
+}
+
+/* Bar Akses Bawah Portrait Text-Adventure */
+.gameplay-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  background-color: rgba(7, 7, 10, 0.92);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.dock-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dock-btn:hover,
+.dock-btn--active {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-accent);
+  background-color: var(--color-accent-red-soft);
+}
+
+.dock-btn__icon {
+  color: var(--color-accent-red-bright);
+  font-size: 0.88rem;
+}
+
+.dock-btn__badge {
+  color: #e4c0c2;
+}

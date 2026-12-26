@@ -22,6 +22,8 @@ import { LocationFoundation } from "./location-foundation.js";
 import { StoryFoundation } from "./story-foundation.js";
 import { DialogueEngine } from "./dialogue-engine.js";
 import { StoryEngine } from "./story-engine.js";
+import { ExplorationEngine } from "./exploration-engine.js";
+import { InteractionEngine } from "./interaction-engine.js";
 
 export class GameEngine {
   /**
@@ -144,6 +146,24 @@ export class GameEngine {
         playerFreedom
       });
 
+      const explorationEngine = new ExplorationEngine({
+        eventBus: this._eventBus,
+        stateManager,
+        locationFoundation,
+        storyFoundation,
+        playerFreedom,
+        consequenceSystem
+      });
+
+      const interactionEngine = new InteractionEngine({
+        eventBus: this._eventBus,
+        stateManager,
+        locationFoundation,
+        storyFoundation,
+        explorationEngine,
+        consequenceSystem
+      });
+
       this._registry.register("state", stateManager);
       this._registry.register("settings", settingsManager, { dependencies: ["state"] });
       this._registry.register("saves", saveInspector, { dependencies: ["state"] });
@@ -160,6 +180,12 @@ export class GameEngine {
       });
       this._registry.register("storyEngine", storyEngine, {
         dependencies: ["state", "flags", "freedom", "consequences", "locations", "story", "dialogue"]
+      });
+      this._registry.register("exploration", explorationEngine, {
+        dependencies: ["state", "locations", "story", "freedom", "consequences"]
+      });
+      this._registry.register("interaction", interactionEngine, {
+        dependencies: ["state", "locations", "story", "consequences", "exploration"]
       });
 
       // 3. Mulakan semua modul mengikut urutan kebergantungan

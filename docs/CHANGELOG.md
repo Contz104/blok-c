@@ -4,6 +4,23 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.4.0-development] — Phase 04: Exploration System (2026-12-26)
+
+### Milestone 05 — Exploration Progress, UI & Verification
+- Membina `js/ui/exploration-ui.js` dengan mod penerokaan dalam skrin `gameplay`, pembaca dokumen rasmi, kad objek & laluan, bar akses bawah (`Teroka`, `Kemajuan`, `7 Chapter`), serta skrin `Kemajuan Penerokaan` yang memisahkan **Cerita Utama**, **Penerokaan Pilihan** dan **Penemuan Rahsia**.
+- Menjalankan kesemua 15 skop ujian Phase 04 dalam Chrome Headless (7/7 kumpulan ujian lulus, 13 modul teras, 0 ralat konsol), semakan Microsoft Edge, tangkapan skrin desktop & mudah alih (`0` *horizontal overflow*), dan audit Bahasa Melayu Malaysia (`BM_AUDIT_CLEAN`).
+
+### Milestone 03 & 04 — Object Interaction & Locked Area Conditions
+- Membina `js/engine/interaction-engine.js` yang menyokong 8 tindakan (`inspect`, `read`, `take`, `use`, `open`, `unlock`, `investigate`, `talk`), pengesahan item sah/tidak sah, state objek, pencegahan duplikasi item/bukti melalui `StateManager.addInventoryItem()` dan `addEvidence()`, serta kesan melalui `ConsequenceSystem`.
+- Melengkapkan penilaian `LOCATION_ACCESS` (`AVAILABLE`, `UNLOCKABLE_WITH_ITEM`, `LOCKED`, `TEMPORARILY_INACCESSIBLE`) dalam `js/engine/exploration-engine.js` bagi sokongan kunci, syarat chapter/flag, laluan alternatif, lokasi rahsia tersembunyi, dan penutupan sementara.
+
+### Milestone 01 & 02 — Location System & Location Navigation
+- Menaik taraf `js/data/locations.json` (schemaVersion 2) dengan 6 lokasi utama + 1 lokasi rahsia dan 19 objek persekitaran bernilai gameplay (termasuk dokumen rasmi asrama Malaysia, item, bukti, dan petunjuk rahsia).
+- Membina `js/engine/exploration-engine.js` bagi navigasi lokasi bersambung, sejarah kembali tanpa gelung, sekatan laluan tidak sah, dan hak pemain menolak/mengabaikan kawasan (`refuseLocation`) selaras prinsip Player Freedom.
+- Menaik taraf versi konfigurasi kepada `0.4.0-development` dalam `js/core/config.js` dan mendaftarkan 13 modul teras dalam `js/engine/game-engine.js`.
+
+---
+
 ## [0.3.0-development] — Phase 03: Core Story Engine (2026-12-26)
 
 ### Phase 03 Expansion — Consequence System, Decision History, Closed Branches & Ending Preparation

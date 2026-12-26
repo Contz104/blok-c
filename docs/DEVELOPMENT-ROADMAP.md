@@ -15,7 +15,7 @@
 | Phase 01 | Project Foundation | 5 / 5 | Completed |
 | Phase 02 | Main Menu & UI | 5 / 5 | Completed |
 | Phase 03 | Core Story Engine | 5 / 5 | Completed |
-| Phase 04 | Exploration System | 0 / 5 | Pending |
+| Phase 04 | Exploration System | 5 / 5 | Completed |
 | Phase 05 | Inventory & Evidence | 0 / 5 | Pending |
 | Phase 06 | Player & Horror Systems | 0 / 5 | Pending |
 | Phase 07 | Main Story Content | 0 / 5 | Pending |
@@ -105,13 +105,13 @@
 
 ## PHASE 04 — EXPLORATION SYSTEM
 
-**Objective:** Membina sistem penerokaan lokasi.
+**Objective:** Membina sistem penerokaan lokasi yang menyokong prinsip Player Freedom.
 
-- [ ] **MILESTONE 01 — Location System:** Location data, location display, pertukaran lokasi, nama & deskripsi lokasi.
-- [ ] **MILESTONE 02 — Location Navigation:** Navigasi antara lokasi, laluan dibenarkan, lokasi terkunci, maklumat destinasi.
-- [ ] **MILESTONE 03 — Object Interaction:** Inspect, Open, Read, Take, Use.
-- [ ] **MILESTONE 04 — Locked Areas:** Sistem kunci, penggunaan item untuk membuka kawasan, syarat story flags, mesej sekatan.
-- [ ] **MILESTONE 05 — Exploration Progress:** Jejak lokasi diterokai, objek diperiksa, sokongan lokasi rahsia, ujian menyeluruh.
+- [x] **MILESTONE 01 — Location System:** `js/data/locations.json` (schemaVersion 2) dengan 6 lokasi utama + 1 lokasi rahsia lengkap (deskripsi suasana, `visualRef`, `connections`, `chapterAvailability`, `unlockRequirement`, `paranormalPool`, dan 19 objek interaktif).
+- [x] **MILESTONE 02 — Location Navigation:** `js/engine/exploration-engine.js` menyokong pergerakan lokasi bersambung, sejarah kembali tanpa gelung, sekatan laluan tidak bersambung/terkunci, serta hak menolak atau mengabaikan kawasan (`refuseLocation`).
+- [x] **MILESTONE 03 — Object Interaction:** `js/engine/interaction-engine.js` menyokong kesemua 8 tindakan (`inspect`, `read`, `take`, `use`, `open`, `unlock`, `investigate`, `talk`), pengesahan item sah/tidak sah, pembaca dokumen rasmi, dan pencegahan duplikasi item/bukti.
+- [x] **MILESTONE 04 — Locked Areas & Exploration Conditions:** Sistem `LOCATION_ACCESS` menyokong kawasan tersedia, berkunci item, bersyarat cerita/chapter, laluan alternatif (`alternativeConditions`), lokasi rahsia tersembunyi, dan penutupan sementara melalui `ConsequenceSystem`.
+- [x] **MILESTONE 05 — Exploration Progress & Testing:** Penjejakan kemajuan berasingan (**Cerita Utama**, **Penerokaan Pilihan**, **Penemuan Rahsia**) dalam `StateManager.exploration` & `js/ui/exploration-ui.js`, disahkan melalui kesemua 15 skop ujian Chrome Headless, semakan Edge, dan audit Bahasa Melayu.
 
 ---
 

@@ -546,7 +546,7 @@ export class DialogueUI {
 
     if (descEl) {
       descEl.textContent = nextChapter && nextChapter.status === CHAPTER_STATUS.ACTIVE
-        ? `${nextChapter.code} — ${nextChapter.title} telah dibuka berdasarkan keputusan kau. Penerokaan penuh kawasan asrama akan bermula pada Phase 04.`
+        ? `${nextChapter.code} — ${nextChapter.title} telah dibuka berdasarkan keputusan kau. Kau kini boleh meneroka kawasan asrama BLOK C secara bebas.`
         : "Perkembangan cerita telah direkodkan dalam state permainan.";
     }
 
