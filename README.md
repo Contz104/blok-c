@@ -9,9 +9,9 @@
 - **Genre:** Malaysian Supernatural Horror / Horror Exploration
 - **Platform:** Web Browser (Desktop & Mobile)
 - **Teknologi:** HTML5, CSS3, Vanilla JavaScript, JSON, LocalStorage
-- **Hosting:** GitHub Pages
+- **Hosting:** GitHub Pages — [https://contz104.github.io/blok-c/](https://contz104.github.io/blok-c/)
 - **Bahasa Utama:** Bahasa Melayu
-- **GitHub:** [https://github.com/Contz104](https://github.com/Contz104)
+- **GitHub:** [https://github.com/Contz104/blok-c](https://github.com/Contz104/blok-c)
 - **Status Semasa:** Phase 01 — Project Foundation (Milestone 01: Project Initialization)
 
 ---
