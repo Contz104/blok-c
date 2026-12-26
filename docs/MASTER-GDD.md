@@ -834,7 +834,8 @@ Antaramuka gameplay BLOK C menggunakan gaya susun atur **portrait text-adventure
    - Kolum bacaan menegak berfokus dengan pemisah hiasan halus di bahagian atas.
    - Teks naratif dan dialog menggunakan tipografi serif yang jelas serta selesa dibaca dalam suasana gelap.
    - Pemisah melintang bernombor/penanda babak memisahkan teks cerita daripada senarai pilihan pemain.
-   - Setiap pilihan interaktif disusun secara menegak dengan ikon penanda kecil di sebelah kiri dan kawasan sentuhan yang selesa pada mudah alih.
+   - Setiap pilihan interaktif disusun secara menegak dengan ikon penanda kecil di sebelah kiri, pembalutan teks automatik (`overflow-wrap: break-word`) bagi teks pendek dan panjang tanpa bertindih, bilangan pilihan dinamik mengikut keadaan cerita (pilihan tidak tersedia disembunyikan oleh Core Story Engine), serta sokongan penuh tetikus, papan kekunci (`ArrowUp`/`ArrowDown`/`Home`/`End`, kekunci nombor `1–9`, `Enter`/`Space`) dan skrin sentuh (`touch-action: manipulation`, ketinggian minimum `54px`).
+   - **Pemisahan Tanggungjawab:** UI tidak membuat sebarang keputusan cerita; UI hanya memaparkan pilihan yang dibenarkan dan menghantar ID pilihan kepada Core Story Engine.
 3. **Bottom Icon Dock (Bawah):**
    - Bar ikon ringkas di bahagian bawah skrin untuk akses terus kepada Jurnal Penyiasatan/Bukti, Inventori, Peta/Lokasi, Status & Hubungan Sahabat, serta Simpanan.
 

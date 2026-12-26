@@ -6,6 +6,12 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ## [0.3.0-development] — Phase 03: Core Story Engine (2026-12-26)
 
+### Phase 02 Additional Requirement — Player Freedom UI Support
+- Menaik taraf `js/ui/dialogue-ui.js`, `index.html`, `css/gameplay.css`, dan `css/responsive.css` bagi menyokong bilangan pilihan dialog yang berbeza, teks pendek dan panjang tanpa pertindihan (`overflow-wrap: break-word`, `flex: 1`, `min-width: 0`), serta skrol terkawal pada senarai pilihan panjang.
+- Menambah navigasi papan kekunci penuh bagi pilihan dialog (`ArrowUp`, `ArrowDown`, `Home`, `End`, kekunci nombor `1–9` beserta lencana nombor pada desktop) dan penambahbaikan skrin sentuh (`touch-action: manipulation`, ketinggian sentuhan minimum `54px`).
+- Mengekalkan pemisahan tanggungjawab penuh (tiada keputusan cerita dalam UI; pilihan tidak tersedia disembunyikan sebelum dipaparkan) tanpa mengubah Menu Utama sedia ada.
+- Disahkan melalui 4/4 ujian Chrome Headless (2 vs 5 pilihan, teks pendek/panjang, desktop/portrait/landscape, papan kekunci/tetikus/sentuh, 0 ralat konsol, 0 istilah Indonesia).
+
 ### Phase 01 Additional Requirement — Player Freedom Foundation
 - Menambah domain `playerFreedom` ke dalam `js/core/state-manager.js` (beserta sokongan `hydrateFromSave`) bagi menyimpan `majorChoices`, `actions`, `personalityTraits`, `activeRoute`, `routeHistory`, `unlockedBranches`, `optionalObjectives`, dan `endingTrack`.
 - Membina `js/systems/player-freedom.js` (`PlayerFreedomSystem`) dan mendaftarkannya sebagai modul `freedom` dalam `js/engine/game-engine.js`.

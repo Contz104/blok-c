@@ -90,7 +90,16 @@ export class DialogueUI {
 
     this._boundKeyHandler = (event) => {
       if (this._navigation.getCurrentScreen() !== "gameplay") return;
-      if (event.target && ["INPUT", "TEXTAREA", "BUTTON"].includes(event.target.tagName)) return;
+      if (event.target && ["INPUT", "TEXTAREA"].includes(event.target.tagName)) return;
+
+      // Navigasi papan kekunci bagi pilihan dialog (ArrowUp/ArrowDown/Home/End & nombor 1–9)
+      if (!this._isTyping && this._currentEntry && this._currentEntry.choices.length > 0) {
+        if (this._handleChoiceKeyboard(event)) {
+          return;
+        }
+      }
+
+      if (event.target && event.target.tagName === "BUTTON") return;
 
       if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
@@ -290,13 +299,20 @@ export class DialogueUI {
   _renderActionArea(entry, stillTyping) {
     const continueBtn = document.getElementById("btn-dialogue-continue");
     const choicesBox = document.getElementById("dialogue-choices");
-    const hasChoices = Array.isArray(entry.choices) && entry.choices.length > 0;
+    const choiceHelper = document.getElementById("dialogue-choice-helper");
+
+    // UI hanya memaparkan pilihan tersedia yang dihantar oleh Core Story Engine
+    const visibleChoices = Array.isArray(entry.choices)
+      ? entry.choices.filter((c) => c && c.available !== false && c.hidden !== true)
+      : [];
+    const hasChoices = visibleChoices.length > 0;
 
     if (stillTyping) {
       if (choicesBox) {
         choicesBox.innerHTML = "";
         choicesBox.hidden = true;
       }
+      if (choiceHelper) choiceHelper.hidden = true;
       if (continueBtn) {
         continueBtn.hidden = false;
         continueBtn.textContent = "Papar Penuh";
@@ -309,12 +325,22 @@ export class DialogueUI {
       if (choicesBox) {
         choicesBox.innerHTML = "";
         choicesBox.hidden = false;
+        choicesBox.dataset.choiceCount = String(visibleChoices.length);
 
-        for (const choice of entry.choices) {
+        visibleChoices.forEach((choice, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "choice-btn";
           btn.dataset.choiceId = choice.id;
+          btn.dataset.choiceIndex = String(idx);
+          if (choice.tone) {
+            btn.dataset.choiceTone = choice.tone;
+          }
+
+          const keyBadge = document.createElement("span");
+          keyBadge.className = "choice-btn__index";
+          keyBadge.setAttribute("aria-hidden", "true");
+          keyBadge.textContent = String(idx + 1);
 
           const marker = document.createElement("span");
           marker.className = "choice-btn__marker";
@@ -336,27 +362,91 @@ export class DialogueUI {
             body.appendChild(hint);
           }
 
-          btn.append(marker, body);
+          btn.append(keyBadge, marker, body);
           btn.addEventListener("click", () => {
-            // Lumpuhkan semua pilihan serta-merta bagi mengelak klik berganda
-            const allButtons = choicesBox.querySelectorAll("button");
-            for (const b of allButtons) b.disabled = true;
-            this._dialogueEngine.selectChoice(choice.id);
+            this._triggerChoiceSelection(choice.id, choicesBox);
           });
 
           choicesBox.appendChild(btn);
-        }
+        });
+      }
+      if (choiceHelper) {
+        choiceHelper.textContent = visibleChoices.length === 1
+          ? "Klik, sentuh, atau tekan kekunci 1 untuk memilih."
+          : `Klik, sentuh, atau guna kekunci anak panah / nombor 1\u2013${Math.min(visibleChoices.length, 9)} untuk memilih.`;
+        choiceHelper.hidden = false;
       }
     } else {
       if (choicesBox) {
         choicesBox.innerHTML = "";
         choicesBox.hidden = true;
+        delete choicesBox.dataset.choiceCount;
       }
+      if (choiceHelper) choiceHelper.hidden = true;
       if (continueBtn) {
         continueBtn.hidden = false;
         continueBtn.textContent = "Teruskan";
       }
     }
+  }
+
+  _triggerChoiceSelection(choiceId, choicesBox) {
+    if (!choicesBox) return;
+    const allButtons = choicesBox.querySelectorAll("button.choice-btn");
+    for (const b of allButtons) {
+      if (b.disabled) return;
+    }
+    for (const b of allButtons) {
+      b.disabled = true;
+    }
+    this._dialogueEngine.selectChoice(choiceId);
+  }
+
+  _handleChoiceKeyboard(event) {
+    const choicesBox = document.getElementById("dialogue-choices");
+    if (!choicesBox || choicesBox.hidden) return false;
+
+    const buttons = Array.from(choicesBox.querySelectorAll("button.choice-btn:not(:disabled)"));
+    if (buttons.length === 0) return false;
+
+    const activeIndex = buttons.indexOf(document.activeElement);
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      const next = activeIndex === -1 ? 0 : (activeIndex + 1) % buttons.length;
+      buttons[next].focus();
+      return true;
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      const prev = activeIndex === -1 ? buttons.length - 1 : (activeIndex - 1 + buttons.length) % buttons.length;
+      buttons[prev].focus();
+      return true;
+    }
+
+    if (event.key === "Home") {
+      event.preventDefault();
+      buttons[0].focus();
+      return true;
+    }
+
+    if (event.key === "End") {
+      event.preventDefault();
+      buttons[buttons.length - 1].focus();
+      return true;
+    }
+
+    if (/^[1-9]$/.test(event.key) && !event.ctrlKey && !event.altKey && !event.metaKey) {
+      const idx = Number(event.key) - 1;
+      if (idx < buttons.length) {
+        event.preventDefault();
+        buttons[idx].click();
+        return true;
+      }
+    }
+
+    return false;
   }
 
   handleContinueAction() {
@@ -422,10 +512,12 @@ export class DialogueUI {
     const card = document.getElementById("dialogue-current-card");
     const continueBtn = document.getElementById("btn-dialogue-continue");
     const choicesBox = document.getElementById("dialogue-choices");
+    const choiceHelper = document.getElementById("dialogue-choice-helper");
     const completePanel = document.getElementById("chapter-complete-panel");
 
     if (card) card.hidden = true;
     if (continueBtn) continueBtn.hidden = true;
+    if (choiceHelper) choiceHelper.hidden = true;
     if (choicesBox) {
       choicesBox.innerHTML = "";
       choicesBox.hidden = true;

@@ -118,6 +118,26 @@
     font-size: 0.98rem;
   }
 
+  .dialogue-choices {
+    max-height: none;
+    overflow-y: visible;
+    gap: 0.6rem;
+  }
+
+  .choice-btn {
+    min-height: 54px;
+    padding: 0.78rem 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .choice-btn__index {
+    display: none;
+  }
+
+  .choice-helper {
+    display: none;
+  }
+
   .chapter-card__top {
     flex-direction: column;
     align-items: flex-start;
@@ -179,6 +199,11 @@
   .dialogue-stage {
     padding: 0.8rem 1rem 1rem;
     min-height: 240px;
+  }
+
+  .dialogue-choices {
+    max-height: none;
+    overflow-y: visible;
   }
 }
 

@@ -87,6 +87,7 @@
 - [x] **MILESTONE 03 — Navigation System:** Pengawal navigasi (`js/ui/navigation-controller.js`) dengan sejarah kembali, transisi *fade* ringan, sokongan kekunci `Escape`, pengesahan sasaran tidak sah, dan fungsi sebenar pada setiap butang.
 - [x] **MILESTONE 04 — Settings Interface:** Pengurus tetapan (`js/core/settings-manager.js`) & UI (`js/ui/settings-ui.js`) bagi kawalan audio, bisukan, kelajuan teks, kesan skrin, gegaran skrin, tahap seram, bahasa rasmi Bahasa Melayu, simpanan LocalStorage, pemulihan data rosak, dan Tetapan Asal.
 - [x] **MILESTONE 05 — Responsive UI:** Pengoptimuman Desktop (`1280x800`), Mudah Alih Portrait (`375x812`) dan Landscape (`812x375`) dengan 0 *horizontal overflow*, 8/8 ujian fungsi lulus dalam Chrome, semakan Edge, dan audit Bahasa Melayu Malaysia (0 perkataan Indonesia).
+- [x] **PHASE 02 ADDITIONAL REQUIREMENT — Player Freedom UI Support:** Menaik taraf paparan pilihan dialog (`dialogue-ui.js`, `gameplay.css`, `responsive.css`) supaya menyokong bilangan pilihan dinamik, teks pendek dan panjang tanpa bertindih, menyembunyikan pilihan tidak tersedia, serta sokongan penuh tetikus, papan kekunci (`ArrowUp`/`ArrowDown`/`Home`/`End`, nombor `1–9`, `Enter`/`Space`) dan skrin sentuh (`touch-action: manipulation`) tanpa logik cerita dalam UI (4/4 ujian Chrome Headless lulus).
 
 ---
 
