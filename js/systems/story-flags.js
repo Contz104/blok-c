@@ -14,6 +14,12 @@ export const STORY_FLAG_DEFINITIONS = Object.freeze({
     category: "story",
     description: "Protagonis bersetuju membantu sahabat baik menyiasat gangguan di BLOK C."
   }),
+  refusedFriend: Object.freeze({
+    id: "refusedFriend",
+    defaultValue: false,
+    category: "story",
+    description: "Protagonis menolak permintaan sahabat baik dan memilih tidak masuk campur pada awalnya."
+  }),
   trustedFriend: Object.freeze({
     id: "trustedFriend",
     defaultValue: false,

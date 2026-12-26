@@ -178,5 +178,62 @@ export function evaluateConditions(conditions, context) {
     }
   }
 
+  // 11. Player Freedom: Laluan cerita, cabang alternatif, tindakan, personaliti & optional objectives
+  const freedom = state.playerFreedom || {};
+
+  if (conditions.route !== undefined) {
+    if (typeof conditions.route === "string" && freedom.activeRoute !== conditions.route) {
+      return false;
+    }
+    if (Array.isArray(conditions.route) && !conditions.route.includes(freedom.activeRoute)) {
+      return false;
+    }
+  }
+
+  if (Array.isArray(conditions.branches)) {
+    const unlocked = freedom.unlockedBranches || [];
+    for (const branchId of conditions.branches) {
+      if (!unlocked.includes(branchId)) return false;
+    }
+  }
+
+  if (Array.isArray(conditions.missingBranches)) {
+    const unlocked = freedom.unlockedBranches || [];
+    for (const branchId of conditions.missingBranches) {
+      if (unlocked.includes(branchId)) return false;
+    }
+  }
+
+  if (Array.isArray(conditions.actions)) {
+    for (const actionId of conditions.actions) {
+      if (!hasItem(freedom.actions, actionId)) return false;
+    }
+  }
+
+  if (Array.isArray(conditions.missingActions)) {
+    for (const actionId of conditions.missingActions) {
+      if (hasItem(freedom.actions, actionId)) return false;
+    }
+  }
+
+  if (conditions.traits && typeof conditions.traits === "object") {
+    const traits = freedom.personalityTraits || {};
+    for (const [traitKey, bounds] of Object.entries(conditions.traits)) {
+      const val = Number(traits[traitKey] ?? 0);
+      if (bounds && typeof bounds === "object") {
+        if (Number.isFinite(bounds.min) && val < bounds.min) return false;
+        if (Number.isFinite(bounds.max) && val > bounds.max) return false;
+      }
+    }
+  }
+
+  if (conditions.optionalObjectives && typeof conditions.optionalObjectives === "object") {
+    const objectives = freedom.optionalObjectives || {};
+    for (const [objId, expectedStatus] of Object.entries(conditions.optionalObjectives)) {
+      const actualStatus = objectives[objId]?.status ?? null;
+      if (actualStatus !== expectedStatus) return false;
+    }
+  }
+
   return true;
 }

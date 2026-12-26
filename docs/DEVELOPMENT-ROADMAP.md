@@ -70,6 +70,12 @@
 - Uji paparan desktop (`1280x800`) dan mobile (`375x812`) dengan `overflowX: false`.
 - Selesaikan isu teks status dan jarak huruf mudah alih.
 
+### PHASE 01 ADDITIONAL REQUIREMENT — Player Freedom Foundation `[COMPLETED]`
+- Tambah domain `playerFreedom` dalam `js/core/state-manager.js` (`majorChoices`, `actions`, `personalityTraits`, `activeRoute`, `routeHistory`, `unlockedBranches`, `optionalObjectives`, `endingTrack`).
+- Bina `js/systems/player-freedom.js` dan sambungkan ke `ConditionEvaluator`, `DialogueEngine`, `StoryEngine` (Chapter Progression) serta `GameEngine`.
+- Tambah sokongan laluan alternatif bukan hero (flag `refusedFriend`, pilihan menolak bantuan Farid -> scene `ch01_refused_night`, dan syarat `anyOf` pada pembukaan Chapter 02–03).
+- Disahkan melalui 4/4 ujian automatik Chrome Headless tanpa regresi terhadap Phase 01–03.
+
 ---
 
 ## PHASE 02 — MAIN MENU & UI

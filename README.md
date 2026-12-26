@@ -60,7 +60,8 @@ blok-c/
 │   │   └── story-engine.js
 │   ├── systems/
 │   │   ├── story-flags.js
-│   │   └── relationship.js
+│   │   ├── relationship.js
+│   │   └── player-freedom.js
 │   ├── ui/
 │   │   ├── navigation-controller.js
 │   │   ├── menu-ui.js

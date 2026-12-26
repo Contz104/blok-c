@@ -48,7 +48,16 @@
                   "id": "clue_corridor_shadow",
                   "summary": "Farid ternampak kelibat berdiri diam di hujung koridor berhampiran tandas."
                 },
-                "recordInfo": "info_farid_voice_calls"
+                "recordInfo": "info_farid_voice_calls",
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_believed_farid",
+                    "category": "relationship",
+                    "summary": "Mempercayai cerita gangguan yang dialami Farid."
+                  },
+                  "traitDelta": { "empathy": 10 },
+                  "endingWeight": { "together_again": 10 }
+                }
               },
               "nextLineId": "d1_branch_trust"
             },
@@ -61,7 +70,16 @@
                 "setFlags": { "doubtedFriend": true },
                 "trustDelta": -10,
                 "safetyDelta": -5,
-                "trustReason": "Farid terasa ceritanya tidak dipercayai."
+                "trustReason": "Farid terasa ceritanya tidak dipercayai.",
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_doubted_farid",
+                    "category": "relationship",
+                    "summary": "Meragui cerita Farid dan menganggapnya sekadar keletihan."
+                  },
+                  "traitDelta": { "skepticism": 15, "caution": 5 },
+                  "endingWeight": { "the_forgotten": 8 }
+                }
               },
               "nextLineId": "d1_branch_doubt"
             },
@@ -85,6 +103,15 @@
                   "id": "cue_dorm_flicker",
                   "type": "light_flicker",
                   "notice": "Lampu pendarfluor di luar pintu dormitori berkelip seketika."
+                },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_checked_immediately",
+                    "category": "investigation",
+                    "summary": "Bertindak segera untuk memeriksa hujung koridor."
+                  },
+                  "traitDelta": { "boldness": 15, "empathy": 5 },
+                  "endingWeight": { "the_truth": 10 }
                 }
               },
               "nextLineId": "d1_branch_action"
@@ -137,7 +164,24 @@
               "effects": {
                 "setFlags": { "helpedFriend": true },
                 "trustDelta": 8,
-                "recordInfo": "info_investigation_started"
+                "recordInfo": "info_investigation_started",
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_agreed_investigate",
+                    "category": "route",
+                    "summary": "Bersetuju membantu Farid menyiasat gangguan di BLOK C."
+                  },
+                  "setRoute": "ally_investigator",
+                  "unlockBranch": "helped_farid_ch01",
+                  "traitDelta": { "empathy": 10, "boldness": 5 },
+                  "optionalObjective": {
+                    "id": "opt_check_corridor_ch01",
+                    "title": "Periksa Hujung Koridor Bersama Farid",
+                    "description": "Tinjau kawasan hujung koridor tingkat dua selepas pukul sebelas malam.",
+                    "status": "ACTIVE"
+                  },
+                  "endingWeight": { "together_again": 10, "the_truth": 8 }
+                }
               },
               "nextSceneId": "ch01_corridor_check"
             },
@@ -150,9 +194,62 @@
                 "setFlags": { "helpedFriend": true },
                 "trustDelta": 3,
                 "setFriendFlags": { "cautiousAlly": true },
-                "recordInfo": "info_investigation_started"
+                "recordInfo": "info_investigation_started",
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_cautious_investigate",
+                    "category": "route",
+                    "summary": "Memilih membantu secara berhati-hati tanpa mengambil risiko melulu."
+                  },
+                  "setRoute": "cautious_ally",
+                  "unlockBranch": "cautious_ally_ch01",
+                  "traitDelta": { "caution": 12, "empathy": 5 },
+                  "optionalObjective": {
+                    "id": "opt_check_corridor_ch01",
+                    "title": "Periksa Hujung Koridor Bersama Farid",
+                    "description": "Tinjau kawasan hujung koridor tingkat dua selepas pukul sebelas malam.",
+                    "status": "ACTIVE"
+                  },
+                  "endingWeight": { "together_again": 6 }
+                }
               },
               "nextSceneId": "ch01_corridor_check"
+            },
+            {
+              "id": "c2_refuse_help",
+              "decisionId": "ch01_refused_farid",
+              "text": "\"Maaf, Farid. Aku tak nak masuk campur hal pelik macam ni. Baik kita tidur saja.\"",
+              "hint": "Tolak permintaan Farid dan pilih laluan sendiri",
+              "effects": {
+                "setFlags": { "refusedFriend": true },
+                "trustDelta": -15,
+                "safetyDelta": -10,
+                "setFriendFlags": { "feltAbandoned": true },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_refused_farid",
+                    "category": "route",
+                    "summary": "Menolak permintaan Farid dan enggan terlibat pada malam pertama."
+                  },
+                  "action": {
+                    "id": "act_refused_friend_ch01",
+                    "type": "refusal",
+                    "targetId": "friend",
+                    "summary": "Enggan keluar menyiasat bersama Farid."
+                  },
+                  "setRoute": "reluctant_survivor",
+                  "unlockBranch": "refused_farid_ch01",
+                  "traitDelta": { "selfInterest": 15, "caution": 10 },
+                  "optionalObjective": {
+                    "id": "opt_check_corridor_ch01",
+                    "title": "Periksa Hujung Koridor Bersama Farid",
+                    "description": "Objektif sampingan yang dilepaskan selepas menolak permintaan Farid.",
+                    "status": "SKIPPED"
+                  },
+                  "endingWeight": { "the_forgotten": 15 }
+                }
+              },
+              "nextSceneId": "ch01_refused_night"
             },
             {
               "id": "c2_promise_protect",
@@ -167,7 +264,24 @@
                 "trustDelta": 10,
                 "safetyDelta": 5,
                 "setFriendFlags": { "promisedProtection": true },
-                "recordInfo": "info_investigation_started"
+                "recordInfo": "info_investigation_started",
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_promised_protection",
+                    "category": "route",
+                    "summary": "Berjanji melindungi dan menyiasat bersama Farid."
+                  },
+                  "setRoute": "ally_investigator",
+                  "unlockBranch": ["helped_farid_ch01", "promised_protection_ch01"],
+                  "traitDelta": { "empathy": 15, "boldness": 10 },
+                  "optionalObjective": {
+                    "id": "opt_check_corridor_ch01",
+                    "title": "Periksa Hujung Koridor Bersama Farid",
+                    "description": "Tinjau kawasan hujung koridor tingkat dua selepas pukul sebelas malam.",
+                    "status": "ACTIVE"
+                  },
+                  "endingWeight": { "together_again": 15 }
+                }
               },
               "nextSceneId": "ch01_corridor_check"
             }
@@ -238,6 +352,54 @@
           "id": "d2_n4",
           "type": "narrative",
           "text": "Malam ini baru sahaja bermula. Apa sahaja yang berada di BLOK C kini bukan lagi sekadar mengganggu Farid."
+        }
+      ],
+      "onComplete": {
+        "completesChapter": true,
+        "effects": {
+          "freedom": {
+            "optionalObjective": {
+              "id": "opt_check_corridor_ch01",
+              "status": "COMPLETED"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ch01_refused_night",
+      "chapterId": "chapter_01",
+      "locationId": "dormitory",
+      "title": "Malam Yang Sunyi (Laluan Alternatif)",
+      "once": true,
+      "lines": [
+        {
+          "id": "r1_f1",
+          "speaker": "friend",
+          "text": "Oh... baiklah, {playerName}. Tak apa. Aku faham kau tak nak susahkan diri."
+        },
+        {
+          "id": "r1_n1",
+          "type": "narrative",
+          "text": "Farid tidak memujuk lagi. Dia menarik selimut perlahan-lahan dan membelakangi kau. Suasana dormitori menjadi lebih janggal dan dingin."
+        },
+        {
+          "id": "r1_n2",
+          "type": "narrative",
+          "effects": {
+            "setFlags": { "heardCorridorVoice": true },
+            "paranormalCue": {
+              "id": "cue_refused_knock",
+              "type": "door_knock",
+              "notice": "Tiga ketukan perlahan kedengaran di pintu dormitori yang berkunci."
+            }
+          },
+          "text": "Sejam kemudian, ketika kau hampir terlelap, tiga ketukan perlahan bergema pada pintu dormitori. Diikuti bisikan halus yang menyebut nama kau—'{playerName}'—betul-betul dari luar celah pintu."
+        },
+        {
+          "id": "r1_n3",
+          "type": "narrative",
+          "text": "Sama ada kau mahu masuk campur atau tidak, sesuatu di BLOK C sudah pun mula menumpukan perhatiannya kepada kau."
         }
       ],
       "onComplete": {

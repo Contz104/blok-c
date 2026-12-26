@@ -11,7 +11,7 @@
       "summary": "Sahabat baik mula menceritakan gangguan pelik yang dialaminya di asrama. Protagonis bersetuju untuk membantu menyiasat.",
       "startingLocationId": "dormitory",
       "startingSceneId": "ch01_dorm_disturbance",
-      "sceneIds": ["ch01_dorm_disturbance", "ch01_corridor_check"],
+      "sceneIds": ["ch01_dorm_disturbance", "ch01_corridor_check", "ch01_refused_night"],
       "nextChapterId": "chapter_02",
       "requiredFlags": [],
       "unlockConditions": null,
@@ -27,9 +27,13 @@
       "startingSceneId": null,
       "sceneIds": [],
       "nextChapterId": "chapter_03",
-      "requiredFlags": ["helpedFriend"],
+      "requiredFlags": [],
       "unlockConditions": {
-        "chapterStatus": { "chapter_01": "COMPLETED" }
+        "chapterStatus": { "chapter_01": "COMPLETED" },
+        "anyOf": [
+          { "flags": { "helpedFriend": true } },
+          { "flags": { "refusedFriend": true } }
+        ]
       },
       "status": "structured"
     },
@@ -43,9 +47,13 @@
       "startingSceneId": null,
       "sceneIds": [],
       "nextChapterId": "chapter_04",
-      "requiredFlags": ["helpedFriend"],
+      "requiredFlags": [],
       "unlockConditions": {
-        "chapterStatus": { "chapter_02": "COMPLETED" }
+        "chapterStatus": { "chapter_02": "COMPLETED" },
+        "anyOf": [
+          { "flags": { "helpedFriend": true } },
+          { "flags": { "refusedFriend": true } }
+        ]
       },
       "status": "structured"
     },

@@ -20,13 +20,14 @@ export class DialogueEngine {
   /**
    * @param {{ config: object, eventBus: import("../core/event-bus.js").EventBus, stateManager: import("../core/state-manager.js").StateManager, storyFlags: import("../systems/story-flags.js").StoryFlagsSystem, relationship: import("../systems/relationship.js").RelationshipSystem, storyFoundation: import("./story-foundation.js").StoryFoundation }} options
    */
-  constructor({ config, eventBus, stateManager, storyFlags, relationship, storyFoundation }) {
+  constructor({ config, eventBus, stateManager, storyFlags, relationship, storyFoundation, playerFreedom = null }) {
     this._config = config;
     this._eventBus = eventBus;
     this._stateManager = stateManager;
     this._storyFlags = storyFlags;
     this._relationship = relationship;
     this._storyFoundation = storyFoundation;
+    this._playerFreedom = playerFreedom;
 
     this._characters = new Map();
     this._mainScenes = new Map();
@@ -490,6 +491,41 @@ export class DialogueEngine {
 
     if (effects.setLocation && typeof effects.setLocation === "string") {
       this._stateManager.setCurrentLocation(effects.setLocation);
+    }
+
+    if (this._playerFreedom && effects.freedom && typeof effects.freedom === "object") {
+      const f = effects.freedom;
+
+      if (f.majorChoice && typeof f.majorChoice === "object") {
+        this._playerFreedom.recordMajorChoice(f.majorChoice);
+      }
+
+      if (f.action && typeof f.action === "object") {
+        this._playerFreedom.recordAction(f.action);
+      }
+
+      if (typeof f.setRoute === "string") {
+        this._playerFreedom.setRoute(f.setRoute, f.routeReason || "");
+      }
+
+      if (f.unlockBranch) {
+        const branches = Array.isArray(f.unlockBranch) ? f.unlockBranch : [f.unlockBranch];
+        for (const b of branches) {
+          this._playerFreedom.unlockBranch(b);
+        }
+      }
+
+      if (f.traitDelta && typeof f.traitDelta === "object") {
+        this._playerFreedom.adjustTraits(f.traitDelta);
+      }
+
+      if (f.optionalObjective && typeof f.optionalObjective === "object") {
+        this._playerFreedom.setOptionalObjective(f.optionalObjective);
+      }
+
+      if (f.endingWeight && typeof f.endingWeight === "object") {
+        this._playerFreedom.adjustEndingWeights(f.endingWeight);
+      }
     }
 
     return feedback;

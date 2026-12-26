@@ -609,9 +609,18 @@ Setiap kejadian perlu menyumbang kepada suasana atau penceritaan.
 
 # 8. BRANCHING STORY & ENDING SYSTEM
 
-## 8.1 Player Choices
+## 8.1 Player Choices & Player Freedom Foundation
 
-Keputusan pemain perlu mempunyai kesan yang boleh dilihat.
+**Prinsip Utama:** BLOK C **tidak mewajibkan** protagonis menjadi hero atau membantu semua watak. Pemain bebas menentukan tindakan, keputusan, haluan cerita dan personaliti protagonis sendiri.
+
+Keputusan pemain perlu mempunyai kesan yang boleh dilihat dan disimpan dalam `StateManager.playerFreedom` melalui modul `js/systems/player-freedom.js`:
+
+- **Rekod Pilihan Penting (`majorChoices`) & Tindakan (`actions`):** Menyimpan pilihan besar, tindakan (contoh: membantu, meragui, menolak bantuan), lokasi dan chapter sepanjang sesi serta menyokong pemulihan simpanan.
+- **Kecenderungan Personaliti (`personalityTraits`):** Menjejak personaliti protagonis (`empathy`, `caution`, `skepticism`, `boldness`, `selfInterest`, julat `0–100`) mengikut cara pemain bermain.
+- **Laluan Cerita Alternatif (`activeRoute`, `routeHistory`, `unlockedBranches`):** Menyokong laluan berbeza seperti `ally_investigator`, `cautious_ally`, `reluctant_survivor`, `solo_investigator`, `skeptic`, dan `self_preservation` tanpa memaksa satu laluan tunggal.
+- **Optional Objectives (`optionalObjectives`):** Objektif sampingan berstatus `ACTIVE`, `COMPLETED`, `SKIPPED`, atau `FAILED` yang tidak wajib diselesaikan dan tidak menyekat perkembangan cerita utama.
+- **Asas Penjejakan Pelbagai Ending (`endingTrack`):** Merekod pemberat (`weights`), petunjuk (`unlockedHints`), dan sekatan (`disqualifiedEndings`) untuk kegunaan Ending System (Phase 08).
+- **Integrasi Merentas Sistem:** Semua data Player Freedom boleh dibaca oleh `ConditionEvaluator`, `DialogueEngine`, `StoryEngine` (Chapter Progression), dan Ending System.
 
 Pilihan boleh mempengaruhi:
 
@@ -622,6 +631,7 @@ Pilihan boleh mempengaruhi:
 - Dialogue.
 - Paranormal events.
 - Chapter progression.
+- Optional objectives & story route.
 - Ending.
 
 Jangan jadikan semua pilihan sekadar dialog kosmetik.

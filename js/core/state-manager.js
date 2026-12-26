@@ -59,6 +59,34 @@ export function createInitialStoryProgress() {
   };
 }
 
+export function createInitialPlayerFreedom() {
+  return {
+    activeRoute: "undecided",
+    routeHistory: [],
+    unlockedBranches: [],
+    majorChoices: {},
+    actions: [],
+    personalityTraits: {
+      empathy: 0,
+      caution: 0,
+      skepticism: 0,
+      boldness: 0,
+      selfInterest: 0
+    },
+    optionalObjectives: {},
+    endingTrack: {
+      weights: {
+        together_again: 0,
+        the_forgotten: 0,
+        the_truth: 0,
+        last_night: 0
+      },
+      unlockedHints: [],
+      disqualifiedEndings: []
+    }
+  };
+}
+
 export function createInitialState(config = GAME_CONFIG) {
   const { gameplay, save } = config;
   const limits = gameplay.limits;
@@ -77,6 +105,7 @@ export function createInitialState(config = GAME_CONFIG) {
     evidence: [],
     storyFlags: createInitialStoryFlags(),
     storyProgress: createInitialStoryProgress(),
+    playerFreedom: createInitialPlayerFreedom(),
 
     friendRelationship: {
       friend_trust: limits.friendTrust.initial,
@@ -380,6 +409,27 @@ export class StateManager {
     return true;
   }
 
+  updatePlayerFreedom(updater) {
+    const previous = cloneValue(this._state.playerFreedom);
+
+    if (typeof updater === "function") {
+      const draft = cloneValue(this._state.playerFreedom);
+      const next = updater(draft) || draft;
+      this._state.playerFreedom = cloneValue(next);
+    } else if (updater && typeof updater === "object") {
+      this._state.playerFreedom = {
+        ...this._state.playerFreedom,
+        ...cloneValue(updater)
+      };
+    } else {
+      throw new TypeError("Kemas kini playerFreedom mestilah objek atau fungsi.");
+    }
+
+    const current = cloneValue(this._state.playerFreedom);
+    this._touch("playerFreedom", previous, current);
+    return current;
+  }
+
   updateSettings(nextSettings) {
     if (!nextSettings || typeof nextSettings !== "object") {
       throw new TypeError("Data tetapan tidak sah.");
@@ -434,6 +484,26 @@ export class StateManager {
         chapterStates: {
           ...base.storyProgress.chapterStates,
           ...(saveData.storyProgress.chapterStates || {})
+        }
+      };
+    }
+
+    if (saveData.playerFreedom && typeof saveData.playerFreedom === "object") {
+      const savedFreedom = cloneValue(saveData.playerFreedom);
+      base.playerFreedom = {
+        ...base.playerFreedom,
+        ...savedFreedom,
+        personalityTraits: {
+          ...base.playerFreedom.personalityTraits,
+          ...(savedFreedom.personalityTraits || {})
+        },
+        endingTrack: {
+          ...base.playerFreedom.endingTrack,
+          ...(savedFreedom.endingTrack || {}),
+          weights: {
+            ...base.playerFreedom.endingTrack.weights,
+            ...(savedFreedom.endingTrack?.weights || {})
+          }
         }
       };
     }

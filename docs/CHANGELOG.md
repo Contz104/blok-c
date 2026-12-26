@@ -6,6 +6,13 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ## [0.3.0-development] — Phase 03: Core Story Engine (2026-12-26)
 
+### Phase 01 Additional Requirement — Player Freedom Foundation
+- Menambah domain `playerFreedom` ke dalam `js/core/state-manager.js` (beserta sokongan `hydrateFromSave`) bagi menyimpan `majorChoices`, `actions`, `personalityTraits`, `activeRoute`, `routeHistory`, `unlockedBranches`, `optionalObjectives`, dan `endingTrack`.
+- Membina `js/systems/player-freedom.js` (`PlayerFreedomSystem`) dan mendaftarkannya sebagai modul `freedom` dalam `js/engine/game-engine.js`.
+- Memperluas `js/engine/condition-evaluator.js` dan `js/engine/dialogue-engine.js` supaya syarat dan kesan `route`, `branches`, `actions`, `traits`, `optionalObjectives`, serta pemberat `endingWeight` boleh digunakan terus merentas Dialogue Engine, Chapter Progression dan Ending System.
+- Menambah sokongan laluan bukan hero (flag `refusedFriend`, pilihan menolak permintaan Farid menuju scene alternatif `ch01_refused_night`, *optional objective* `opt_check_corridor_ch01`, serta syarat pembukaan `anyOf` pada Chapter 02 dan Chapter 03 dalam `chapters.json`).
+- Disahkan melalui 4/4 ujian automatik Chrome Headless (0 ralat konsol, 0 perkataan Indonesia, tiada regresi pada Phase 01–03).
+
 ### Milestone 05 — Chapter Progression & Integration Testing
 - Membina `js/engine/story-engine.js` bagi mengurus 7 chapter rasmi (`LOCKED`, `ACTIVE`, `COMPLETED`), syarat pembukaan berurutan, sekatan melangkau chapter, sokongan pelbagai scene, dan kesediaan serialisasi `storyProgress` untuk Save System Phase 08.
 - Melengkapkan `js/data/chapters.json` (schemaVersion 2) dengan `startingSceneId`, `sceneIds`, `requiredFlags`, dan `unlockConditions` bagi kesemua 7 chapter.
