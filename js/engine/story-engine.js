@@ -29,7 +29,8 @@ export class StoryEngine {
     storyFoundation,
     locationFoundation,
     dialogueEngine,
-    storyFlags
+    storyFlags,
+    playerFreedom = null
   }) {
     this._config = config;
     this._eventBus = eventBus;
@@ -38,6 +39,7 @@ export class StoryEngine {
     this._locationFoundation = locationFoundation;
     this._dialogueEngine = dialogueEngine;
     this._storyFlags = storyFlags;
+    this._playerFreedom = playerFreedom;
     this._boundDialogueEnd = false;
   }
 
@@ -259,11 +261,45 @@ export class StoryEngine {
     }
 
     let sceneResult = null;
-    if (startOpeningScene && chapter.startingSceneId && this._dialogueEngine.getScene(chapter.startingSceneId)) {
-      sceneResult = this._dialogueEngine.startScene(chapter.startingSceneId);
+    if (startOpeningScene) {
+      const targetSceneId = this.resolveChapterStartingScene(chapterId);
+      if (targetSceneId && this._dialogueEngine.getScene(targetSceneId)) {
+        sceneResult = this._dialogueEngine.startScene(targetSceneId);
+      }
     }
 
     return { ok: true, chapter, sceneResult };
+  }
+
+  /**
+   * Memilih scene permulaan chapter mengikut laluan alternatif atau syarat cerita semasa.
+   * @param {string} chapterId
+   */
+  resolveChapterStartingScene(chapterId) {
+    const chapter = this._storyFoundation.getChapter(chapterId);
+    if (!chapter) return null;
+
+    if (Array.isArray(chapter.alternativeScenes)) {
+      const context = {
+        state: this._stateManager.getState(),
+        chapters: this.getAllChapters()
+      };
+      for (const alt of chapter.alternativeScenes) {
+        if (alt?.sceneId && (!alt.conditions || evaluateConditions(alt.conditions, context))) {
+          return alt.sceneId;
+        }
+      }
+    }
+
+    return chapter.startingSceneId || null;
+  }
+
+  /**
+   * Mengembalikan himpunan 7 dimensi persediaan Ending (Phase 08).
+   */
+  getEndingPreparation() {
+    if (!this._playerFreedom) return null;
+    return this._playerFreedom.getEndingPreparationSnapshot();
   }
 
   /**

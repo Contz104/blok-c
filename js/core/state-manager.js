@@ -64,7 +64,9 @@ export function createInitialPlayerFreedom() {
     activeRoute: "undecided",
     routeHistory: [],
     unlockedBranches: [],
+    closedBranches: [],
     majorChoices: {},
+    decisionHistory: [],
     actions: [],
     personalityTraits: {
       empathy: 0,
@@ -74,6 +76,9 @@ export function createInitialPlayerFreedom() {
       selfInterest: 0
     },
     optionalObjectives: {},
+    pendingConsequences: [],
+    triggeredConsequences: [],
+    locationAccessOverrides: {},
     endingTrack: {
       weights: {
         together_again: 0,
@@ -493,6 +498,13 @@ export class StateManager {
       base.playerFreedom = {
         ...base.playerFreedom,
         ...savedFreedom,
+        closedBranches: Array.isArray(savedFreedom.closedBranches) ? savedFreedom.closedBranches : [],
+        decisionHistory: Array.isArray(savedFreedom.decisionHistory) ? savedFreedom.decisionHistory : [],
+        pendingConsequences: Array.isArray(savedFreedom.pendingConsequences) ? savedFreedom.pendingConsequences : [],
+        triggeredConsequences: Array.isArray(savedFreedom.triggeredConsequences) ? savedFreedom.triggeredConsequences : [],
+        locationAccessOverrides: savedFreedom.locationAccessOverrides && typeof savedFreedom.locationAccessOverrides === "object"
+          ? savedFreedom.locationAccessOverrides
+          : {},
         personalityTraits: {
           ...base.playerFreedom.personalityTraits,
           ...(savedFreedom.personalityTraits || {})

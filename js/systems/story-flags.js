@@ -20,6 +20,30 @@ export const STORY_FLAG_DEFINITIONS = Object.freeze({
     category: "story",
     description: "Protagonis menolak permintaan sahabat baik dan memilih tidak masuk campur pada awalnya."
   }),
+  abandonedFriend: Object.freeze({
+    id: "abandonedFriend",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis meninggalkan sahabat baik dalam situasi yang membimbangkan."
+  }),
+  liedToFriend: Object.freeze({
+    id: "liedToFriend",
+    defaultValue: false,
+    category: "relationship",
+    description: "Protagonis menipu atau menyembunyikan maklumat penting daripada sahabat baik."
+  }),
+  withheldEvidence: Object.freeze({
+    id: "withheldEvidence",
+    defaultValue: false,
+    category: "investigation",
+    description: "Protagonis menyimpan bukti atau petunjuk tertentu untuk diri sendiri tanpa berkongsi."
+  }),
+  avoidedInvestigation: Object.freeze({
+    id: "avoidedInvestigation",
+    defaultValue: false,
+    category: "story",
+    description: "Protagonis memilih mengelakkan penglibatan secara langsung dalam penyiasatan."
+  }),
   trustedFriend: Object.freeze({
     id: "trustedFriend",
     defaultValue: false,

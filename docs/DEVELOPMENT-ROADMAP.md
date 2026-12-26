@@ -93,13 +93,13 @@
 
 ## PHASE 03 — CORE STORY ENGINE
 
-**Objective:** Membina enjin dialog dan perkembangan cerita.
+**Objective:** Membina enjin dialog, kebebasan pemain, naratif bercabang, sistem akibat dan perkembangan 7 chapter.
 
-- [x] **MILESTONE 01 — Dialogue Engine:** `js/engine/dialogue-engine.js` & `js/ui/dialogue-ui.js` — nama watak, teks dialog, naratif tanpa watak, paparan teks berperingkat mengikut `Kelajuan Teks`, butang `Teruskan`, sokongan pelbagai baris/scene, dan perlindungan anti-pertindihan.
-- [x] **MILESTONE 02 — Dialogue Choices:** Pilihan bercabang dengan kesan sebenar pada kepercayaan/keselamatan kawan, Story Flags, petunjuk kawan, isyarat paranormal, pilihan bersyarat, penyimpanan keputusan dalam `StateManager`, dan perlindungan anti-ulangan kesan (`appliedEffects`).
-- [x] **MILESTONE 03 — Story Flags:** `js/systems/story-flags.js` (10 flag teras berdokumentasi + sekatan ID bertindih) & `js/systems/relationship.js` (`friend_trust`, `friend_safety`, `friend_clues`, `friend_story_flags` dengan had `0–100`).
-- [x] **MILESTONE 04 — Conditional Dialogue:** `js/engine/condition-evaluator.js` menyokong Story Flags, chapter semasa, inventori, bukti & fallback bukti terlepas, Friend Trust, Friend Safety, keputusan terdahulu, lokasi dan gabungan `allOf`/`anyOf`/`not` (disahkan menggunakan pek ujian terasing `js/data/test-dialogues.json`).
-- [x] **MILESTONE 05 — Chapter Progression:** `js/engine/story-engine.js` & `js/data/chapters.json` mengurus 7 chapter (`LOCKED`, `ACTIVE`, `COMPLETED`), syarat pembukaan, sekatan melangkau chapter, pelbagai scene, paparan status 7 chapter, dan kesediaan integrasi Save System Phase 08.
+- [x] **MILESTONE 01 — Dialogue Engine:** `js/engine/dialogue-engine.js` & `js/ui/dialogue-ui.js` — nama watak, teks dialog, naratif tanpa watak, paparan teks berperingkat mengikut `Kelajuan Teks`, butang `Teruskan`, sokongan pelbagai baris/scene, dialog konsisten dengan pengetahuan watak, dan perlindungan anti-pertindihan.
+- [x] **MILESTONE 02 — Dialogue Choices & Player Freedom:** Pilihan bercabang dengan kebebasan penuh (membantu, berhati-hati, menolak bantuan, meninggalkan watak, menipu/menyembunyikan maklumat), kesan sebenar pada hubungan/flags/cabang, penyimpanan keputusan dalam `StateManager`, dan perlindungan anti-ulangan kesan (`appliedEffects`).
+- [x] **MILESTONE 03 — Story Flags, Player Decision History, Relationship & Optional Objectives:** `js/systems/story-flags.js` (15 flag teras berdokumentasi + sekatan ID bertindih), `js/systems/player-freedom.js` (`decisionHistory` terperinci, cabang dibuka/ditutup, `optionalObjectives`), & `js/systems/relationship.js` (`friend_trust`, `friend_safety`, `friend_clues`, `friend_story_flags`, had `0–100`).
+- [x] **MILESTONE 04 — Conditional Dialogue, Branching Narrative & Consequence System:** `js/engine/condition-evaluator.js` (10+ jenis syarat & `closedBranches`) + `js/systems/consequence-system.js` (akibat serta-merta, akibat tertunda merentasi chapter, dan perubahan akses lokasi alternatif), disahkan menggunakan pek ujian terasing `js/data/test-dialogues.json`.
+- [x] **MILESTONE 05 — Chapter Progression & Ending Preparation:** `js/engine/story-engine.js` & `js/data/chapters.json` (7 chapter dengan status `LOCKED`/`ACTIVE`/`COMPLETED`, syarat pembukaan alternatif tanpa jalan buntu, `alternativeScenes`, sekatan langkau chapter, serta 7 dimensi `getEndingPreparation()` untuk Phase 08).
 
 ---
 

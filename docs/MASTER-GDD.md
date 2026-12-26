@@ -506,9 +506,14 @@ Bukti tertentu boleh diperlukan untuk membuka dialog, lokasi atau ending.
 
 Cerita dikawal melalui chapter, story flags dan event conditions.
 
-Senarai Story Flags teras yang didokumentasikan dalam `js/systems/story-flags.js`:
+Senarai Story Flags teras yang didokumentasikan dalam `js/systems/story-flags.js` (15 flag berdaftar, sekatan ID bertindih):
 
 - `helpedFriend` — Protagonis bersetuju membantu sahabat baik menyiasat gangguan di BLOK C.
+- `refusedFriend` — Protagonis menolak permintaan sahabat baik dan memilih tidak masuk campur pada awalnya.
+- `abandonedFriend` — Protagonis meninggalkan sahabat baik dalam situasi yang membimbangkan.
+- `liedToFriend` — Protagonis menipu atau menyembunyikan maklumat penting daripada sahabat baik.
+- `withheldEvidence` — Protagonis menyimpan bukti atau petunjuk tertentu untuk diri sendiri.
+- `avoidedInvestigation` — Protagonis memilih mengelakkan penglibatan secara langsung dalam penyiasatan.
 - `trustedFriend` — Protagonis mempercayai cerita sahabat tanpa meragui pengalamannya.
 - `doubtedFriend` — Protagonis pada awalnya menyangka gangguan hanyalah keletihan atau salah faham.
 - `checkedCorridorTogether` — Protagonis dan sahabat keluar memeriksa hujung koridor pada malam pertama.
@@ -519,12 +524,15 @@ Senarai Story Flags teras yang didokumentasikan dalam `js/systems/story-flags.js
 - `discoveredEntityPast` — Pemain memahami sejarah sebenar dan punca roh bekas pelajar masih terikat di asrama.
 - `completedMainInvestigation` — Penyiasatan utama BLOK C telah lengkap dan sedia ke kemuncak cerita.
 
-Seni bina Core Story Engine (Phase 03):
+Seni bina Core Story Engine & Player Freedom (Phase 03):
 
 - **Dialogue Engine (`js/engine/dialogue-engine.js`) & Dialogue UI (`js/ui/dialogue-ui.js`):** Menyokong dialog watak, naratif tanpa nama watak, penggantian dinamik `{playerName}`, paparan teks berperingkat mengikut tetapan `Kelajuan Teks`, butang `Teruskan`, pilihan bercabang, serta perlindungan anti-pertindihan dan anti-ulangan kesan (`appliedEffects`, `completedScenes`).
-- **Conditional Dialogue (`js/engine/condition-evaluator.js`):** Menyokong syarat Story Flags, chapter semasa, status chapter, item inventori (`inventory`/`missingInventory`), bukti (`evidence`/`missingEvidence`), `friendTrust`, `friendSafety`, keputusan terdahulu (`decisions`), petunjuk/flag kawan, lokasi semasa, serta gabungan logik `allOf`, `anyOf` dan `not`.
-- **Chapter Progression (`js/engine/story-engine.js`):** Mengurus 7 chapter dengan status `LOCKED`, `ACTIVE` dan `COMPLETED`, menyekat pemain daripada melangkau chapter terkunci, menyokong pelbagai scene bagi setiap chapter, dan menyimpan keseluruhan perkembangan dalam `StateManager.storyProgress` (sedia untuk Save System Phase 08).
-- **Data Cerita vs Data Ujian:** Data rasmi disimpan dalam `js/data/characters.json`, `js/data/chapters.json` dan `js/data/dialogues.json`; data ujian bersyarat diasingkan dalam `js/data/test-dialogues.json`.
+- **Conditional Dialogue & Branching Narrative (`js/engine/condition-evaluator.js`):** Menyokong syarat Story Flags, chapter semasa, status chapter, item inventori (`inventory`/`missingInventory`), bukti (`evidence`/`missingEvidence`), `friendTrust`, `friendSafety`, keputusan terdahulu (`decisions`), petunjuk/flag kawan, lokasi semasa, laluan (`route`), cabang dibuka/ditutup (`branches`/`closedBranches`/`notClosedBranches`), tindakan (`actions`), personaliti (`traits`), objektif pilihan (`optionalObjectives`), serta gabungan logik `allOf`, `anyOf` dan `not`.
+- **Player Freedom & Decision History (`js/systems/player-freedom.js`):** Merekod `decisionHistory` terperinci (`id`, `chapterId`, `sceneId`, `choiceId`, `choiceLabel`, `timestamp`, `flagImpacts`, `relationshipImpacts`, `branchesOpened`, `branchesClosed`), tindakan pemain, kecenderungan personaliti, cabang dibuka dan ditutup (`closedBranches`), serta *optional objectives* yang tidak menyekat cerita utama.
+- **Consequence System (`js/systems/consequence-system.js`):** Melaksanakan akibat serta-merta secara tunggal (`appliedEffects`) dan mengurus **akibat tertunda (*delayed consequences*)** merentasi chapter atau lokasi (`pendingConsequences` -> `triggeredConsequences`), serta perubahan akses lokasi alternatif (`locationAccessOverrides`).
+- **Chapter Progression (`js/engine/story-engine.js`):** Mengurus 7 chapter (`LOCKED`, `ACTIVE`, `COMPLETED`), menyokong syarat pembukaan alternatif (`anyOf`) dan `alternativeScenes` supaya laluan bukan hero tidak menemui jalan buntu, sambil kekal menyekat langkau chapter terkunci.
+- **Ending Preparation (`storyEngine.getEndingPreparation()`):** Mengumpulkan 7 dimensi persediaan ending (`endingStoryFlags`, `decisionHistory`, `friendRelationship`, `investigationCompletion`, `evidenceDiscovery`, `optionalObjectiveCompletion`, `branchingConditions`) untuk Phase 08 tanpa menentukan ending daripada satu nilai tunggal.
+- **Data Cerita vs Data Ujian:** Data rasmi disimpan dalam `js/data/characters.json`, `js/data/chapters.json` dan `js/data/dialogues.json`; data ujian bersyarat dan cabang diasingkan dalam `js/data/test-dialogues.json`.
 
 Pastikan semua story flags mempunyai tujuan yang jelas.
 
@@ -609,9 +617,9 @@ Setiap kejadian perlu menyumbang kepada suasana atau penceritaan.
 
 # 8. BRANCHING STORY & ENDING SYSTEM
 
-## 8.1 Player Choices & Player Freedom Foundation
+## 8.1 Player Choices & Player Freedom (Prinsip Rasmi Semua 10 Phase)
 
-**Prinsip Utama:** BLOK C **tidak mewajibkan** protagonis menjadi hero atau membantu semua watak. Pemain bebas menentukan tindakan, keputusan, haluan cerita dan personaliti protagonis sendiri.
+**Prinsip Rasmi:** BLOK C **tidak mewajibkan** protagonis menjadi hero, membantu semua watak atau menyelesaikan setiap misteri. Pemain bebas memilih untuk membantu, menolak bantuan, mengabaikan masalah, mengelakkan penyiasatan, meninggalkan watak, menipu, menyembunyikan maklumat/bukti, mempercayai atau mencurigai orang lain. Keputusan negatif tidak dijadikan Game Over rawak dan tidak semestinya menghasilkan ending paling buruk; setiap keputusan membawa akibat munasabah (serta-merta atau tertunda beberapa chapter kemudian).
 
 Keputusan pemain perlu mempunyai kesan yang boleh dilihat dan disimpan dalam `StateManager.playerFreedom` melalui modul `js/systems/player-freedom.js`:
 

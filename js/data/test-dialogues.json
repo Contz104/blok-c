@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "BLOK C",
-  "description": "Pek data ujian terasing untuk mengesahkan semua syarat Dialogue Engine, Conditional Dialogue dan anti-ulangan (tidak dicampur dengan cerita sebenar).",
+  "description": "Pek data ujian terasing untuk mengesahkan Conditional Dialogue, Branching Narrative, Player Freedom, Closed Branches, dan Delayed Consequences (tidak dicampur dengan cerita sebenar).",
   "scenes": [
     {
       "id": "test_conditional_scene",
@@ -75,6 +75,92 @@
               "endScene": true
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "test_freedom_branching",
+      "chapterId": "chapter_02",
+      "locationId": "corridor",
+      "title": "Ujian Kebebasan Pemain & Cabang Tertutup",
+      "once": false,
+      "lines": [
+        {
+          "id": "tf_friend_reaction",
+          "variants": [
+            {
+              "conditions": { "flags": { "liedToFriend": true } },
+              "speaker": "friend",
+              "text": "Ada sesuatu yang kau sembunyikan daripada aku, kan?"
+            },
+            {
+              "conditions": { "flags": { "helpedFriend": true } },
+              "speaker": "friend",
+              "text": "Aku ingat kau takkan percaya aku. Terima kasih sebab masih ada."
+            },
+            {
+              "conditions": { "flags": { "refusedFriend": true } },
+              "speaker": "friend",
+              "text": "Tak apalah. Aku tahu kau tak nak terlibat."
+            },
+            {
+              "speaker": "friend",
+              "text": "Kau masih diam saja dari tadi."
+            }
+          ]
+        },
+        {
+          "id": "tf_branch_gate_choice",
+          "speaker": "protagonist",
+          "text": "Pilih cara bertindak.",
+          "choices": [
+            {
+              "id": "tfc_lie",
+              "decisionId": "dec_test_lied",
+              "text": "\"Tak ada apa-apa pun aku jumpa tadi.\"",
+              "effects": {
+                "setFlags": {
+                  "liedToFriend": true,
+                  "withheldEvidence": true
+                },
+                "trustDelta": -12,
+                "locationAccess": { "old_storeroom": true },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "dec_test_lied",
+                    "category": "deception",
+                    "summary": "Menipu Farid dan menyembunyikan penemuan."
+                  },
+                  "unlockBranch": "secret_solo_branch",
+                  "closeBranch": "open_honest_branch",
+                  "traitDelta": { "selfInterest": 12 }
+                },
+                "delayedConsequence": {
+                  "id": "dc_test_lie_exposed_ch04",
+                  "sourceDecisionId": "dec_test_lied",
+                  "summary": "Penipuan terbongkar apabila memasuki Chapter 04.",
+                  "trigger": { "onChapter": "chapter_04" },
+                  "effects": {
+                    "trustDelta": -10,
+                    "setFriendFlags": { "discoveredLieCh04": true }
+                  }
+                }
+              },
+              "nextLineId": "tf_after_choice"
+            },
+            {
+              "id": "tfc_closed_branch_only",
+              "conditions": { "notClosedBranches": ["open_honest_branch"] },
+              "text": "Pilihan jujur yang ditutup jika pernah menipu",
+              "nextLineId": "tf_after_choice"
+            }
+          ]
+        },
+        {
+          "id": "tf_after_choice",
+          "type": "narrative",
+          "text": "Cabang ujian selesai.",
+          "endScene": true
         }
       ]
     }

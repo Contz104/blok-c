@@ -192,15 +192,31 @@ export function evaluateConditions(conditions, context) {
 
   if (Array.isArray(conditions.branches)) {
     const unlocked = freedom.unlockedBranches || [];
+    const closed = freedom.closedBranches || [];
     for (const branchId of conditions.branches) {
-      if (!unlocked.includes(branchId)) return false;
+      if (!unlocked.includes(branchId) || closed.includes(branchId)) return false;
     }
   }
 
   if (Array.isArray(conditions.missingBranches)) {
     const unlocked = freedom.unlockedBranches || [];
+    const closed = freedom.closedBranches || [];
     for (const branchId of conditions.missingBranches) {
-      if (unlocked.includes(branchId)) return false;
+      if (unlocked.includes(branchId) && !closed.includes(branchId)) return false;
+    }
+  }
+
+  if (Array.isArray(conditions.closedBranches)) {
+    const closed = freedom.closedBranches || [];
+    for (const branchId of conditions.closedBranches) {
+      if (!closed.includes(branchId)) return false;
+    }
+  }
+
+  if (Array.isArray(conditions.notClosedBranches)) {
+    const closed = freedom.closedBranches || [];
+    for (const branchId of conditions.notClosedBranches) {
+      if (closed.includes(branchId)) return false;
     }
   }
 

@@ -61,7 +61,8 @@ blok-c/
 │   ├── systems/
 │   │   ├── story-flags.js
 │   │   ├── relationship.js
-│   │   └── player-freedom.js
+│   │   ├── player-freedom.js
+│   │   └── consequence-system.js
 │   ├── ui/
 │   │   ├── navigation-controller.js
 │   │   ├── menu-ui.js

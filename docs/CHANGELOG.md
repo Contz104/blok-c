@@ -6,6 +6,13 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ## [0.3.0-development] — Phase 03: Core Story Engine (2026-12-26)
 
+### Phase 03 Expansion — Consequence System, Decision History, Closed Branches & Ending Preparation
+- Membina `js/systems/consequence-system.js` (`ConsequenceSystem`) yang menyokong akibat serta-merta, **akibat tertunda (*delayed consequences*)** merentasi chapter atau lokasi (`pendingConsequences` -> `triggeredConsequences`), dan perubahan akses lokasi alternatif (`locationAccessOverrides`).
+- Melengkapkan `js/systems/player-freedom.js` dengan `decisionHistory` terperinci (`flagImpacts`, `relationshipImpacts`, `branchesOpened`, `branchesClosed`, `choiceLabel`), penutupan cabang (`closeBranch`/`closedBranches`), dan `getEndingPreparationSnapshot()` (7 dimensi persediaan Ending untuk Phase 08).
+- Menambah Story Flags `abandonedFriend`, `liedToFriend`, `withheldEvidence`, dan `avoidedInvestigation` (jumlah 15 flag teras berdokumentasi dalam `js/systems/story-flags.js`).
+- Mengemas kini `js/data/chapters.json` (schemaVersion 3) dengan syarat pembukaan alternatif (`anyOf`) pada semua 7 chapter dan `alternativeScenes`, serta menambah pilihan meninggalkan watak (`c2_leave_farid`) dan akibat tertunda Chapter 04 dalam `js/data/dialogues.json`.
+- Memperluas pek ujian terasing `js/data/test-dialogues.json` dan mengesahkan 5/5 ujian integrasi penuh dalam Chrome Headless & Edge (11 modul, 0 ralat konsol, 0 perkataan Indonesia).
+
 ### Phase 02 Additional Requirement — Player Freedom UI Support
 - Menaik taraf `js/ui/dialogue-ui.js`, `index.html`, `css/gameplay.css`, dan `css/responsive.css` bagi menyokong bilangan pilihan dialog yang berbeza, teks pendek dan panjang tanpa pertindihan (`overflow-wrap: break-word`, `flex: 1`, `min-width: 0`), serta skrol terkawal pada senarai pilihan panjang.
 - Menambah navigasi papan kekunci penuh bagi pilihan dialog (`ArrowUp`, `ArrowDown`, `Home`, `End`, kekunci nombor `1–9` beserta lencana nombor pada desktop) dan penambahbaikan skrin sentuh (`touch-action: manipulation`, ketinggian sentuhan minimum `54px`).

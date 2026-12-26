@@ -72,16 +72,24 @@ export class PlayerFreedomSystem {
     const record = {
       id,
       choiceId: entry.choiceId || id,
+      choiceLabel: entry.choiceLabel || entry.summary || id,
       category: entry.category || "story",
       sceneId: entry.sceneId || state.storyProgress?.activeSceneId || null,
       chapterId: entry.chapterId || state.currentChapter || null,
       summary: entry.summary || "",
+      flagImpacts: entry.flagImpacts ? { ...entry.flagImpacts } : {},
+      relationshipImpacts: entry.relationshipImpacts ? { ...entry.relationshipImpacts } : {},
+      branchesOpened: Array.isArray(entry.branchesOpened) ? [...entry.branchesOpened] : [],
+      branchesClosed: Array.isArray(entry.branchesClosed) ? [...entry.branchesClosed] : [],
       timestamp: new Date().toISOString()
     };
 
     this._stateManager.recordDecision(id);
     this._stateManager.updatePlayerFreedom((draft) => {
       draft.majorChoices[id] = record;
+      if (!draft.decisionHistory.some((item) => item.id === id)) {
+        draft.decisionHistory.push(record);
+      }
     });
 
     if (entry.route) {
@@ -91,6 +99,12 @@ export class PlayerFreedomSystem {
     if (Array.isArray(entry.branches)) {
       for (const branchId of entry.branches) {
         this.unlockBranch(branchId);
+      }
+    }
+
+    if (Array.isArray(entry.closeBranches)) {
+      for (const branchId of entry.closeBranches) {
+        this.closeBranch(branchId);
       }
     }
 
@@ -104,6 +118,10 @@ export class PlayerFreedomSystem {
 
     this._eventBus?.emit(EVENTS.MAJOR_CHOICE_RECORDED, record);
     return record;
+  }
+
+  getDecisionHistory() {
+    return this._stateManager.getSection("playerFreedom").decisionHistory || [];
   }
 
   getMajorChoice(id) {
@@ -204,8 +222,11 @@ export class PlayerFreedomSystem {
     }
 
     const cleaned = branchId.trim();
-    const existing = this._stateManager.getSection("playerFreedom").unlockedBranches;
-    if (existing.includes(cleaned)) {
+    const freedom = this._stateManager.getSection("playerFreedom");
+    if (freedom.closedBranches.includes(cleaned)) {
+      return false;
+    }
+    if (freedom.unlockedBranches.includes(cleaned)) {
       return false;
     }
 
@@ -215,8 +236,37 @@ export class PlayerFreedomSystem {
     return true;
   }
 
+  /**
+   * Tutup cabang cerita tertentu hasil daripada keputusan pemain.
+   * @param {string} branchId
+   */
+  closeBranch(branchId) {
+    if (typeof branchId !== "string" || branchId.trim() === "") {
+      throw new TypeError("ID cabang cerita mestilah rentetan teks yang sah.");
+    }
+
+    const cleaned = branchId.trim();
+    const freedom = this._stateManager.getSection("playerFreedom");
+    if (freedom.closedBranches.includes(cleaned)) {
+      return false;
+    }
+
+    this._stateManager.updatePlayerFreedom((draft) => {
+      draft.closedBranches.push(cleaned);
+      draft.unlockedBranches = draft.unlockedBranches.filter((b) => b !== cleaned);
+    });
+
+    this._eventBus?.emit(EVENTS.BRANCH_CLOSED, { branchId: cleaned });
+    return true;
+  }
+
+  isBranchClosed(branchId) {
+    return (this._stateManager.getSection("playerFreedom").closedBranches || []).includes(branchId);
+  }
+
   hasBranch(branchId) {
-    return this._stateManager.getSection("playerFreedom").unlockedBranches.includes(branchId);
+    const freedom = this._stateManager.getSection("playerFreedom");
+    return freedom.unlockedBranches.includes(branchId) && !freedom.closedBranches.includes(branchId);
   }
 
   /**
@@ -375,5 +425,56 @@ export class PlayerFreedomSystem {
       .filter(([endingId]) => !disqualified.has(endingId))
       .map(([endingId, score]) => ({ endingId, score }))
       .sort((a, b) => b.score - a.score);
+  }
+
+  /**
+   * Mengembalikan himpunan lengkap 7 dimensi persediaan Ending untuk Phase 08.
+   * Tidak menentukan ending berdasarkan satu nilai tunggal sahaja.
+   */
+  getEndingPreparationSnapshot() {
+    const state = this._stateManager.getState();
+    const flags = state.storyFlags || {};
+    const freedom = state.playerFreedom || {};
+    const objectives = Object.values(freedom.optionalObjectives || {});
+
+    const investigationKeys = [
+      "discoveredOldRecords",
+      "discoveredStudentIdentity",
+      "discoveredEntityPast",
+      "completedMainInvestigation"
+    ];
+    const completedInvestigationSteps = investigationKeys.filter((k) => Boolean(flags[k])).length;
+
+    return Object.freeze({
+      endingStoryFlags: { ...flags },
+      decisionHistory: [...(freedom.decisionHistory || [])],
+      friendRelationship: { ...state.friendRelationship },
+      investigationCompletion: {
+        completedSteps: completedInvestigationSteps,
+        totalSteps: investigationKeys.length,
+        percent: Math.round((completedInvestigationSteps / investigationKeys.length) * 100),
+        completedMainInvestigation: Boolean(flags.completedMainInvestigation)
+      },
+      evidenceDiscovery: {
+        count: (state.evidence || []).length,
+        items: [...(state.evidence || [])]
+      },
+      optionalObjectiveCompletion: {
+        total: objectives.length,
+        completed: objectives.filter((o) => o.status === OPTIONAL_OBJECTIVE_STATUS.COMPLETED).length,
+        skipped: objectives.filter((o) => o.status === OPTIONAL_OBJECTIVE_STATUS.SKIPPED).length,
+        active: objectives.filter((o) => o.status === OPTIONAL_OBJECTIVE_STATUS.ACTIVE).length,
+        items: objectives
+      },
+      branchingConditions: {
+        activeRoute: freedom.activeRoute,
+        unlockedBranches: [...(freedom.unlockedBranches || [])],
+        closedBranches: [...(freedom.closedBranches || [])],
+        dominantTrait: this.getDominantTrait(freedom.personalityTraits),
+        personalityTraits: { ...freedom.personalityTraits },
+        endingTendencies: this.getEndingTendencies(),
+        disqualifiedEndings: [...(freedom.endingTrack?.disqualifiedEndings || [])]
+      }
+    });
   }
 }

@@ -20,7 +20,7 @@ export class DialogueEngine {
   /**
    * @param {{ config: object, eventBus: import("../core/event-bus.js").EventBus, stateManager: import("../core/state-manager.js").StateManager, storyFlags: import("../systems/story-flags.js").StoryFlagsSystem, relationship: import("../systems/relationship.js").RelationshipSystem, storyFoundation: import("./story-foundation.js").StoryFoundation }} options
    */
-  constructor({ config, eventBus, stateManager, storyFlags, relationship, storyFoundation, playerFreedom = null }) {
+  constructor({ config, eventBus, stateManager, storyFlags, relationship, storyFoundation, playerFreedom = null, consequenceSystem = null }) {
     this._config = config;
     this._eventBus = eventBus;
     this._stateManager = stateManager;
@@ -28,6 +28,7 @@ export class DialogueEngine {
     this._relationship = relationship;
     this._storyFoundation = storyFoundation;
     this._playerFreedom = playerFreedom;
+    this._consequenceSystem = consequenceSystem;
 
     this._characters = new Map();
     this._mainScenes = new Map();
@@ -292,7 +293,20 @@ export class DialogueEngine {
     const effectKey = `choice:${sceneId}:${lineId}:${chosen.id}`;
 
     this._stateManager.recordDecision(decisionId);
-    const appliedFeedback = this._applyEffectsOnce(effectKey, chosen.effects);
+    const enrichedEffects = chosen.effects ? { ...chosen.effects } : null;
+    if (enrichedEffects?.freedom?.majorChoice) {
+      enrichedEffects.freedom = {
+        ...enrichedEffects.freedom,
+        majorChoice: {
+          ...enrichedEffects.freedom.majorChoice,
+          choiceId: chosen.id,
+          choiceLabel: chosen.text,
+          sceneId
+        }
+      };
+    }
+
+    const appliedFeedback = this._applyEffectsOnce(effectKey, enrichedEffects);
 
     this._eventBus.emit(EVENTS.CHOICE_SELECTED, {
       sceneId,
@@ -424,6 +438,10 @@ export class DialogueEngine {
   }
 
   _applyEffectsOnce(effectKey, effects) {
+    if (this._consequenceSystem) {
+      return this._consequenceSystem.applyImmediateEffects(effectKey, effects);
+    }
+
     const feedback = [];
     if (!effects || typeof effects !== "object") {
       return feedback;

@@ -221,7 +221,10 @@
               "text": "\"Maaf, Farid. Aku tak nak masuk campur hal pelik macam ni. Baik kita tidur saja.\"",
               "hint": "Tolak permintaan Farid dan pilih laluan sendiri",
               "effects": {
-                "setFlags": { "refusedFriend": true },
+                "setFlags": {
+                  "refusedFriend": true,
+                  "avoidedInvestigation": true
+                },
                 "trustDelta": -15,
                 "safetyDelta": -10,
                 "setFriendFlags": { "feltAbandoned": true },
@@ -239,6 +242,7 @@
                   },
                   "setRoute": "reluctant_survivor",
                   "unlockBranch": "refused_farid_ch01",
+                  "closeBranch": "helped_farid_ch01",
                   "traitDelta": { "selfInterest": 15, "caution": 10 },
                   "optionalObjective": {
                     "id": "opt_check_corridor_ch01",
@@ -247,6 +251,66 @@
                     "status": "SKIPPED"
                   },
                   "endingWeight": { "the_forgotten": 15 }
+                },
+                "delayedConsequence": {
+                  "id": "dc_farid_distant_ch04",
+                  "sourceDecisionId": "ch01_refused_farid",
+                  "summary": "Farid semakin menjauhkan diri pada Chapter 04 kerana masih teringat penolakan pada malam pertama.",
+                  "trigger": { "onChapter": "chapter_04" },
+                  "effects": {
+                    "trustDelta": -8,
+                    "setFriendFlags": { "keptDistanceCh04": true }
+                  }
+                }
+              },
+              "nextSceneId": "ch01_refused_night"
+            },
+            {
+              "id": "c2_leave_farid",
+              "decisionId": "ch01_left_farid_alone",
+              "text": "\"Aku ada hal lain nak uruskan. Kau selesaikan sendiri dulu.\"",
+              "hint": "Tinggalkan Farid bersendirian dan elakkan penglibatan",
+              "effects": {
+                "setFlags": {
+                  "abandonedFriend": true,
+                  "avoidedInvestigation": true
+                },
+                "trustDelta": -20,
+                "safetyDelta": -12,
+                "setFriendFlags": { "feltAbandoned": true },
+                "freedom": {
+                  "majorChoice": {
+                    "id": "ch01_left_farid_alone",
+                    "category": "route",
+                    "summary": "Meninggalkan Farid bersendirian tanpa menyiasat gangguannya."
+                  },
+                  "action": {
+                    "id": "act_abandoned_friend_ch01",
+                    "type": "abandon",
+                    "targetId": "friend",
+                    "summary": "Meninggalkan Farid dan memilih haluan sendiri."
+                  },
+                  "setRoute": "self_preservation",
+                  "unlockBranch": "abandoned_farid_ch01",
+                  "closeBranch": "helped_farid_ch01",
+                  "traitDelta": { "selfInterest": 22 },
+                  "optionalObjective": {
+                    "id": "opt_check_corridor_ch01",
+                    "title": "Periksa Hujung Koridor Bersama Farid",
+                    "description": "Objektif sampingan yang diabaikan.",
+                    "status": "SKIPPED"
+                  },
+                  "endingWeight": { "the_forgotten": 18 }
+                },
+                "delayedConsequence": {
+                  "id": "dc_farid_hostile_ch04",
+                  "sourceDecisionId": "ch01_left_farid_alone",
+                  "summary": "Farid bertindak bersendirian dengan risiko tinggi pada Chapter 04.",
+                  "trigger": { "onChapter": "chapter_04" },
+                  "effects": {
+                    "safetyDelta": -15,
+                    "setFriendFlags": { "actedAloneRiskCh04": true }
+                  }
                 }
               },
               "nextSceneId": "ch01_refused_night"
@@ -375,8 +439,17 @@
       "lines": [
         {
           "id": "r1_f1",
-          "speaker": "friend",
-          "text": "Oh... baiklah, {playerName}. Tak apa. Aku faham kau tak nak susahkan diri."
+          "variants": [
+            {
+              "conditions": { "flags": { "abandonedFriend": true } },
+              "speaker": "friend",
+              "text": "Sampai hati kau cakap macam tu, {playerName}. Tak apalah... aku takkan susahkan kau lagi lepas ni."
+            },
+            {
+              "speaker": "friend",
+              "text": "Oh... baiklah, {playerName}. Tak apa. Aku tahu kau tak nak terlibat."
+            }
+          ]
         },
         {
           "id": "r1_n1",
