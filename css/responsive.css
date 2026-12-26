@@ -10,7 +10,7 @@
   }
 
   .foundation-screen {
-    gap: 1.5rem;
+    gap: 1.4rem;
   }
 
   .foundation-card {
@@ -21,7 +21,13 @@
 @media (max-width: 480px) {
   .studio-label {
     font-size: 0.68rem;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
+  }
+
+  .game-title {
+    font-size: clamp(2.1rem, 11vw, 3rem);
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
   }
 
   .foundation-summary {
@@ -32,6 +38,10 @@
     font-size: 0.74rem;
     max-width: 100%;
     word-break: break-word;
+  }
+
+  .foundation-meta {
+    grid-template-columns: 1fr;
   }
 }
 

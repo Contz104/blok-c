@@ -20,20 +20,38 @@
 
     <main class="foundation-screen" role="main" aria-labelledby="game-title">
       <header class="foundation-header">
-        <p class="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</p>
+        <p class="studio-label" id="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</p>
         <h1 id="game-title" class="game-title">BLOK C</h1>
-        <p class="game-tagline">&ldquo;Some doors should remain closed.&rdquo;</p>
+        <p class="game-tagline" id="game-tagline">&ldquo;Some doors should remain closed.&rdquo;</p>
       </header>
 
-      <section class="foundation-card" aria-label="Status Asas Projek">
+      <section class="foundation-card" aria-label="Status Asas Sistem">
         <div class="divider-line" aria-hidden="true"></div>
-        <p class="foundation-summary">
+        <p id="foundation-summary" class="foundation-summary">
           Sebuah asrama sekolah lama. Satu gangguan yang tidak pernah reda.
-          Penyiasatan akan bermula tidak lama lagi.
+          Asas teknikal sistem sedang dimuatkan.
         </p>
         <p id="init-status" class="init-status" role="status" aria-live="polite">
-          Memulakan asas projek...
+          Memulakan asas sistem...
         </p>
+        <dl id="foundation-meta" class="foundation-meta" aria-label="Maklumat Asas Sistem" hidden>
+          <div class="foundation-meta__item">
+            <dt>Versi</dt>
+            <dd id="meta-version">-</dd>
+          </div>
+          <div class="foundation-meta__item">
+            <dt>Fasa</dt>
+            <dd id="meta-phase">-</dd>
+          </div>
+          <div class="foundation-meta__item">
+            <dt>Modul Teras</dt>
+            <dd id="meta-modules">-</dd>
+          </div>
+          <div class="foundation-meta__item">
+            <dt>Struktur Data</dt>
+            <dd id="meta-data">-</dd>
+          </div>
+        </dl>
         <noscript>
           <p class="noscript-warning">
             JavaScript diperlukan untuk menjalankan BLOK C. Sila aktifkan JavaScript dalam tetapan pelayar anda.
@@ -42,7 +60,7 @@
       </section>
 
       <footer class="foundation-footer">
-        <p>BLOK C &bull; Starless Studio &bull; Dicipta oleh Contz</p>
+        <p id="footer-credits">BLOK C &bull; Starless Studio &bull; Dicipta oleh Contz</p>
       </footer>
     </main>
   </div>

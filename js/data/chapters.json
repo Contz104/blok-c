@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Struktur data asas bagi tujuh chapter utama cerita BLOK C (Phase 01 Foundation).",
+  "chapters": [
+    {
+      "id": "chapter_01",
+      "order": 1,
+      "code": "CHAPTER 01",
+      "title": "THE DISTURBANCE",
+      "summary": "Pengenalan protagonis dan sahabat baik yang mula mengalami gangguan pelik di asrama.",
+      "startingLocationId": "dormitory",
+      "nextChapterId": "chapter_02",
+      "requiredFlags": [],
+      "status": "foundation"
+    },
+    {
+      "id": "chapter_02",
+      "order": 2,
+      "code": "CHAPTER 02",
+      "title": "SOMETHING IS WATCHING",
+      "summary": "Penyiasatan awal di kawasan asrama membawa kepada penemuan petunjuk pertama.",
+      "startingLocationId": "corridor",
+      "nextChapterId": "chapter_03",
+      "requiredFlags": ["helpedFriend"],
+      "status": "foundation"
+    },
+    {
+      "id": "chapter_03",
+      "order": 3,
+      "code": "CHAPTER 03",
+      "title": "THE FIRST ENCOUNTER",
+      "summary": "Protagonis mengalami sendiri kejadian paranormal dan menemui bukti berkaitan bekas pelajar.",
+      "startingLocationId": "corridor",
+      "nextChapterId": "chapter_04",
+      "requiredFlags": ["helpedFriend"],
+      "status": "foundation"
+    },
+    {
+      "id": "chapter_04",
+      "order": 4,
+      "code": "CHAPTER 04",
+      "title": "IT FOLLOWS YOU",
+      "summary": "Gangguan semakin kerap berlaku kepada protagonis dan hubungan bersama sahabat mula diuji.",
+      "startingLocationId": "dormitory",
+      "nextChapterId": "chapter_05",
+      "requiredFlags": ["helpedFriend"],
+      "status": "foundation"
+    },
+    {
+      "id": "chapter_05",
+      "order": 5,
+      "code": "CHAPTER 05",
+      "title": "THE FORGOTTEN STUDENT",
+      "summary": "Rekod lama, gambar dan barang peninggalan mendedahkan identiti bekas pelajar yang menghantui BLOK C.",
+      "startingLocationId": "warden_office",
+      "nextChapterId": "chapter_06",
+      "requiredFlags": ["discoveredOldRecords"],
+      "status": "foundation"
+    },
+    {
+      "id": "chapter_06",
+      "order": 6,
+      "code": "CHAPTER 06",
+      "title": "THE UNFINISHED PAST",
+      "summary": "Sejarah sebenar di sebalik gangguan terbongkar apabila semua bukti dihubungkan.",
+      "startingLocationId": "old_storeroom",
+      "nextChapterId": "chapter_07",
+      "requiredFlags": ["discoveredStudentIdentity"],
+      "status": "foundation"
+    },
+    {
+      "id": "chapter_07",
+      "order": 7,
+      "code": "CHAPTER 07",
+      "title": "BLOK C",
+      "summary": "Kemuncak penyiasatan dan keputusan terakhir yang menentukan nasib protagonis, sahabat serta misteri BLOK C.",
+      "startingLocationId": "rooftop",
+      "nextChapterId": null,
+      "requiredFlags": ["discoveredEntityPast"],
+      "status": "foundation"
+    }
+  ]
+}

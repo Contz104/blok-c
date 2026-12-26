@@ -804,6 +804,24 @@ Pastikan:
 - Dialog tidak terpotong.
 - Navigasi tidak memerlukan ketepatan klik yang terlalu tinggi.
 
+## 11.5 GUI Layout Style Direction (Portrait Text-Adventure)
+
+Antaramuka gameplay BLOK C menggunakan gaya susun atur **portrait text-adventure** (berpusat pada kolum bacaan menegak yang kemas pada mudah alih dan berpusat secara elegan pada skrin desktop), disesuaikan sepenuhnya dengan identiti visual gelap seram asrama Malaysia (hitam, kelabu gelap, merah gelap, aksen kertas/fail lama yang redup):
+
+1. **Top HUD Bar:**
+   - Kiri: Bingkai potret/siluet protagonis, nama protagonis, dan indikator visual status utama (Condition, Fear, Focus).
+   - Kanan: Lencana ringkas maklumat semasa (contoh: tahap kepercayaan/bukti/lokasi) serta butang akses pantas ke fail/jurnal dan tetapan.
+   - Bawah HUD: Jalur kemajuan (*progress bar*) melintang penuh untuk menunjukkan perkembangan chapter/penerokaan.
+2. **Main Narrative & Choice Reading Area (Tengah):**
+   - Kolum bacaan menegak berfokus dengan pemisah hiasan halus di bahagian atas.
+   - Teks naratif dan dialog menggunakan tipografi serif yang jelas serta selesa dibaca dalam suasana gelap.
+   - Pemisah melintang bernombor/penanda babak memisahkan teks cerita daripada senarai pilihan pemain.
+   - Setiap pilihan interaktif disusun secara menegak dengan ikon penanda kecil di sebelah kiri dan kawasan sentuhan yang selesa pada mudah alih.
+3. **Bottom Icon Dock (Bawah):**
+   - Bar ikon ringkas di bahagian bawah skrin untuk akses terus kepada Jurnal Penyiasatan/Bukti, Inventori, Peta/Lokasi, Status & Hubungan Sahabat, serta Simpanan.
+
+Susun atur penuh GUI ini akan dibangunkan secara berperingkat bermula pada Phase 02 dan seterusnya, tanpa memperkenalkan elemen palsu pada Phase 01.
+
 ---
 
 # 12. SAVE & LOAD SYSTEM
@@ -1018,3 +1036,67 @@ Setiap milestone yang diselesaikan mesti disertakan dengan **MILESTONE COMPLETIO
 - Audio integration & visual effects with accessibility controls
 - Responsive desktop and mobile UI
 - GitHub Pages deployment, README & Credits
+
+---
+
+# 18. BAHASA MELAYU LOCALIZATION & WRITING STANDARD
+
+Standard penulisan ini terpakai kepada keseluruhan pembangunan BLOK C merentasi semua 10 Phase.
+
+**PENTING:** Bahasa Melayu dalam BLOK C **tidak boleh** menjadi terjemahan literal daripada bahasa Inggeris. Semua teks mesti ditulis secara semula jadi mengikut pertuturan dan penulisan penutur Bahasa Melayu di Malaysia.
+
+## 18.1 Language Research
+
+Sebelum menulis atau menyemak kandungan permainan:
+
+1. Rujuk Kamus Dewan melalui sumber rasmi Dewan Bahasa dan Pustaka (DBP): https://www.dbp.gov.my/
+2. Gunakan Pusat Rujukan Persuratan Melayu (PRPM): https://prpm.dbp.gov.my/ untuk menyemak maksud, ejaan dan penggunaan perkataan.
+3. Rujuk bahan penulisan Bahasa Melayu Malaysia yang sesuai untuk dialog, naratif dan perbualan harian.
+4. Bezakan Bahasa Melayu Malaysia daripada Bahasa Indonesia.
+5. Jangan mereka-reka maksud perkataan atau menggunakan istilah yang tidak sesuai dengan konteks.
+
+## 18.2 Natural Malay Writing
+
+Semua ayat ditulis mengikut konteks Malaysia, bukan terjemahan struktur ayat Inggeris secara langsung:
+
+- Elakkan: *"Saya fikir sesuatu sedang mengikuti kita."* -> Lebih natural: *"Aku rasa ada sesuatu yang ikut kita."*
+- Elakkan: *"Kita perlu keluar dari tempat ini."* -> Lebih natural (dialog pelajar): *"Kita kena keluar dari sini."*
+- Elakkan: *"Adakah kamu mendengar itu?"* -> Lebih natural: *"Kau dengar tak tadi?"*
+
+## 18.3 Language Style Based on Context
+
+- **Perbualan Pelajar:** Bahasa Melayu Malaysia santai dan semula jadi (*aku, kau, tak, nak, dah, kenapa, betul ke, janganlah, sekejap, cepat sikit, aku tak sedap hati*).
+- **Perbualan Serius:** Lebih tersusun tetapi kekal natural tanpa menghilangkan ketegangan situasi.
+- **Adegan Seram & Paranormal:** Ayat pendek, suasana senyap, beremosi dan tidak berbunga-bunga (*"Kau nampak benda tu?"*, *"Jangan pandang belakang."*, *"Kita bukan berdua dekat sini."*).
+- **Dokumen Rasmi:** Bahasa Melayu formal dan tersusun mengikut format rekod pelajar, surat rasmi, laporan disiplin, notis asrama dan memo warden Malaysia.
+- **Naratif & Deskripsi:** Bahasa Melayu standard yang lancar, ringkas dan konsisten (contoh: *"Kau melangkah ke hujung koridor. Sebuah pintu lama kelihatan di hadapan."*).
+- **Pertuturan Khusus Watak:** Gaya pertuturan dibezakan mengikut umur, personaliti, hubungan, emosi, tahap ketakutan dan situasi.
+
+## 18.4 Perkara Yang Mesti Dielakkan
+
+- Terjemahan literal daripada bahasa Inggeris.
+- Struktur ayat atau kosa kata Indonesia yang tidak sesuai dengan penggunaan Malaysia.
+- Bahasa terlalu baku dalam perbualan pelajar atau terlalu santai dalam dokumen rasmi.
+- Dialog meleret, berulang, kedengaran seperti chatbot, *cringe*, atau terlalu banyak slanga sehingga mengganggu bacaan.
+
+## 18.5 Malaysian Cultural Authenticity & Glossary
+
+Pastikan suasana kehidupan asrama sekolah Malaysia, cara pelajar dan warden berkomunikasi, peraturan asrama, dan dokumen sekolah terasa meyakinkan.
+
+Glossary istilah konsisten utama:
+- Asrama
+- Warden
+- Dormitori
+- Koridor
+- Bilik stor
+- Rekod pelajar
+- Barang kesan
+- Petunjuk
+- Gangguan
+- Roh
+
+## 18.6 Localization Review Checklist & Scope
+
+Setiap kandungan baharu mesti disemak dari segi tatabahasa, kesesuaian Bahasa Melayu Malaysia, kenaturalan bacaan, kesesuaian watak, tahap formaliti, bebas terjemahan literal Inggeris, bebas istilah Indonesia, dan kesesuaian latar asrama Malaysia.
+
+Standard ini meliputi: Main menu, teks UI, label butang, naratif cerita, dialog watak, pilihan, deskripsi item, jurnal penyiasatan, dokumen, notifikasi, tetapan, deskripsi pengakhiran, kredit dan `README.md` Bahasa Melayu. Bahasa Inggeris hanya digunakan jika sesuai (contohnya tajuk chapter, nama sistem, istilah teknikal atau nama khas).

@@ -1,7 +1,7 @@
 /* ==========================================================================
    BLOK C — Main Stylesheet
    Developer: Starless Studio | Creator: Contz
-   Phase 01 / Milestone 01 — Project Initialization
+   Phase 01 — Project Foundation (Palet Seram Asrama & Token Susun Atur Portrait)
    ========================================================================== */
 
 :root {
@@ -10,24 +10,28 @@
   --color-bg-primary: #0d0d11;
   --color-bg-surface: #14141a;
   --color-bg-elevated: #1c1c24;
+  --color-bg-paper-dark: #171513;
 
   --color-accent-red: #7a161c;
   --color-accent-red-bright: #a31f27;
   --color-accent-red-muted: rgba(122, 22, 28, 0.28);
 
   --color-text-primary: #dbd7cf;
-  --color-text-secondary: #9c978e;
-  --color-text-muted: #6c6862;
+  --color-text-secondary: #a19c93;
+  --color-text-muted: #706c65;
 
-  --color-border-subtle: rgba(219, 215, 207, 0.08);
+  --color-border-subtle: rgba(219, 215, 207, 0.09);
   --color-border-accent: rgba(163, 31, 39, 0.45);
+  --color-status-error: #d9534f;
 
   /* Tipografi */
   --font-display: "Georgia", "Times New Roman", serif;
+  --font-story: "Georgia", "Times New Roman", serif;
   --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Consolas", "Courier New", monospace;
 
-  /* Skala & Jarak */
+  /* Token Susun Atur Portrait Text-Adventure (Rujukan Fasa 02+) */
+  --layout-portrait-max: 540px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --transition-fast: 180ms ease;
@@ -81,17 +85,17 @@ body {
   z-index: 1;
 }
 
-/* Skrin Asas Milestone 01 */
+/* Skrin Asas Phase 01 (Berpusat Menegak Mengikut Arah Portrait) */
 .foundation-screen {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 640px;
+  max-width: var(--layout-portrait-max);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .foundation-header {
@@ -104,7 +108,7 @@ body {
 .studio-label {
   margin: 0;
   font-size: 0.75rem;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
@@ -112,7 +116,7 @@ body {
 .game-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  font-size: clamp(2.65rem, 9vw, 4.4rem);
   font-weight: 700;
   letter-spacing: 0.22em;
   text-indent: 0.22em;
@@ -125,14 +129,14 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(0.95rem, 2.5vw, 1.125rem);
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
   color: var(--color-text-secondary);
 }
 
 .foundation-card {
   width: 100%;
   padding: 1.75rem 1.5rem;
-  background-color: rgba(20, 20, 26, 0.78);
+  background-color: rgba(20, 20, 26, 0.82);
   border: 1px solid var(--color-border-subtle);
   border-top: 2px solid var(--color-accent-red);
   border-radius: var(--radius-sm);
@@ -153,6 +157,7 @@ body {
 
 .foundation-summary {
   margin: 0 0 1.25rem;
+  font-family: var(--font-story);
   font-size: 1rem;
   color: var(--color-text-secondary);
 }
@@ -165,7 +170,7 @@ body {
   font-size: 0.8rem;
   letter-spacing: 0.04em;
   color: var(--color-text-secondary);
-  background-color: rgba(7, 7, 9, 0.7);
+  background-color: rgba(7, 7, 9, 0.75);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-sm);
 }
@@ -173,6 +178,46 @@ body {
 .init-status--ready {
   color: var(--color-text-primary);
   border-color: var(--color-border-accent);
+}
+
+.init-status--error {
+  color: #f3c6c6;
+  border-color: var(--color-status-error);
+  background-color: rgba(122, 22, 28, 0.35);
+}
+
+.foundation-meta {
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--color-border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  text-align: left;
+}
+
+.foundation-meta__item {
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  background-color: rgba(7, 7, 9, 0.45);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.foundation-meta__item dt {
+  margin: 0 0 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.foundation-meta__item dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-primary);
+  word-break: break-word;
 }
 
 .noscript-warning {

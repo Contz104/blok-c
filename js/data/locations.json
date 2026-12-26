@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Struktur data asas bagi lokasi utama dan lokasi rahsia di asrama BLOK C (Phase 01 Foundation).",
+  "locations": [
+    {
+      "id": "dormitory",
+      "name": "Dormitori",
+      "englishRef": "Dormitory",
+      "floor": "Tingkat 2",
+      "category": "main",
+      "shortDescription": "Bilik tidur asrama tempat kau dan sahabat baik kau tinggal. Katil besi tersusun rapat dalam cahaya lampu yang malap.",
+      "connections": ["corridor"],
+      "initiallyUnlocked": true,
+      "unlockRequirement": null,
+      "tags": ["safe_start", "personal"]
+    },
+    {
+      "id": "corridor",
+      "name": "Koridor Asrama",
+      "englishRef": "Hostel Corridor",
+      "floor": "Tingkat 2",
+      "category": "main",
+      "shortDescription": "Laluan panjang yang menghubungkan bilik-bilik asrama. Lampu pendarfluor di hujung lorong berdengung perlahan.",
+      "connections": ["dormitory", "bathroom", "warden_office", "old_storeroom", "rooftop"],
+      "initiallyUnlocked": true,
+      "unlockRequirement": null,
+      "tags": ["hub", "paranormal"]
+    },
+    {
+      "id": "bathroom",
+      "name": "Tandas Asrama",
+      "englishRef": "Hostel Bathroom",
+      "floor": "Tingkat 2",
+      "category": "main",
+      "shortDescription": "Ruang yang lembap, gelap dan sunyi. Bunyi titisan air dari paip lama bergema di dinding jubin.",
+      "connections": ["corridor"],
+      "initiallyUnlocked": true,
+      "unlockRequirement": null,
+      "tags": ["dark", "evidence"]
+    },
+    {
+      "id": "warden_office",
+      "name": "Pejabat Warden",
+      "englishRef": "Warden Office",
+      "floor": "Tingkat 1",
+      "category": "main",
+      "shortDescription": "Bilik kecil yang dipenuhi kabinet fail lama dan buku rekod pelajar terdahulu.",
+      "connections": ["corridor"],
+      "initiallyUnlocked": false,
+      "unlockRequirement": {
+        "type": "story_progress",
+        "key": "chapter_02"
+      },
+      "tags": ["records", "npc_warden"]
+    },
+    {
+      "id": "old_storeroom",
+      "name": "Bilik Stor Lama",
+      "englishRef": "Old Storeroom",
+      "floor": "Tingkat Bawah",
+      "category": "main",
+      "shortDescription": "Bilik penyimpanan barang lama yang berhabuk dan berkunci dari luar.",
+      "connections": ["corridor", "locked_room"],
+      "initiallyUnlocked": false,
+      "unlockRequirement": {
+        "type": "item",
+        "key": "old_key"
+      },
+      "tags": ["locked", "dark", "evidence"]
+    },
+    {
+      "id": "rooftop",
+      "name": "Bumbung Asrama",
+      "englishRef": "Hostel Rooftop",
+      "floor": "Tingkat Atas",
+      "category": "main",
+      "shortDescription": "Kawasan terpencil di bahagian atas bangunan BLOK C yang terbuka kepada angin malam.",
+      "connections": ["corridor"],
+      "initiallyUnlocked": false,
+      "unlockRequirement": {
+        "type": "story_progress",
+        "key": "chapter_04"
+      },
+      "tags": ["isolated", "story_key"]
+    },
+    {
+      "id": "locked_room",
+      "name": "Bilik Lama Terkunci",
+      "englishRef": "Locked Room (Secret Location)",
+      "floor": "Tingkat Bawah",
+      "category": "secret",
+      "shortDescription": "Sebuah bilik tersembunyi yang sudah lama tidak digunakan dan mempunyai kaitan rapat dengan sejarah BLOK C.",
+      "connections": ["old_storeroom"],
+      "initiallyUnlocked": false,
+      "unlockRequirement": {
+        "type": "story_flag",
+        "key": "discoveredOldRecords"
+      },
+      "tags": ["secret", "entity_lore"]
+    }
+  ]
+}

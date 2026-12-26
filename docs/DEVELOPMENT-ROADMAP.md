@@ -12,7 +12,7 @@
 
 | Phase | Name | Milestones Completed | Status |
 | :--- | :--- | :---: | :--- |
-| Phase 01 | Project Foundation | 1 / 5 | In Progress |
+| Phase 01 | Project Foundation | 5 / 5 | Completed |
 | Phase 02 | Main Menu & UI | 0 / 5 | Pending |
 | Phase 03 | Core Story Engine | 0 / 5 | Pending |
 | Phase 04 | Exploration System | 0 / 5 | Pending |
@@ -44,30 +44,31 @@
   - CSS dan ES Module `js/main.js` dimuatkan tanpa ralat (HTTP 200 & 0 console errors).
   - Paparan desktop dan mobile bebas daripada horizontal overflow.
 
-### MILESTONE 02 — Core Architecture `[PENDING]`
-- Sediakan struktur JavaScript modular.
-- Wujudkan entry point.
-- Tetapkan cara modul berkomunikasi (event bus / module registry).
+### MILESTONE 02 — Core Architecture `[COMPLETED]`
+- Sediakan struktur JavaScript modular (`js/core/` dan `js/engine/`).
+- Wujudkan entry point tipis (`js/main.js`).
+- Tetapkan cara modul berkomunikasi (`EventBus`, `ModuleRegistry`, `ErrorHandler`).
 - Pastikan struktur mudah dikembangkan.
 
-### MILESTONE 03 — Game Configuration `[PENDING]`
-- Tetapkan konfigurasi permainan.
-- Tetapkan nama dan versi permainan.
-- Tetapkan konfigurasi bahasa.
-- Tetapkan konfigurasi platform dan paparan.
+### MILESTONE 03 — Game Configuration `[COMPLETED]`
+- Tetapkan konfigurasi permainan berpusat (`js/core/config.js` dengan `deepFreeze` & `validateConfig`).
+- Tetapkan nama (`BLOK C`) dan versi (`0.1.0-development`).
+- Tetapkan konfigurasi bahasa (`Bahasa Melayu`, `ms-MY`, standard DBP/PRPM).
+- Tetapkan konfigurasi platform, paparan, audio, gameplay, simpanan (`LocalStorage`), dan persekitaran.
 
-### MILESTONE 04 — Initial Game Engine `[PENDING]`
-- Sediakan asas game initialization.
-- Sediakan state permainan.
-- Sediakan pengurusan lokasi semasa.
-- Sediakan asas event handling.
+### MILESTONE 04 — Initial Game Engine `[COMPLETED]`
+- Sediakan asas game initialization (`js/engine/game-engine.js`).
+- Sediakan state permainan (`js/core/state-manager.js`).
+- Sediakan asas lokasi (`js/engine/location-foundation.js` & `js/data/locations.json`).
+- Sediakan asas cerita & chapter (`js/engine/story-foundation.js` & `js/data/chapters.json`).
+- Sediakan asas event handling (`js/core/event-bus.js`).
 
-### MILESTONE 05 — Foundation Testing `[PENDING]`
-- Uji struktur projek.
-- Uji pemuatan fail.
-- Uji JavaScript modules.
-- Uji desktop dan mobile browser.
-- Selesaikan isu asas.
+### MILESTONE 05 — Foundation Testing `[COMPLETED]`
+- Uji struktur projek dan integriti laluan fail.
+- Uji pemuatan fail dan ES Modules dalam Chrome dan Microsoft Edge.
+- Uji konfigurasi, state, event bus, registri modul dan pengendalian ralat (7/7 lulus).
+- Uji paparan desktop (`1280x800`) dan mobile (`375x812`) dengan `overflowX: false`.
+- Selesaikan isu teks status dan jarak huruf mudah alih.
 
 ---
 

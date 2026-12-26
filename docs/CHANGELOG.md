@@ -1,16 +1,35 @@
 # CHANGELOG — BLOK C
 
-Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** akan direkodkan dalam fail ini mengikut fasa dan milestone.
+Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** direkodkan dalam fail ini mengikut fasa dan milestone.
 
 ---
 
-## [Unreleased] — Phase 01: Project Foundation
+## [0.1.0-development] — Phase 01: Project Foundation (2026-12-26)
 
-### Milestone 01 — Project Initialization (2026-12-26)
-- Menyediakan struktur folder modular projek (`assets/`, `css/`, `js/`, `docs/`).
-- Menyimpan dokumentasi induk di `docs/MASTER-GDD.md`, `docs/DEVELOPMENT-ROADMAP.md`, dan `docs/CHANGELOG.md`.
-- Menyediakan `README.md` rasmi bagi BLOK C.
-- Menyediakan `index.html` asas dengan identiti visual BLOK C, pautan fail relatif (mesra GitHub Pages), dan sokongan responsif.
-- Menyediakan fail CSS permulaan (`css/main.css`, `css/menu.css`, `css/gameplay.css`, `css/responsive.css`).
-- Menyediakan entry point ES Module permulaan (`js/main.js`) bagi mengesahkan pemuatan modul di browser.
-- Menyediakan `.gitignore` dan `.gitkeep` untuk mengekalkan struktur direktori projek.
+### Milestone 05 — Foundation Testing
+- Menjalankan 7 ujian automatik ES Modules dalam Chrome Headless meliputi konfigurasi, `EventBus`, `ErrorHandler`, `ModuleRegistry`, `StateManager`, `LocationFoundation`, `StoryFoundation` dan `GameEngine` (7/7 lulus).
+- Mengesahkan pemuatan `index.html`, CSS, JS dan JSON pada Google Chrome dan Microsoft Edge dengan 0 ralat konsol.
+- Mengesahkan susun atur responsif desktop (`1280x800`) dan mudah alih (`375x812`, `scrollWidth === innerWidth`, tiada *horizontal overflow*).
+- Membaiki penyelarasan teks ringkasan selepas status `READY` dan jarak huruf tajuk pada skrin `<= 480px`.
+
+### Milestone 04 — Initial Game Engine
+- Membina `js/core/state-manager.js` bagi struktur asas state (status aplikasi, chapter, lokasi, pemain, inventori, bukti, story flags, hubungan sahabat, status pemain dan tetapan).
+- Membina `js/engine/location-foundation.js` dan `js/data/locations.json` (6 lokasi utama + 1 lokasi rahsia).
+- Membina `js/engine/story-foundation.js` dan `js/data/chapters.json` (7 chapter utama).
+- Membina `js/engine/game-engine.js` bagi menyelaraskan pemulaan enjin, pendaftaran modul dan pengesahan kesediaan.
+
+### Milestone 03 — Game Configuration
+- Membina `js/core/config.js` sebagai sumber konfigurasi tunggal (`GAME_CONFIG` yang dibekukan secara mendalam, `validateConfig`, dan `getDefaultSettings`).
+- Menetapkan versi `0.1.0-development`, bahasa `Bahasa Melayu (ms-MY)`, platform Desktop & Mobile Web, kaedah simpanan `LocalStorage`, dan token susun atur *portrait text-adventure*.
+
+### Milestone 02 — Core Architecture
+- Membina seni bina JavaScript modular terpisah di bawah `js/core/` dan `js/engine/`.
+- Membina `js/core/event-bus.js` untuk komunikasi pub/sub terpisah antara modul dengan pengasingan ralat pendengar.
+- Membina `js/core/error-handler.js` untuk pengendalian ralat berpusat dan pelindung rekursi.
+- Membina `js/core/module-registry.js` untuk pendaftaran modul, susunan kebergantungan dan pengesanan kitaran.
+- Memurnikan `js/main.js` sebagai *entry point* tipis tanpa logik monolitik.
+
+### Milestone 01 — Project Initialization & Dokumentasi
+- Menyediakan struktur folder modular (`assets/`, `css/`, `js/`, `docs/`), `index.html`, `README.md`, `.gitignore`, dan fail CSS permulaan.
+- Menyimpan `docs/MASTER-GDD.md` (termasuk arah reka bentuk GUI *portrait text-adventure* dan Standard Penulisan Bahasa Melayu Malaysia DBP/PRPM), `docs/DEVELOPMENT-ROADMAP.md`, dan `docs/CHANGELOG.md`.
+- Mencipta repositori GitHub `Contz104/blok-c` dan mengesahkan GitHub Pages di `https://contz104.github.io/blok-c/`.

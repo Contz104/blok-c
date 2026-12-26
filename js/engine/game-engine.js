@@ -1,0 +1,180 @@
+/**
+ * BLOK C — Enjin Permulaan Permainan (Phase 01 / Milestone 02 & 04A)
+ * Developer: Starless Studio
+ * Creator: Contz
+ *
+ * Menyelaras pemuatan konfigurasi, komunikasi event, pengendalian ralat,
+ * pendaftaran modul teras, state manager serta asas lokasi dan cerita.
+ */
+
+import { GAME_CONFIG, validateConfig } from "../core/config.js";
+import { EventBus, EVENTS } from "../core/event-bus.js";
+import { ErrorHandler, ERROR_SEVERITY } from "../core/error-handler.js";
+import { ModuleRegistry } from "../core/module-registry.js";
+import { StateManager, GAME_STATES } from "../core/state-manager.js";
+import { LocationFoundation } from "./location-foundation.js";
+import { StoryFoundation } from "./story-foundation.js";
+
+export class GameEngine {
+  /**
+   * @param {{ config?: object }} [options]
+   */
+  constructor(options = {}) {
+    this._config = options.config ?? GAME_CONFIG;
+    this._eventBus = new EventBus();
+    this._errorHandler = new ErrorHandler({
+      eventBus: this._eventBus,
+      debugLogging: this._config?.environment?.debugLogging ?? true
+    });
+
+    this._eventBus.setErrorCallback((error, meta) => {
+      this._errorHandler.handle(error, {
+        source: `EventBus:${meta?.eventName || "unknown"}`,
+        severity: ERROR_SEVERITY.ERROR,
+        code: "EVENT_LISTENER_FAILURE",
+        details: { eventName: meta?.eventName }
+      });
+    });
+
+    this._registry = new ModuleRegistry({ eventBus: this._eventBus });
+    this._ready = false;
+    this._initializedModules = [];
+  }
+
+  async initialize() {
+    if (this._ready) {
+      return { ok: true, summary: this.getReadinessSummary() };
+    }
+
+    this._errorHandler.registerGlobalHandlers();
+    this._eventBus.emit(EVENTS.APP_BOOT_START, {
+      timestamp: new Date().toISOString()
+    });
+
+    try {
+      // 1. Sahkan konfigurasi global
+      const validation = validateConfig(this._config);
+      if (!validation.valid) {
+        throw new Error(`Konfigurasi tidak sah: ${validation.errors.join(" ")}`);
+      }
+      this._eventBus.emit(EVENTS.CONFIG_LOADED, {
+        name: this._config.identity.name,
+        version: this._config.identity.version
+      });
+
+      // 2. Daftarkan modul teras dengan kebergantungan yang jelas
+      const stateManager = new StateManager({
+        config: this._config,
+        eventBus: this._eventBus
+      });
+
+      const locationFoundation = new LocationFoundation({
+        config: this._config,
+        stateManager
+      });
+
+      const storyFoundation = new StoryFoundation({
+        config: this._config,
+        stateManager
+      });
+
+      this._registry.register("state", stateManager);
+      this._registry.register("locations", locationFoundation, { dependencies: ["state"] });
+      this._registry.register("story", storyFoundation, { dependencies: ["state"] });
+
+      // 3. Mulakan semua modul mengikut urutan kebergantungan
+      this._initializedModules = await this._registry.initializeAll({
+        config: this._config,
+        eventBus: this._eventBus,
+        errorHandler: this._errorHandler,
+        registry: this._registry
+      });
+
+      // 4. Sahkan enjin sedia
+      stateManager.setGameState(GAME_STATES.READY);
+      this._ready = true;
+
+      const summary = this.getReadinessSummary();
+      this._eventBus.emit(EVENTS.ENGINE_READY, summary);
+
+      if (this._config.environment.debugLogging) {
+        console.info(
+          `[${summary.name} v${summary.version}] Enjin asas sedia — ${summary.modules.length} modul, ${summary.chapterCount} chapter, ${summary.locationCount} lokasi.`
+        );
+      }
+
+      return { ok: true, summary };
+    } catch (error) {
+      this._ready = false;
+
+      if (this._registry.has("state")) {
+        try {
+          this._registry.get("state").setGameState(GAME_STATES.ERROR);
+        } catch {
+          // Elak ralat berganda semasa pemulihan
+        }
+      }
+
+      const record = this._errorHandler.handle(error, {
+        source: "GameEngine.initialize",
+        severity: ERROR_SEVERITY.CRITICAL,
+        code: "ENGINE_INIT_FAILED",
+        userMessage: "Gagal memulakan asas sistem BLOK C. Sila semak konsol pelayar untuk butiran."
+      });
+
+      return { ok: false, error: record };
+    }
+  }
+
+  isReady() {
+    return this._ready;
+  }
+
+  getConfig() {
+    return this._config;
+  }
+
+  getEventBus() {
+    return this._eventBus;
+  }
+
+  getErrorHandler() {
+    return this._errorHandler;
+  }
+
+  getRegistry() {
+    return this._registry;
+  }
+
+  getModule(name) {
+    return this._registry.get(name);
+  }
+
+  getReadinessSummary() {
+    const locations = this._registry.has("locations")
+      ? this._registry.get("locations").getAllLocations()
+      : [];
+    const chapters = this._registry.has("story")
+      ? this._registry.get("story").getAllChapters()
+      : [];
+    const state = this._registry.has("state")
+      ? this._registry.get("state").getState()
+      : null;
+
+    return Object.freeze({
+      ready: this._ready,
+      name: this._config.identity.name,
+      developer: this._config.identity.developer,
+      creator: this._config.identity.creator,
+      version: this._config.identity.version,
+      phase: this._config.environment.currentPhase,
+      language: this._config.language.label,
+      modules: Object.freeze([...this._initializedModules]),
+      locationCount: locations.length,
+      chapterCount: chapters.length,
+      gameState: state?.gameState ?? GAME_STATES.BOOTING,
+      initialLocation: state?.currentLocation ?? null,
+      initialChapter: state?.currentChapter ?? null
+    });
+  }
+}
