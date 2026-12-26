@@ -7,8 +7,11 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 ## [0.9.0-development] — Phase 09: Audio & Visual Polish (2026-12-27)
 
 ### Milestone 01 & 02 — Background Art, Character Portraits & Item Icons
-- Mengintegrasikan latar pintu masuk asrama sekolah Malaysia asli (`assets/images/backgrounds/main_menu.jpg` dengan *fallback* `main_menu.svg`) pada Menu Utama serta 7 ilustrasi lokasi SVG asli (`dormitory.svg`, `corridor.svg`, `bathroom.svg`, `warden_office.svg`, `old_storeroom.svg`, `rooftop.svg`, `locked_room.svg`) yang dipaparkan dalam mod dialog dan penerokaan (`loading="lazy"`).
-- Mencipta dan memautkan 5 potret watak/entiti (`protagonist.svg`, `friend.svg`, `warden.svg`, `unknown_student.svg`, `entity.svg`), visual kemunculan mengejut (`entity_jumpscare.svg`), serta 6 ikon item inventori (`old_key.svg`, `flashlight.svg`, `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg`) kepada `characters.json`, `items.json`, `DialogueUI`, dan `InventoryUI`.
+- Mengintegrasikan kesemua **16 aset visual foto-realistik** yang dioptimumkan web (~1 MB tambahan) bersama *fallback* vektor SVG:
+  - Menu Utama: `assets/images/backgrounds/main_menu.jpg`
+  - 7 Lokasi Asrama Malaysia: `dormitory.jpg`, `corridor.jpg`, `bathroom.jpg`, `warden_office.jpg`, `old_storeroom.jpg`, `rooftop.jpg`, `locked_room.jpg`
+  - 5 Potret Watak & 1 Visual Jumpscare: `protagonist.jpg`, `friend.jpg`, `warden.jpg`, `unknown_student.jpg`, `entity.jpg`, `entity_jumpscare.jpg`
+  - Ikon Item Inventori: `old_key.jpg`, `flashlight.jpg` (serta `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg`)
 
 ### Milestone 03 & 04 — Audio 5 Kategori, Kesan Teks Berdarah & Jumpscare Terkawal
 - Menaik taraf `js/systems/horror-atmosphere.js` dengan 5 kategori audio Web Audio API bebas hak cipta (muzik latar terhad bagi Menu/Kemuncak/Pengakhiran, 7 profil suasana lokasi berterusan, SFX interaksi automatik, SFX paranormal, serta SFX jumpscare + pengendalian selamat aset pilihan `assets/audio/sfx/jumpscare.mp3`) yang mematuhi dasar *autoplay*, `Master`/`Music`/`SFX`/`Mute`.

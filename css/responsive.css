@@ -179,16 +179,16 @@
   }
 
   .scene-visual-banner {
-    height: 98px;
+    height: 120px;
   }
 
   .scene-visual-banner--explore {
-    height: 112px;
+    height: 132px;
   }
 
   .dialogue-speaker-portrait {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
   }
 }
 

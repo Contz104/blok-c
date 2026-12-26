@@ -7,7 +7,7 @@
       "name": "Pelajar",
       "roleLabel": "Protagonis",
       "tone": "protagonist",
-      "portraitRef": "./assets/images/characters/protagonist.svg",
+      "portraitRef": "./assets/images/characters/protagonist.jpg",
       "isProtagonist": true
     },
     {
@@ -15,7 +15,7 @@
       "name": "Farid",
       "roleLabel": "Sahabat Baik",
       "tone": "friend",
-      "portraitRef": "./assets/images/characters/friend.svg",
+      "portraitRef": "./assets/images/characters/friend.jpg",
       "isProtagonist": false
     },
     {
@@ -23,7 +23,7 @@
       "name": "Cikgu Razak",
       "roleLabel": "Warden Asrama",
       "tone": "warden",
-      "portraitRef": "./assets/images/characters/warden.svg",
+      "portraitRef": "./assets/images/characters/warden.jpg",
       "isProtagonist": false
     },
     {
@@ -31,7 +31,7 @@
       "name": "Pelajar Tidak Dikenali",
       "roleLabel": "Misteri",
       "tone": "mystery",
-      "portraitRef": "./assets/images/characters/unknown_student.svg",
+      "portraitRef": "./assets/images/characters/unknown_student.jpg",
       "isProtagonist": false
     },
     {
@@ -39,8 +39,8 @@
       "name": "Kelibat",
       "roleLabel": "Entiti BLOK C",
       "tone": "entity",
-      "portraitRef": "./assets/images/characters/entity.svg",
-      "jumpscareRef": "./assets/images/characters/entity_jumpscare.svg",
+      "portraitRef": "./assets/images/characters/entity.jpg",
+      "jumpscareRef": "./assets/images/characters/entity_jumpscare.jpg",
       "isProtagonist": false
     }
   ]

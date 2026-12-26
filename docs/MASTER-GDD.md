@@ -1142,19 +1142,19 @@ Sistem pengakhiran (`js/systems/ending-system.js` & `js/data/endings.json`) meni
 
 # 21. PHASE 09 — AUDIO, VISUAL, ANIMASI & AKSESIBILITI
 
-## 21.1 Inventori Aset Visual Rasmi (Jumlah 21 Aset Aktif — ~736 KB Keseluruhan)
+## 21.1 Inventori Aset Visual Rasmi (16 Aset Foto-Realistik + Fallback SVG — ~1.7 MB Keseluruhan)
 
-Semua aset dicipta secara asli untuk BLOK C tanpa pelanggaran hak cipta, tanpa tera air (*watermark*), dan tanpa bergantung pada API berbayar:
+Semua aset dioptimumkan khas untuk web (`.jpg` mampat berprestasi tinggi bersama *fallback* vektor `.svg`) tanpa tera air (*watermark*) dan tanpa API berbayar:
 
 - **Latar Menu Utama (`assets/images/backgrounds/`):**
-  - `main_menu.jpg` (aset janaan AI asli pintu masuk asrama sekolah Malaysia waktu malam berhujan bersama tingkap nako dan lampu pendarfluor — 700 KB) dengan *fallback* vektor `main_menu.svg`.
+  - `main_menu.jpg` (pintu masuk asrama Malaysia waktu malam berhujan bersama tingkap nako dan lampu pendarfluor) dengan *fallback* `main_menu.svg`.
 - **Latar 7 Lokasi Permainan (`assets/images/locations/`):**
-  - Ilustrasi vektor SVG asli beridentiti asrama Malaysia (`dormitory.svg`, `corridor.svg`, `bathroom.svg`, `warden_office.svg`, `old_storeroom.svg`, `rooftop.svg`, `locked_room.svg`) dipautkan melalui `visualRef` dalam `js/data/locations.json` dan dipaparkan dalam mod dialog serta penerokaan dengan `loading="lazy"` dan *fallback* selamat.
-- **Potret Watak & Kemunculan Entiti (`assets/images/characters/`):**
-  - `protagonist.svg`, `friend.svg`, `warden.svg`, `unknown_student.svg`, `entity.svg`, dan `entity_jumpscare.svg` dipautkan melalui `portraitRef` / `jumpscareRef` dalam `js/data/characters.json`.
+  - Kesemua 7 lokasi menggunakan imej foto-realistik asrama Malaysia yang dioptimumkan (`dormitory.jpg`, `corridor.jpg`, `bathroom.jpg`, `warden_office.jpg`, `old_storeroom.jpg`, `rooftop.jpg`, `locked_room.jpg` — purata 90–143 KB setiap satu) dengan *fallback* vektor `.svg`, dipautkan melalui `visualRef` dalam `js/data/locations.json`.
+- **Potret 5 Watak & Visual Jumpscare (`assets/images/characters/`):**
+  - Kesemua 6 aset foto-realistik (`protagonist.jpg`, `friend.jpg`, `warden.jpg`, `unknown_student.jpg`, `entity.jpg`, dan `entity_jumpscare.jpg` — 22–87 KB setiap satu) dipautkan terus melalui `portraitRef` / `jumpscareRef` dalam `js/data/characters.json` bersama *fallback* `.svg`.
 - **Ikon 6 Item Inventori (`assets/images/items/`):**
-  - `old_key.svg`, `flashlight.svg`, `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg` dipautkan melalui `iconRef` dalam `js/data/items.json` dan dipaparkan pada skrin `Beg & Barang`.
-- **Nota Penjanaan Aset:** Semasa Phase 09, pelayan penjanaan imej (`gemini-nano-banana-3`) berjaya menjana `main_menu.jpg` sebelum memulangkan ralat kapasiti `HTTP 503 UNAVAILABLE` bagi lokasi selebihnya; oleh itu kesemua 7 lokasi, 6 potret watak/entiti dan 6 ikon item dibina sebagai ilustrasi SVG asli yang ringan dan tajam pada semua resolusi, serta sedia menerima penggantian raster `.webp`/`.jpg` pada bila-bila masa melalui medan `visualRef`/`portraitRef`/`iconRef`.
+  - Foto-realistik: `old_key.jpg`, `flashlight.jpg`.
+  - Vektor SVG asli (sedia menerima imej foto-realistik tambahan jika ditambah): `notebook.svg`, `old_photograph.svg`, `cassette_recording.svg`, `student_id.svg`.
 
 ## 21.2 Integrasi Audio 5 Kategori & Sokongan Jumpscare
 

@@ -296,7 +296,7 @@ export class HorrorAtmosphereSystem {
       || settings.display.horrorIntensity === "reduced";
 
     const payload = {
-      imageRef: options.imageRef || "./assets/images/characters/entity_jumpscare.svg",
+      imageRef: options.imageRef || "./assets/images/characters/entity_jumpscare.jpg",
       caption: options.caption || "JANGAN PANDANG BELAKANG.",
       durationMs: isReduced ? 550 : Math.min(950, Math.max(450, Number(options.durationMs) || 720)),
       reducedMode: isReduced
