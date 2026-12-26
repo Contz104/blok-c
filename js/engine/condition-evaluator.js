@@ -251,5 +251,40 @@ export function evaluateConditions(conditions, context) {
     }
   }
 
+  // 12. Player Status & Horror System (Fear, Condition, Focus, Paranormal Events)
+  const pStatus = state.playerStatus || {};
+  if (conditions.fear && typeof conditions.fear === "object") {
+    const fearVal = Number(pStatus.fear ?? 0);
+    if (Number.isFinite(conditions.fear.min) && fearVal < conditions.fear.min) return false;
+    if (Number.isFinite(conditions.fear.max) && fearVal > conditions.fear.max) return false;
+  }
+
+  if (conditions.condition && typeof conditions.condition === "object") {
+    const condVal = Number(pStatus.condition ?? 100);
+    if (Number.isFinite(conditions.condition.min) && condVal < conditions.condition.min) return false;
+    if (Number.isFinite(conditions.condition.max) && condVal > conditions.condition.max) return false;
+  }
+
+  if (conditions.focus && typeof conditions.focus === "object") {
+    const focusVal = Number(pStatus.focus ?? 100);
+    if (Number.isFinite(conditions.focus.min) && focusVal < conditions.focus.min) return false;
+    if (Number.isFinite(conditions.focus.max) && focusVal > conditions.focus.max) return false;
+  }
+
+  const horrorState = state.horror || {};
+  if (Array.isArray(conditions.completedEvents)) {
+    const done = horrorState.completedEvents || [];
+    for (const evtId of conditions.completedEvents) {
+      if (!done.includes(evtId)) return false;
+    }
+  }
+
+  if (Array.isArray(conditions.ignoredEvents)) {
+    const ignored = horrorState.ignoredEvents || [];
+    for (const evtId of conditions.ignoredEvents) {
+      if (!ignored.includes(evtId)) return false;
+    }
+  }
+
   return true;
 }

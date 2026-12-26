@@ -4,6 +4,19 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.6.0-development] — Phase 06: Player & Horror Systems (2026-12-26)
+
+### Milestone 04 & 05 — Horror Atmosphere, UI & Verification
+- Membina `js/systems/horror-atmosphere.js` dan `js/ui/horror-ui.js` bersama jalur Status Pemain (`Keadaan`, `Ketakutan`, `Fokus`, `Tarik Nafas`), kad peristiwa paranormal (`Siasat Gangguan` / `Abaikan`), dan kesan visual terkawal (`fx-flicker`, `fx-vignette-pulse`, `fx-distortion`, `fx-shake`, `fx-fade-dim`) bersepadu dengan Tetapan `Reduced`/`Normal`, `Screen Effects`, `Screen Shake`, Volume & Mute.
+- Menyediakan sistem audio suasana & SFX mesra dasar *autoplay* pelayar (hanya aktif selepas interaksi pengguna) dengan sintesis prosedural Web Audio API bebas hak cipta serta pengendalian selamat jika fail aset audio hilang.
+- Menjalankan 5/5 kumpulan ujian Phase 06 dalam Chrome Headless (19 modul teras), semakan Microsoft Edge, tangkapan skrin desktop & mudah alih (`0` *horizontal overflow*), dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+
+### Milestone 01, 02 & 03 — Player Status, Fear & Paranormal Events
+- Membina `js/systems/player-status.js`, `js/systems/fear-system.js` (4 tahap: `Tenang`, `Gelisah`, `Gementar`, `Cemas`), dan `js/systems/event-system.js` bersama `js/data/events.json` (7 peristiwa merangkumi kesemua 7 kategori rasmi).
+- Memperluas `ConditionEvaluator` (`fear`, `condition`, `focus`, `completedEvents`, `ignoredEvents`), `StateManager.horror`, `config.js` (`0.6.0-development`), dan mendaftarkan 19 modul teras dalam `GameEngine`.
+
+---
+
 ## [0.5.0-development] — Phase 05: Inventory & Evidence (2026-12-26)
 
 ### Milestone 04 & 05 — Investigation Journal, Progression & Verification

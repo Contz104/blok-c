@@ -29,9 +29,9 @@ export const GAME_CONFIG = deepFreeze({
     name: "BLOK C",
     developer: "Starless Studio",
     creator: "Contz",
-    version: "0.5.0-development",
+    version: "0.6.0-development",
     tagline: "Some doors should remain closed.",
-    projectStatus: "Phase 05 — Inventory & Evidence",
+    projectStatus: "Phase 06 — Player & Horror Systems",
     repositoryUrl: "https://github.com/Contz104/blok-c",
     liveUrl: "https://contz104.github.io/blok-c/"
   },
@@ -91,6 +91,17 @@ export const GAME_CONFIG = deepFreeze({
     }
   },
 
+  horror: {
+    fearThresholds: [
+      { id: "calm", label: "Tenang", min: 0, max: 24 },
+      { id: "uneasy", label: "Gelisah", min: 25, max: 49 },
+      { id: "frightened", label: "Gementar", min: 50, max: 74 },
+      { id: "terrified", label: "Cemas", min: 75, max: 100 }
+    ],
+    reducedIntensityFearMultiplier: 0.75,
+    maxConcurrentSfx: 3
+  },
+
   save: {
     method: "LocalStorage",
     saveVersion: 1,
@@ -103,7 +114,7 @@ export const GAME_CONFIG = deepFreeze({
 
   environment: {
     mode: "development",
-    currentPhase: 5,
+    currentPhase: 6,
     targetVersion: "1.0.0",
     debugLogging: true,
     exposeDebugInterface: true,
@@ -113,7 +124,8 @@ export const GAME_CONFIG = deepFreeze({
       characters: "./js/data/characters.json",
       dialogues: "./js/data/dialogues.json",
       items: "./js/data/items.json",
-      clues: "./js/data/clues.json"
+      clues: "./js/data/clues.json",
+      events: "./js/data/events.json"
     }
   }
 });

@@ -206,6 +206,93 @@ html[data-horror-intensity="reduced"] .atmosphere-vignette {
   );
 }
 
+/* ==========================================================================
+   Suasana Dinamik Mengikut Tahap Ketakutan & Kesan Visual Terkawal (Phase 06)
+   ========================================================================== */
+
+html[data-fear-level="uneasy"] .atmosphere-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 34%,
+    rgba(10, 4, 5, 0.82) 100%
+  );
+}
+
+html[data-fear-level="frightened"] .atmosphere-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 28%,
+    rgba(24, 5, 8, 0.86) 100%
+  );
+}
+
+html[data-fear-level="terrified"] .atmosphere-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 24%,
+    rgba(38, 6, 10, 0.9) 100%
+  );
+}
+
+html[data-horror-intensity="reduced"][data-fear-level="frightened"] .atmosphere-vignette,
+html[data-horror-intensity="reduced"][data-fear-level="terrified"] .atmosphere-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 44%,
+    rgba(14, 4, 6, 0.66) 100%
+  );
+}
+
+.fx-flicker {
+  animation: horrorFlicker 650ms ease;
+}
+
+.fx-vignette-pulse .atmosphere-vignette {
+  animation: vignettePulse 820ms ease;
+}
+
+.fx-distortion .portrait-frame {
+  animation: subtleDistortion 600ms ease;
+}
+
+.fx-shake .portrait-frame {
+  animation: controlledShake 380ms ease;
+}
+
+.fx-fade-dim {
+  animation: gentleDim 850ms ease;
+}
+
+@keyframes horrorFlicker {
+  0%, 100% { filter: brightness(1); }
+  25% { filter: brightness(0.74); }
+  45% { filter: brightness(1.04); }
+  68% { filter: brightness(0.82); }
+}
+
+@keyframes vignettePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+@keyframes subtleDistortion {
+  0%, 100% { filter: none; }
+  40% { filter: contrast(1.12) saturate(0.85); }
+  65% { filter: contrast(1.06); }
+}
+
+@keyframes controlledShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-1px); }
+}
+
+@keyframes gentleDim {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(0.86); }
+}
+
 /* Bingkai Menegak Portrait Text-Adventure */
 .portrait-frame {
   position: relative;

@@ -17,7 +17,7 @@
 | Phase 03 | Core Story Engine | 5 / 5 | Completed |
 | Phase 04 | Exploration System | 5 / 5 | Completed |
 | Phase 05 | Inventory & Evidence | 5 / 5 | Completed |
-| Phase 06 | Player & Horror Systems | 0 / 5 | Pending |
+| Phase 06 | Player & Horror Systems | 5 / 5 | Completed |
 | Phase 07 | Main Story Content | 0 / 5 | Pending |
 | Phase 08 | Ending & Save Systems | 0 / 5 | Pending |
 | Phase 09 | Audio & Visual Polish | 0 / 5 | Pending |
@@ -129,13 +129,13 @@
 
 ## PHASE 06 — PLAYER & HORROR SYSTEMS
 
-**Objective:** Membina sistem status dan suasana seram.
+**Objective:** Membina sistem status pemain, ketakutan, peristiwa paranormal dan suasana seram dinamik selari prinsip Player Freedom.
 
-- [ ] **MILESTONE 01 — Player Status:** Condition, Fear, Focus, Exploration Progress (semua berfungsi dalam gameplay).
-- [ ] **MILESTONE 02 — Fear System:** Kiraan Fear, fear triggers, kesan naratif, had dan balancing.
-- [ ] **MILESTONE 03 — Paranormal Events:** Event triggers berdasarkan lokasi, chapter dan syarat story flags.
-- [ ] **MILESTONE 04 — Horror Atmosphere:** Screen flicker, vignette, subtle distortion, transition effects.
-- [ ] **MILESTONE 05 — Horror System Testing:** Ujian semua event, Fear progression, visual effects, accessibility options & kelancaran gameplay.
+- [x] **MILESTONE 01 — Player Status:** `js/systems/player-status.js` & jalur status UI (`Condition`, `Fear`, `Focus`, `Exploration Progress`, tindakan `Tarik Nafas` tanpa mekanik survival tidak berkaitan).
+- [x] **MILESTONE 02 — Fear System:** `js/systems/fear-system.js` dengan 4 ambang boleh dikonfigurasi (`Tenang`/`Gelisah`/`Gementar`/`Cemas`), kesan naratif & suasana terkawal, pengurangan sah sahaja, dan jaminan tidak menyekat gameplay.
+- [x] **MILESTONE 03 — Paranormal Events:** `js/systems/event-system.js` & `js/data/events.json` merangkumi kesemua 7 kategori peristiwa, pengesahan lokasi/chapter/flags/bukti, *cooldown* & anti-ulangan, serta pilihan Player Freedom (`Siasat Gangguan` atau `Abaikan`).
+- [x] **MILESTONE 04 — Horror Atmosphere:** `js/systems/horror-atmosphere.js` mengawal kesan visual terkawal (`flicker`, `vignette_pulse`, `distortion`, `shake`, `fade_dim`) dan audio mesra *autoplay* (Web Audio prosedural bebas hak cipta + pengendalian selamat aset hilang) bersepadu penuh dengan Tetapan `Reduced`/`Normal`, `Screen Effects`, `Screen Shake`, Volume & Mute.
+- [x] **MILESTONE 05 — Horror System Testing:** 5/5 kumpulan ujian menyeluruh dalam Chrome Headless lulus (19 modul teras, semakan Edge, 0 *overflow* desktop/portrait/landscape, dan audit Bahasa Melayu `BM_AUDIT_CLEAN`).
 
 ---
 

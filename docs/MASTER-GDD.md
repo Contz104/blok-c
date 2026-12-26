@@ -538,61 +538,31 @@ Pilihan dialog dan tindakan pemain boleh mengubah nilai tersebut.
 
 ## 7.8 Player Status System
 
-Status pemain boleh merangkumi:
+Sistem Status Pemain (`js/systems/player-status.js`) mengurus 4 atribut bermakna dalam `StateManager.playerStatus` (tiada mekanik survival tidak berkaitan seperti lapar/dahaga/stamina):
 
-- Condition.
-- Fear.
-- Focus.
-- Exploration Progress.
-
-Setiap status perlu mempunyai fungsi gameplay yang munasabah.
-
-Jangan gunakan sistem status yang hanya bersifat hiasan.
+- **Condition (`0–100`):** Keadaan fizikal am (`Sihat`, `Letih`, `Terganggu`, `Lemah`), hanya berubah akibat peristiwa cerita sebenar.
+- **Fear (`0–100`):** Tindak balas psikologi yang disambungkan terus kepada `FearSystem`.
+- **Focus (`0–100`):** Daya tumpuan penyiasatan (`Tajam`, `Stabil`, `Terganggu`, `Kabur`), mempengaruhi ketajaman pemerhatian tanpa menyembunyikan maklumat wajib.
+- **Exploration Progress (`0–100%`):** Disegerakkan dengan `ExplorationEngine` tanpa mewajibkan 100%.
+- **Pemulihan Sah (`calmDown`):** Tindakan `Tarik Nafas` menurunkan Fear secara terkawal dan memulihkan Focus.
 
 ## 7.9 Fear System
 
-Fear meningkat berdasarkan:
+Sistem Ketakutan (`js/systems/fear-system.js`) menggunakan ambang boleh dikonfigurasi dalam `GAME_CONFIG.horror.fearThresholds`:
 
-- Paranormal encounters.
-- Dark locations.
-- Unexpected events.
-- Certain discoveries.
-- Story progression.
+1. **Calm / Tenang (`0–24`):** Penerokaan dan dialog biasa.
+2. **Uneasy / Gelisah (`25–49`):** Perubahan halus suasana *vignette* dan nota naratif ketegangan.
+3. **Frightened / Gementar (`50–74`):** Suasana lebih gelap, kesan tumpuan terkawal, dan reaksi naratif lebih kuat.
+4. **Terrified / Cemas (`75–100`):** Persembahan suasana seram paling intensif dan nota psikologi ketara.
 
-Kesan Fear boleh mempengaruhi:
+**Prinsip Keselamatan & Player Freedom:** Fear tidak membunuh pemain secara rawak, tidak menyebabkan Game Over automatik, tidak menyekat penerokaan, dan tidak membuang pilihan penting. Tahap `Reduced` dalam Tetapan mengurangkan pengganda kenaikan Fear (`0.75x`).
 
-- Dialogue presentation.
-- Narrative descriptions.
-- Visual effects.
-- Availability of certain choices.
-- Temporary screen effects.
+## 7.10 Paranormal Event & Horror Atmosphere Systems
 
-Fear tidak boleh mengambil alih kawalan pemain secara rawak atau menghalang permainan daripada diteruskan.
-
-## 7.10 Paranormal Event System
-
-Peristiwa paranormal boleh dicetuskan berdasarkan:
-
-- Location.
-- Chapter.
-- Story flags.
-- Evidence discovered.
-- Player actions.
-- Friend status.
-
-Contoh peristiwa:
-
-- Lampu berkelip.
-- Bunyi dari koridor.
-- Pintu terbuka sendiri.
-- Suara dari lokasi tertentu.
-- Kelibat muncul seketika.
-- Objek berubah kedudukan.
-- Gangguan pada paparan.
-
-Jangan gunakan jumpscare secara berlebihan.
-
-Setiap kejadian perlu menyumbang kepada suasana atau penceritaan.
+- **Paranormal Event System (`js/systems/event-system.js` + `js/data/events.json`):** Menyokong kesemua 7 kategori (`environmental`, `audio`, `visual`, `object`, `character`, `entity_encounter`, `story_related`) dengan pengesahan lokasi, julat chapter, Story Flags, bukti, syarat `ConditionEvaluator`, keutamaan (*priority*), `repeatable`/`cooldownMs`, serta status selesai/diabaikan dalam `StateManager.horror`. Pemain sentiasa bebas memilih **`Siasat Gangguan`** atau **`Abaikan`** tanpa hukuman rawak.
+- **Horror Atmosphere System (`js/systems/horror-atmosphere.js`):**
+  - **Visual:** Mengawal `data-fear-level`, `data-location-mood`, serta kesan terkawal (`fx-flicker`, `fx-vignette-pulse`, `fx-distortion`, `fx-shake`, `fx-fade-dim`) yang mematuhi `Screen Effects`, `Screen Shake`, `Horror Intensity (Reduced/Normal)`, dan `prefers-reduced-motion`.
+  - **Audio:** Mematuhi dasar *autoplay* pelayar (hanya aktif selepas interaksi pengguna), mematuhi `Master/Music/SFX Volume` & `Mute`, menghadkan pertindihan SFX, menyokong sintesis prosedural Web Audio API (bebas hak cipta), serta pengendalian selamat jika fail aset audio (`assets/audio/`) belum tersedia.
 
 ---
 

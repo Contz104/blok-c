@@ -112,6 +112,13 @@ export function createInitialState(config = GAME_CONFIG) {
       notes: [],
       missedOptional: []
     },
+    horror: {
+      completedEvents: [],
+      ignoredEvents: [],
+      activeEventId: null,
+      eventHistory: [],
+      lastTriggeredAt: {}
+    },
     storyFlags: createInitialStoryFlags(),
     storyProgress: createInitialStoryProgress(),
     playerFreedom: createInitialPlayerFreedom(),
@@ -526,6 +533,15 @@ export class StateManager {
     return this.getSection("investigation");
   }
 
+  updateHorror(updater) {
+    const previous = cloneValue(this._state.horror);
+    const draft = cloneValue(this._state.horror);
+    const next = typeof updater === "function" ? (updater(draft) || draft) : { ...draft, ...cloneValue(updater) };
+    this._state.horror = next;
+    this._touch("horror", previous, this.getSection("horror"));
+    return this.getSection("horror");
+  }
+
   /**
    * Antaramuka integrasi bersih untuk menambah bukti unik (sedia untuk Evidence System Phase 05).
    * @param {{ id: string, name: string, category?: string, description?: string, locationId?: string, chapterId?: string }} evidence
@@ -606,6 +622,18 @@ export class StateManager {
       base.investigation = {
         notes: Array.isArray(saveData.investigation.notes) ? cloneValue(saveData.investigation.notes) : [],
         missedOptional: Array.isArray(saveData.investigation.missedOptional) ? cloneValue(saveData.investigation.missedOptional) : []
+      };
+    }
+
+    if (saveData.horror && typeof saveData.horror === "object") {
+      base.horror = {
+        completedEvents: Array.isArray(saveData.horror.completedEvents) ? cloneValue(saveData.horror.completedEvents) : [],
+        ignoredEvents: Array.isArray(saveData.horror.ignoredEvents) ? cloneValue(saveData.horror.ignoredEvents) : [],
+        activeEventId: saveData.horror.activeEventId || null,
+        eventHistory: Array.isArray(saveData.horror.eventHistory) ? cloneValue(saveData.horror.eventHistory) : [],
+        lastTriggeredAt: saveData.horror.lastTriggeredAt && typeof saveData.horror.lastTriggeredAt === "object"
+          ? cloneValue(saveData.horror.lastTriggeredAt)
+          : {}
       };
     }
 

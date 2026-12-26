@@ -20,6 +20,10 @@ import { PlayerFreedomSystem } from "../systems/player-freedom.js";
 import { ConsequenceSystem } from "../systems/consequence-system.js";
 import { InventorySystem } from "../systems/inventory.js";
 import { EvidenceSystem } from "../systems/evidence.js";
+import { PlayerStatusSystem } from "../systems/player-status.js";
+import { FearSystem } from "../systems/fear-system.js";
+import { HorrorAtmosphereSystem } from "../systems/horror-atmosphere.js";
+import { EventSystem } from "../systems/event-system.js";
 import { LocationFoundation } from "./location-foundation.js";
 import { StoryFoundation } from "./story-foundation.js";
 import { DialogueEngine } from "./dialogue-engine.js";
@@ -191,6 +195,43 @@ export class GameEngine {
         storyFlags
       });
 
+      const playerStatusSystem = new PlayerStatusSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager
+      });
+
+      const fearSystem = new FearSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager,
+        settingsManager,
+        playerStatus: playerStatusSystem
+      });
+
+      playerStatusSystem.bindFearSystem(fearSystem);
+
+      const horrorAtmosphere = new HorrorAtmosphereSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        settingsManager,
+        fearSystem,
+        locationFoundation
+      });
+
+      const paranormalEventSystem = new EventSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        stateManager,
+        storyFoundation,
+        fearSystem,
+        playerStatus: playerStatusSystem,
+        atmosphere: horrorAtmosphere,
+        consequenceSystem,
+        evidenceSystem,
+        playerFreedom
+      });
+
       this._registry.register("state", stateManager);
       this._registry.register("settings", settingsManager, { dependencies: ["state"] });
       this._registry.register("saves", saveInspector, { dependencies: ["state"] });
@@ -207,6 +248,16 @@ export class GameEngine {
       });
       this._registry.register("consequences", consequenceSystem, {
         dependencies: ["state", "flags", "relationship", "freedom", "story"]
+      });
+      this._registry.register("playerStatus", playerStatusSystem, { dependencies: ["state"] });
+      this._registry.register("fear", fearSystem, {
+        dependencies: ["state", "settings", "playerStatus"]
+      });
+      this._registry.register("atmosphere", horrorAtmosphere, {
+        dependencies: ["state", "settings", "locations", "fear"]
+      });
+      this._registry.register("paranormalEvents", paranormalEventSystem, {
+        dependencies: ["state", "story", "fear", "playerStatus", "atmosphere", "consequences", "evidence", "freedom"]
       });
       this._registry.register("dialogue", dialogueEngine, {
         dependencies: ["state", "flags", "relationship", "freedom", "consequences", "story"]

@@ -205,6 +205,17 @@
           <span id="gameplay-location-name" class="gameplay-location-name">Dormitori</span>
         </div>
 
+        <!-- JALUR STATUS PEMAIN (PHASE 06 — CONDITION, FEAR, FOCUS) -->
+        <div id="player-status-strip" class="player-status-strip" aria-label="Status Semasa Pemain">
+          <div class="status-pills">
+            <span class="status-pill">Keadaan: <strong id="status-condition-val">Sihat (100)</strong></span>
+            <span class="status-pill">Ketakutan: <strong id="status-fear-val" data-fear-level="calm">Tenang (0)</strong></span>
+            <span class="status-pill">Fokus: <strong id="status-focus-val">Tajam (100)</strong></span>
+          </div>
+          <button type="button" id="btn-calm-down" class="calm-btn" hidden>Tarik Nafas</button>
+        </div>
+        <p id="status-fear-note" class="fear-narrative-note" aria-live="polite" hidden></p>
+
         <div id="dialogue-stage" class="dialogue-stage">
           <div id="dialogue-history" class="dialogue-history" aria-label="Rekod Dialog Terdahulu"></div>
 
@@ -276,6 +287,24 @@
             <p id="explore-location-desc" class="location-banner__desc"></p>
             <p id="explore-location-atmo" class="location-banner__atmo"></p>
           </article>
+
+          <!-- KAD PERISTIWA PARANORMAL (PHASE 06 — PLAYER FREEDOM: SIASAT ATAU ABAIKAN) -->
+          <section id="paranormal-event-card" class="paranormal-card" aria-live="assertive" hidden>
+            <div class="paranormal-card__head">
+              <span id="paranormal-event-category" class="mini-badge mini-badge--main">Gangguan</span>
+              <span class="panel-header__tag">PERISTIWA PARANORMAL</span>
+            </div>
+            <h4 id="paranormal-event-title" class="paranormal-card__title"></h4>
+            <p id="paranormal-event-desc" class="paranormal-card__desc"></p>
+            <div class="explore-card__actions">
+              <button type="button" id="btn-paranormal-investigate" class="explore-action-btn explore-action-btn--accent">
+                Siasat Gangguan
+              </button>
+              <button type="button" id="btn-paranormal-ignore" class="explore-action-btn explore-action-btn--quiet">
+                Abaikan
+              </button>
+            </div>
+          </section>
 
           <section id="exploration-result-box" class="explore-result" aria-live="polite" hidden>
             <h4 id="explore-result-title" class="explore-result__title"></h4>

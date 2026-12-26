@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Pangkalan data peristiwa paranormal BLOK C merangkumi kesemua 7 kategori rasmi (Phase 06 Paranormal Event System).",
+  "events": [
+    {
+      "id": "evt_corridor_flicker",
+      "name": "Lampu Koridor Berkelip",
+      "category": "environmental",
+      "categoryLabel": "Persekitaran",
+      "description": "Lampu pendarfluor di hujung Koridor Asrama berkelip tiga kali berturut-turut sebelum padam selama dua saat. Suasana di lorong menjadi senyap luar biasa.",
+      "locations": ["corridor"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": [],
+      "requiredEvidence": [],
+      "triggerConditions": null,
+      "fearDelta": 10,
+      "focusDelta": -4,
+      "visualEffect": "flicker",
+      "audioCue": "fluorescent_hum",
+      "priority": 10,
+      "repeatable": true,
+      "cooldownMs": 60000,
+      "optional": true,
+      "investigateResult": {
+        "text": "Kau merapati hujung lorong di bawah lampu yang baru menyala semula. Tiada sesiapa di situ, tetapi udara terasa dingin berbanding bahagian koridor lain.",
+        "note": {
+          "id": "note_evt_corridor_flicker",
+          "title": "Gangguan Lampu Koridor",
+          "text": "Lampu hujung koridor berkelip tanpa sebab tetap dan diikuti penurunan suhu yang ketara."
+        }
+      },
+      "ignoreResult": "Kau memilih untuk tidak melayan lampu yang berkelip itu dan meneruskan langkah."
+    },
+    {
+      "id": "evt_bathroom_mirror_shadow",
+      "name": "Bayang di Cermin Tandas",
+      "category": "visual",
+      "categoryLabel": "Visual",
+      "description": "Sebaik kau melangkah masuk ke Tandas Asrama, satu bayang gelap kelihatan melintas pantas di bahagian belakang pantulan cermin sinki—namun ruang di belakang kau kosong sepenuhnya.",
+      "locations": ["bathroom"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": [],
+      "requiredEvidence": [],
+      "triggerConditions": null,
+      "fearDelta": 18,
+      "focusDelta": -8,
+      "visualEffect": "distortion",
+      "audioCue": "stinger",
+      "priority": 30,
+      "repeatable": false,
+      "cooldownMs": 0,
+      "optional": true,
+      "investigateResult": {
+        "text": "Kau menoleh pantas dan memeriksa setiap pintu tandas di belakang. Semuanya tertutup rapat tanpa sesiapa di dalam, hanya bau lembap yang semakin kuat.",
+        "note": {
+          "id": "note_evt_bathroom_shadow",
+          "title": "Kelibat di Pantulan Cermin",
+          "text": "Bayang gelap muncul seketika dalam pantulan cermin tandas walaupun ruang itu kosong."
+        }
+      },
+      "ignoreResult": "Kau mengalihkan pandangan daripada cermin dan tidak menghiraukan pantulan itu."
+    },
+    {
+      "id": "evt_dorm_object_shift",
+      "name": "Kerusi Dormitori Berubah Arah",
+      "category": "object",
+      "categoryLabel": "Objek",
+      "description": "Apabila kau masuk semula ke Dormitori, kerusi kayu di tepi meja belajar kini menghadap tepat ke arah katil kau—sedangkan kau pasti tadi ia rapat ke dinding.",
+      "locations": ["dormitory"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": [],
+      "requiredEvidence": [],
+      "triggerConditions": {
+        "anyOf": [
+          { "flags": { "heardCorridorVoice": true } },
+          { "flags": { "helpedFriend": true } },
+          { "flags": { "refusedFriend": true } }
+        ]
+      },
+      "fearDelta": 14,
+      "focusDelta": -6,
+      "visualEffect": "vignette_pulse",
+      "audioCue": "object_shift",
+      "priority": 25,
+      "repeatable": false,
+      "cooldownMs": 0,
+      "optional": true,
+      "investigateResult": {
+        "text": "Terdapat kesan geseran nipis pada habuk lantai yang menunjukkan kerusi itu baru sahaja ditarik, walaupun pintu dormitori masih berkunci dari dalam.",
+        "note": {
+          "id": "note_evt_chair_shift",
+          "title": "Objek Berubah Kedudukan",
+          "text": "Kerusi dormitori bergerak sendiri menghadap katil—corak gangguan yang sama seperti yang dialami Farid sebelum ini."
+        }
+      },
+      "ignoreResult": "Kau menolak semula kerusi itu ke tepi meja tanpa memikirkannya lebih lanjut."
+    },
+    {
+      "id": "evt_farid_unseen_reaction",
+      "name": "Reaksi Ganjil Farid",
+      "category": "character",
+      "categoryLabel": "Watak",
+      "description": "Farid tiba-tiba berhenti menyusun bukunya. Matanya terpaku pada celah bawah pintu dormitori. \"Kau nampak tak bayang kaki berhenti depan pintu tadi, {playerName}?\" bisiknya perlahan.",
+      "locations": ["dormitory"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": ["helpedFriend"],
+      "requiredEvidence": [],
+      "triggerConditions": {
+        "friendTrust": { "min": 50 }
+      },
+      "fearDelta": 12,
+      "focusDelta": -5,
+      "visualEffect": "vignette_pulse",
+      "audioCue": "footsteps",
+      "priority": 35,
+      "repeatable": false,
+      "cooldownMs": 0,
+      "optional": true,
+      "investigateResult": {
+        "text": "Kau merapatkan diri ke pintu dan mengintai dari celahnya. Koridor di luar sunyi, tetapi bunyi tapak kaki perlahan kedengaran menjauh ke arah tangga.",
+        "consequences": {
+          "trustDelta": 4
+        }
+      },
+      "ignoreResult": "Kau menyuruh Farid bertenang tanpa membuka pintu dormitori."
+    },
+    {
+      "id": "evt_storeroom_knocking",
+      "name": "Ketukan Dari Sebalik Dinding Stor",
+      "category": "audio",
+      "categoryLabel": "Audio",
+      "description": "Sebaik pintu Bilik Stor Lama tertutup rapat, tiga ketukan perlahan dan berat kedengaran jelas datang dari sebalik timbunan perabot di dinding belakang.",
+      "locations": ["old_storeroom"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": [],
+      "requiredEvidence": [],
+      "triggerConditions": null,
+      "fearDelta": 20,
+      "focusDelta": -8,
+      "visualEffect": "shake",
+      "audioCue": "knocking",
+      "priority": 40,
+      "repeatable": false,
+      "cooldownMs": 0,
+      "optional": true,
+      "investigateResult": {
+        "text": "Ketukan itu terhenti sebaik kau menghampiri dinding belakang. Di celah perabot patah itu, udara dingin menyusup keluar dari satu ruang tersembunyi.",
+        "note": {
+          "id": "note_evt_storeroom_knock",
+          "title": "Ketukan di Belakang Stor",
+          "text": "Bunyi ketukan jelas datang dari sebalik dinding belakang Bilik Stor Lama—menandakan wujud ruang lain di sebaliknya."
+        }
+      },
+      "ignoreResult": "Kau memilih untuk menjarakkan diri daripada dinding belakang stor."
+    },
+    {
+      "id": "evt_corridor_entity_glimpse",
+      "name": "Kelibat Bekas Pelajar di Hujung Koridor",
+      "category": "entity_encounter",
+      "categoryLabel": "Kemunculan Entiti",
+      "description": "Di hujung koridor yang malap, susuk tubuh seorang pelajar berpakaian asrama lama berdiri kaku menghadap kau. Lampu berkelip sekali—dan apabila menyala semula, susuk itu lenyap begitu sahaja, meninggalkan rasa dingin yang mencengkam.",
+      "locations": ["corridor"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": [],
+      "requiredEvidence": [],
+      "triggerConditions": {
+        "anyOf": [
+          { "flags": { "discoveredOldRecords": true } },
+          { "evidence": ["ev_student_id"] },
+          { "chapter": { "minOrder": 3 } }
+        ]
+      },
+      "fearDelta": 26,
+      "focusDelta": -12,
+      "visualEffect": "distortion",
+      "audioCue": "stinger",
+      "priority": 60,
+      "repeatable": false,
+      "cooldownMs": 0,
+      "optional": true,
+      "consequences": {
+        "setFlags": { "firstEncounterTriggered": true }
+      },
+      "investigateResult": {
+        "text": "Kau memberanikan diri melangkah ke hujung koridor. Susuk itu tidak mengejar—seolah-olah hanya ingin menunjukkan arah ke tingkat bawah.",
+        "note": {
+          "id": "note_evt_entity_corridor",
+          "title": "Pertemuan Pertama di Koridor",
+          "text": "Kelibat bekas pelajar muncul di hujung koridor. Kehadirannya terasa lebih seperti memberi petunjuk ke tingkat bawah daripada menyerang secara langsung."
+        }
+      },
+      "ignoreResult": "Kau mengundurkan langkah dengan tenang tanpa mengejar kelibat tersebut."
+    },
+    {
+      "id": "evt_secret_room_presence",
+      "name": "Kehadiran di Bilik Lama Terkunci",
+      "category": "story_related",
+      "categoryLabel": "Cerita",
+      "description": "Sebaik melangkah masuk ke Bilik Lama Terkunci, suasana sunyi menyelubungi ruangan. Satu bisikan halus tetapi jelas kedengaran di tepi telinga: \"Akhirnya ada orang jumpa tempat ni...\"",
+      "locations": ["locked_room"],
+      "chapterRange": { "minOrder": 1, "maxOrder": 7 },
+      "requiredFlags": [],
+      "requiredEvidence": [],
+      "triggerConditions": null,
+      "fearDelta": 22,
+      "focusDelta": -6,
+      "visualEffect": "fade_dim",
+      "audioCue": "whisper",
+      "priority": 70,
+      "repeatable": false,
+      "cooldownMs": 0,
+      "optional": true,
+      "investigateResult": {
+        "text": "Walaupun bulu roma meremang, kau tidak merasakan niat ganas. Bilik ini menyimpan sesuatu yang sudah bertahun-tahun menunggu untuk diketahui.",
+        "note": {
+          "id": "note_evt_secret_presence",
+          "title": "Suara di Bilik Terkunci",
+          "text": "Roh bekas pelajar di BLOK C seakan-akan menunggu seseorang menemui kebenaran di dalam bilik tersembunyi ini."
+        }
+      },
+      "ignoreResult": "Kau menarik nafas panjang dan kekal fokus pada sekeliling bilik."
+    }
+  ]
+}

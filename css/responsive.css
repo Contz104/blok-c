@@ -169,6 +169,14 @@
   .journal-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .player-status-strip {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .status-pills {
+    gap: 0.35rem 0.65rem;
+  }
 }
 
 /* Skrin Sangat Kecil (320px - 359px) */
