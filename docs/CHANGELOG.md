@@ -4,6 +4,21 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [0.8.0-development] — Phase 08: Ending & Save Systems (2026-12-27)
+
+### Milestone 01–03 — Save Architecture, Autosave, Manual Save, Load & Continue
+- Membina `js/systems/save-system.js` (`SaveSystem`) berasaskan `LocalStorage` dengan sokongan penuh pengesahan data (`parseAndValidateRaw`), versi simpanan (`saveVersion: 1`), migrasi selamat (`migrateSavePayload`), pengendalian fail rosak/tidak serasi tanpa memadam data pemain, dan penjejakan masa bermain sebenar (`playtimeSeconds`).
+- Melaksanakan **Autosave** terkawal pada checkpoint stabil (permulaan sesi, tamat chapter, pilihan penting, bukti ditemui, lokasi dibuka, peralihan lokasi ber-*cooldown*, dan pembukaan ending) serta **3 Slot Simpanan Manual** dengan pengesahan tindih, pengesahan muatkan jika ada perubahan belum disimpan, dan pengesahan padam.
+- Membina `js/ui/save-ui.js` (skrin `Simpan & Urus Permainan` dari HUD gameplay serta skrin `Muatkan Permainan`), menaik taraf `MenuUI` untuk `Sambung Permainan` melalui `SaveSystem.continueLatest()`, dan memastikan `Permainan Baharu` tidak memadam slot simpanan atau tetapan kekal.
+
+### Milestone 04–05 — Main Endings, Secret Ending, Ending Collection & Testing
+- Membina `js/systems/ending-system.js` (`EndingSystem`), `js/data/endings.json`, dan `js/ui/ending-ui.js` bagi kesemua **4 Pengakhiran Utama** (`Together Again`, `The Forgotten`, `The Truth`, `Last Night`) dan **1 Pengakhiran Rahsia** pilihan dengan penilaian berbilang faktor serta kesudahan dinamik watak utama (Protagonis, Farid, Cikgu Razak, Hafizuddin).
+- Menambah skrin `Paparan Pengakhiran` (`ending-screen`) dan `Koleksi Pengakhiran` (`endings-gallery`) yang merekodkan pengakhiran dibuka ke dalam `LocalStorage` (`blok_c_endings`) tanpa mendedahkan spoiler bagi pengakhiran terkunci.
+- Mendaftarkan `endingSystem` dan `saveSystem` dalam `GameEngine` (21 modul teras; versi `0.8.0-development`).
+- **Pengesahan:** 5/5 kumpulan ujian Chrome Headless lulus (`passed: true`, 0 ralat), merangkumi ujian fail rosak/tidak serasi, muat semula halaman (`location.reload()`), pembukaan semula pelayar (profil Chrome berasingan), kesemua 5 pengakhiran melalui playthrough penuh 7 chapter, semakan Microsoft Edge (`EDGE_BOOT_OK=True`), 0 *horizontal overflow* desktop & mudah alih, tangkapan skrin UI, dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+
+---
+
 ## [0.7.0-development] — Phase 07: Main Story Content (2026-12-26)
 
 ### Milestone 01–05 — Kandungan Cerita Utama 7 Chapter Penuh & Integrasi Sistem

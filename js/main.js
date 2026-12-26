@@ -17,6 +17,8 @@ import { ExplorationUI } from "./ui/exploration-ui.js";
 import { InventoryUI } from "./ui/inventory-ui.js";
 import { JournalUI } from "./ui/journal-ui.js";
 import { HorrorUI } from "./ui/horror-ui.js";
+import { SaveUI } from "./ui/save-ui.js";
+import { EndingUI } from "./ui/ending-ui.js";
 
 function showFatalError(errorRecord) {
   const banner = document.getElementById("app-boot-error");
@@ -63,6 +65,12 @@ async function bootstrap() {
   const horrorUI = new HorrorUI({ engine, navigation });
   horrorUI.init();
 
+  const saveUI = new SaveUI({ engine, navigation });
+  saveUI.init();
+
+  const endingUI = new EndingUI({ engine, navigation });
+  endingUI.init();
+
   document.body.dataset.appReady = "true";
 
   if (GAME_CONFIG.environment.exposeDebugInterface) {
@@ -76,7 +84,9 @@ async function bootstrap() {
       explorationUI,
       inventoryUI,
       journalUI,
-      horrorUI
+      horrorUI,
+      saveUI,
+      endingUI
     });
   }
 

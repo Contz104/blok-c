@@ -1256,3 +1256,218 @@
   line-height: 1.6;
   color: var(--color-text-primary);
 }
+
+/* ==========================================================================
+   Sistem Simpanan, Pengesahan Sebaris & Skrin Pengakhiran (Phase 08)
+   ========================================================================== */
+
+.gameplay-context__right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.hud-autosave-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 3px;
+  color: #a9d9c7;
+  background-color: rgba(45, 92, 78, 0.28);
+  border: 1px solid rgba(93, 168, 143, 0.45);
+}
+
+.panel-status--error {
+  color: #e29196;
+}
+
+.save-card--rich {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.save-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.save-card--empty {
+  opacity: 0.82;
+}
+
+.save-badge--valid {
+  color: #b7e0cf;
+  border-color: rgba(93, 168, 143, 0.48);
+  background-color: rgba(45, 92, 78, 0.24);
+}
+
+.save-badge--corrupt,
+.save-badge--incompatible {
+  color: #f0b1b5;
+  border-color: rgba(168, 35, 43, 0.55);
+  background-color: rgba(120, 23, 29, 0.28);
+}
+
+.save-confirm-bar {
+  padding: 0.65rem 0.75rem;
+  background-color: rgba(58, 16, 20, 0.45);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.save-confirm-bar__text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #f0d7d8;
+}
+
+/* Skrin Pengakhiran & Koleksi Ending */
+.ending-hero {
+  padding: 1.05rem 1rem;
+  background: linear-gradient(180deg, rgba(44, 12, 16, 0.52) 0%, rgba(11, 10, 14, 0.9) 100%);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ending-hero__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ending-code-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.6rem;
+  border-radius: 3px;
+  color: #e9c2c4;
+  background-color: var(--color-accent-red-soft);
+  border: 1px solid var(--color-border-accent);
+}
+
+.ending-code-badge[data-ending-category="secret"] {
+  color: #f2dca8;
+  background-color: rgba(163, 106, 45, 0.26);
+  border-color: #a36a2d;
+}
+
+.ending-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+}
+
+.ending-subtitle {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.ending-quote {
+  margin: 0.85rem 0;
+  padding: 0.75rem 0.95rem;
+  border-left: 3px solid var(--color-accent-red);
+  background-color: rgba(120, 23, 29, 0.14);
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: #e6d8d0;
+}
+
+.ending-epilogue-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ending-paragraph {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--color-text-primary);
+}
+
+.ending-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.ending-outcomes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ending-outcome-card {
+  padding: 0.75rem 0.85rem;
+  background-color: rgba(8, 8, 12, 0.82);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ending-outcome-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+}
+
+.ending-outcome-card__text {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.ending-gallery-card {
+  padding: 0.85rem 0.95rem;
+  background-color: rgba(8, 8, 12, 0.84);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ending-gallery-card--unlocked {
+  border-left: 3px solid var(--color-accent-red-bright);
+}
+
+.ending-gallery-card--secret.ending-gallery-card--unlocked {
+  border-left-color: #c99749;
+}
+
+.ending-gallery-card--locked {
+  opacity: 0.78;
+}

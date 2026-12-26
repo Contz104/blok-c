@@ -151,6 +151,8 @@ export function createInitialState(config = GAME_CONFIG) {
       explorationDecisions: []
     },
 
+    endingOutcome: null,
+    playtimeSeconds: 0,
     settings: getDefaultSettings(config),
 
     meta: {
@@ -712,6 +714,14 @@ export class StateManager {
       };
     }
 
+    if (saveData.endingOutcome && typeof saveData.endingOutcome === "object") {
+      base.endingOutcome = cloneValue(saveData.endingOutcome);
+    }
+
+    if (Number.isFinite(Number(saveData.playtimeSeconds)) && Number(saveData.playtimeSeconds) >= 0) {
+      base.playtimeSeconds = Math.floor(Number(saveData.playtimeSeconds));
+    }
+
     base.settings = preservedSettings;
     const previous = this.getState();
     this._state = base;
@@ -726,6 +736,19 @@ export class StateManager {
     this._state.settings = preservedSettings;
     this._touch("reset", previous, this.getState());
     return this.getState();
+  }
+
+  setEndingOutcome(outcome) {
+    const previous = cloneValue(this._state.endingOutcome);
+    this._state.endingOutcome = outcome ? cloneValue(outcome) : null;
+    this._touch("endingOutcome", previous, this.getSection("endingOutcome"));
+    return this.getSection("endingOutcome");
+  }
+
+  setPlaytimeSeconds(seconds) {
+    const clean = Math.max(0, Math.floor(Number(seconds) || 0));
+    this._state.playtimeSeconds = clean;
+    return this._state.playtimeSeconds;
   }
 
   _touch(path, previousValue, newValue) {

@@ -6,14 +6,14 @@
 
 - **Developer:** Starless Studio
 - **Creator:** Contz
-- **Versi Semasa:** `0.7.0-development`
+- **Versi Semasa:** `0.8.0-development`
 - **Genre:** Malaysian Supernatural Horror / Horror Exploration
 - **Platform:** Pelayar Web (Desktop & Mudah Alih — gaya susun atur *portrait text-adventure*)
 - **Teknologi:** HTML5, CSS3, Vanilla JavaScript (ES Modules), JSON, LocalStorage
 - **Hosting:** GitHub Pages — [https://contz104.github.io/blok-c/](https://contz104.github.io/blok-c/)
 - **Bahasa Utama:** Bahasa Melayu Malaysia (merujuk standard DBP / PRPM)
 - **GitHub:** [https://github.com/Contz104/blok-c](https://github.com/Contz104/blok-c)
-- **Status Semasa:** Phase 07 — Main Story Content (**Selesai: Milestone 01–05 — 7 Chapter Penuh**)
+- **Status Semasa:** Phase 08 — Ending & Save Systems (**Selesai: Milestone 01–05 — Sistem Simpanan Penuh & Multi-Ending**)
 
 ---
 
@@ -25,7 +25,7 @@ Terokai kawasan asrama, kumpulkan petunjuk serta barang kesan, bongkar sejarah s
 
 ---
 
-## Struktur Projek Semasa (Phase 07)
+## Struktur Projek Semasa (Phase 08)
 
 ```text
 blok-c/
@@ -70,7 +70,9 @@ blok-c/
 │   │   ├── player-status.js
 │   │   ├── fear-system.js
 │   │   ├── horror-atmosphere.js
-│   │   └── event-system.js
+│   │   ├── event-system.js
+│   │   ├── save-system.js
+│   │   └── ending-system.js
 │   ├── ui/
 │   │   ├── navigation-controller.js
 │   │   ├── menu-ui.js
@@ -79,12 +81,15 @@ blok-c/
 │   │   ├── exploration-ui.js
 │   │   ├── inventory-ui.js
 │   │   ├── journal-ui.js
-│   │   └── horror-ui.js
+│   │   ├── horror-ui.js
+│   │   ├── save-ui.js
+│   │   └── ending-ui.js
 │   └── data/
 │       ├── chapters.json
 │       ├── characters.json
 │       ├── clues.json
 │       ├── dialogues.json
+│       ├── endings.json
 │       ├── events.json
 │       ├── items.json
 │       ├── locations.json

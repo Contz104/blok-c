@@ -58,7 +58,14 @@ export const EVENTS = Object.freeze({
   SETTINGS_RESET: "settings:reset",
   SCREEN_CHANGED: "ui:screen:changed",
   NEW_GAME_STARTED: "game:new:started",
-  SAVE_LOADED: "game:save:loaded"
+  SAVE_CREATED: "game:save:created",
+  AUTOSAVE_TRIGGERED: "game:save:autosave",
+  SAVE_LOADED: "game:save:loaded",
+  SAVE_DELETED: "game:save:deleted",
+  SAVE_ERROR: "game:save:error",
+  ENDING_EVALUATED: "ending:evaluated",
+  ENDING_UNLOCKED: "ending:unlocked",
+  ENDING_VIEWED: "ending:viewed"
 });
 
 export class EventBus {

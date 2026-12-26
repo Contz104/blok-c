@@ -1107,3 +1107,33 @@ Kandungan cerita utama BLOK C dilaksanakan secara modular melalui manifest `js/d
 - `ConsequenceSystem` disambung terus ke `FearSystem`, `PlayerStatusSystem`, `EvidenceSystem`, `InventorySystem`, dan `HorrorAtmosphereSystem` supaya setiap pilihan dan adegan cerita utama memacu ketakutan, fokus, bukti, nota jurnal, serta kesan visual/audio secara sah.
 - `StoryFlagsSystem` diperluas kepada 28 flag rasmi berdokumentasi tanpa pertindihan ID.
 - Antaramuka tamat chapter (`DialogueUI`), penerokaan (`ExplorationUI`), dan senarai 7 chapter menyokong peralihan lancar daripada Chapter 01 hingga Chapter 07 tanpa menyekat penerokaan bebas antara babak.
+
+---
+
+# 20. PHASE 08 — SISTEM SIMPANAN & SISTEM PENGAKHIRAN
+
+## 20.1 Seni Bina Simpanan (Save Architecture & LocalStorage)
+
+Sistem simpanan berpusat dilaksanakan melalui `js/systems/save-system.js` (`SaveSystem`) dengan penyimpanan tempatan pelayar (`LocalStorage`) tanpa sebarang pangkalan data atau perkhidmatan berbayar:
+
+- **Kunci Storan Rasmi:** `blok_c_autosave` (Autosave), `blok_c_slot_1` hingga `blok_c_slot_3` (3 Slot Simpanan Manual), `blok_c_endings` (Koleksi Pengakhiran kekal), dan `blok_c_settings` (Tetapan kekal melalui `SettingsManager`, diasingkan supaya `Permainan Baharu` tidak memadam tetapan atau slot simpanan sedia ada).
+- **Struktur Data Simpanan (`saveVersion: 1`):** Memelihara `saveVersion`, `gameVersion`, `createdAt`, `savedAt`, `playtimeSeconds` (masa bermain sebenar), `player`, `currentChapter`, `currentLocation`, `playerStatus`, `storyFlags`, `storyProgress`, `playerFreedom`, `friendRelationship`, `exploration`, `inventory`, `evidence`, `investigation`, `horror`, `endingOutcome`, `endingSummary`, dan snapshot `settings` (tanpa menyimpan state UI sementara).
+- **Pengesahan & Migrasi Selamat:** `parseAndValidateRaw()` mengesahkan format JSON, `saveVersion`, kewujudan nama protagonis, chapter sah dan lokasi sah. Fail rosak ditandakan `corrupt` dan fail versi lebih baharu ditandakan `incompatible` tanpa menyebabkan ralat aplikasi dan tanpa memadam data asal pemain. `migrateSavePayload()` menyediakan laluan naik taraf selamat untuk format simpanan terdahulu.
+- **Autosave Terkawal:** Diaktifkan pada checkpoint stabil (`NEW_GAME_STARTED`, `CHAPTER_COMPLETED`, `MAJOR_CHOICE_RECORDED`, `EVIDENCE_DISCOVERED`, `LOCATION_UNLOCKED`, `LOCATION_ENTERED` dengan *cooldown* `2500ms`, dan `ENDING_UNLOCKED`) serta digantung ketika proses pemulihan (`_suspendAutosave`).
+- **Simpanan Manual, Muatkan, Sambung & Padam:** Menyokong pengesahan sebaris sebelum menindih slot berisi, pengesahan sebelum memuatkan jika terdapat perubahan belum disimpan, pengesahan wajib sebelum memadam slot, serta pengesanan automatik simpanan terkini bagi butang `Sambung Permainan`.
+
+## 20.2 Sistem Pengakhiran Utama & Pengakhiran Rahsia
+
+Sistem pengakhiran (`js/systems/ending-system.js` & `js/data/endings.json`) menilai gabungan penuh state permainan (tidak bergantung pada satu skor moral atau satu pemboleh ubah tunggal) serta menjana kesudahan watak dinamik bagi Protagonis, Farid, Cikgu Razak dan Hafizuddin supaya selari dengan tindakan pemain:
+
+1. **ENDING 01 — TOGETHER AGAIN (`together_again`):** `chapter_07` selesai, `abandonedFriend: false`, `choseEscapeAlone: false`, `friendTrust >= 45`, `friendSafety >= 60`, dan pemain memilih mengutamakan keselamatan Farid (`choseProtectFriend` atau `stayedWithFriend` tanpa menyembunyikan kebenaran).
+2. **ENDING 02 — THE FORGOTTEN (`the_forgotten`):** Pemain memilih menyelamatkan diri sendiri (`choseEscapeAlone`) atau meninggalkan misteri 2009 tanpa penyelesaian penuh dan tanpa hubungan/keselamatan mencukupi untuk keluar bersama Farid. Pemain yang sekadar terlepas bukti pilihan tidak dipaksa menerima pengakhiran ini.
+3. **ENDING 03 — THE TRUTH (`the_truth`):** `chapter_07` selesai, `confrontedEntity: true`, identiti atau sejarah Hafizuddin difahami (`discoveredStudentIdentity`, `discoveredEntityPast` atau `discoveredOldRecords`), dan keputusan akhir mendedahkan kebenaran atau membantu rohnya (`choseRevealTruth` atau `choseHelpEntity`).
+4. **ENDING 04 — LAST NIGHT (`last_night`):** `chapter_07` selesai, `confrontedEntity: true`, pemain menemui rahsia mendalam tragedi 2009 (`discoveredEntityPast`, `ev_hidden_letter`, `ev_cassette_voice`, atau identiti bersama `withheldEvidence`), dan memilih merahsiakan atau menutup semula rahsia BLOK C (`choseHideTruth` atau menyimpan maklumat secara rahsia tanpa mendedahkannya).
+5. **SECRET ENDING — SURAT YANG TIBA (`secret_letter_delivered` — Tambahan Pilihan):** Memerlukan gabungan penuh `chapter_07` selesai, `confrontedEntity: true`, kesemua flag penyiasatan utama (`discoveredOldRecords`, `discoveredStudentIdentity`, `discoveredEntityPast`, `completedMainInvestigation`), bukti tersembunyi utama (`ev_hidden_letter`, `ev_cassette_voice`, sekurang-kurangnya satu bukti sejarah tambahan, jumlah bukti `>= 4`), hubungan utuh & perkongsian kebenaran dengan Farid (`sharedTruthWithFriend: true`, `abandonedFriend: false`, `friendTrust >= 70`, `friendSafety >= 75`), serta keputusan akhir `choseHelpEntity` dan `choseRevealTruth`. Tidak menggantikan 4 pengakhiran utama dan disembunyikan (`???`) dalam UI sehingga dibuka.
+
+## 20.3 Koleksi Pengakhiran, Pengujian & Had Diketahui
+
+- **Koleksi Pengakhiran (`blok_c_endings`):** Merekodkan pengakhiran utama (`0/4` hingga `4/4`), pengakhiran rahsia (`0/1` hingga `1/1`), tarikh pembukaan, bilangan kali dicapai, dan statistik terakhir untuk semakan semula melalui skrin `Koleksi Pengakhiran`.
+- **Keputusan Pengujian Phase 08:** 5/5 kumpulan ujian Chrome Headless lulus (`passed: true`, 0 ralat), termasuk muat semula halaman (`location.reload()`), penutupan & pembukaan semula pelayar (profil Chrome berasingan), kesemua 5 pengakhiran melalui playthrough penuh 7 chapter, semakan Edge (`EDGE_BOOT_OK=True`), 0 *horizontal overflow* desktop & mudah alih, dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+- **Had Diketahui (v1.0.0 LocalStorage):** Simpanan terikat pada pelayar dan peranti setempat (tiada penyegerakan awan berbayar). Aset seni latar penuh dan audio rakaman sebenar dijadualkan dalam Phase 09.

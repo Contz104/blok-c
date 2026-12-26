@@ -546,6 +546,7 @@ export class DialogueUI {
     const safetyEl = document.getElementById("complete-safety-val");
     const nextEl = document.getElementById("complete-next-chapter");
     const nextBtn = document.getElementById("btn-complete-next-chapter");
+    const viewEndingBtn = document.getElementById("btn-complete-view-ending");
     const endingRow = document.getElementById("complete-ending-row");
     const endingVal = document.getElementById("complete-ending-summary");
 
@@ -561,7 +562,7 @@ export class DialogueUI {
 
     if (descEl) {
       if (isFinalChapterDone) {
-        descEl.textContent = "Semua tujuh chapter cerita utama BLOK C telah diselesaikan. Semua keputusan, bukti, kepercayaan Farid dan pilihan akhir telah direkodkan sebagai asas Sistem Ending (Phase 08).";
+        descEl.textContent = "Semua tujuh chapter cerita utama BLOK C telah selesai. Pengakhiran kau telah ditentukan berdasarkan keseluruhan keputusan, hubungan dengan Farid, dan bukti yang kau kumpulkan.";
       } else if (nextChapter && nextChapter.status === CHAPTER_STATUS.ACTIVE) {
         descEl.textContent = `${nextChapter.code} — ${nextChapter.title} telah dibuka berdasarkan keputusan kau. Kau boleh teruskan cerita sekarang atau meneroka kawasan asrama BLOK C secara bebas terlebih dahulu.`;
       } else {
@@ -574,7 +575,7 @@ export class DialogueUI {
     if (nextEl) {
       nextEl.textContent = nextChapter
         ? `${nextChapter.code} — ${nextChapter.title} (${STATUS_LABELS[nextChapter.status]})`
-        : "Cerita Utama Selesai (Sedia untuk Ending Phase 08)";
+        : "Tamat — Sedia Memaparkan Pengakhiran";
     }
 
     if (nextBtn) {
@@ -586,13 +587,20 @@ export class DialogueUI {
       }
     }
 
+    if (viewEndingBtn) {
+      viewEndingBtn.hidden = !isFinalChapterDone;
+    }
+
     if (endingRow && endingVal) {
       if (isFinalChapterDone) {
-        const prep = this._storyEngine.getEndingPreparation();
-        const topEnding = prep?.branchingConditions?.endingTendencies?.[0]?.endingId || "ditentukan";
-        const evCount = prep?.evidenceDiscovery?.count ?? 0;
-        const route = prep?.branchingConditions?.activeRoute || "undecided";
-        endingVal.textContent = `Laluan: ${route} • Bukti: ${evCount} • Arah Ending: ${topEnding}`;
+        const outcome = this._stateManager.getSection("endingOutcome");
+        if (outcome) {
+          endingVal.textContent = `${outcome.code} — ${outcome.name}`;
+        } else {
+          const prep = this._storyEngine.getEndingPreparation();
+          const topEnding = prep?.branchingConditions?.endingTendencies?.[0]?.endingId || "ditentukan";
+          endingVal.textContent = `Arah Ending: ${topEnding}`;
+        }
         endingRow.hidden = false;
       } else {
         endingRow.hidden = true;

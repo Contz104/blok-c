@@ -29,9 +29,9 @@ export const GAME_CONFIG = deepFreeze({
     name: "BLOK C",
     developer: "Starless Studio",
     creator: "Contz",
-    version: "0.7.0-development",
+    version: "0.8.0-development",
     tagline: "Some doors should remain closed.",
-    projectStatus: "Phase 07 — Main Story Content",
+    projectStatus: "Phase 08 — Ending & Save Systems",
     repositoryUrl: "https://github.com/Contz104/blok-c",
     liveUrl: "https://contz104.github.io/blok-c/"
   },
@@ -108,13 +108,14 @@ export const GAME_CONFIG = deepFreeze({
     storageKeyPrefix: "blok_c_",
     autosaveKey: "blok_c_autosave",
     settingsKey: "blok_c_settings",
+    endingCollectionKey: "blok_c_endings",
     manualSlotPrefix: "blok_c_slot_",
     maxManualSlots: 3
   },
 
   environment: {
     mode: "development",
-    currentPhase: 7,
+    currentPhase: 8,
     targetVersion: "1.0.0",
     debugLogging: true,
     exposeDebugInterface: true,
@@ -125,7 +126,8 @@ export const GAME_CONFIG = deepFreeze({
       dialogues: "./js/data/dialogues.json",
       items: "./js/data/items.json",
       clues: "./js/data/clues.json",
-      events: "./js/data/events.json"
+      events: "./js/data/events.json",
+      endings: "./js/data/endings.json"
     }
   }
 });

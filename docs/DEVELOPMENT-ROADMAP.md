@@ -19,7 +19,7 @@
 | Phase 05 | Inventory & Evidence | 5 / 5 | Completed |
 | Phase 06 | Player & Horror Systems | 5 / 5 | Completed |
 | Phase 07 | Main Story Content | 5 / 5 | Completed |
-| Phase 08 | Ending & Save Systems | 0 / 5 | Pending |
+| Phase 08 | Ending & Save Systems | 5 / 5 | Completed |
 | Phase 09 | Audio & Visual Polish | 0 / 5 | Pending |
 | Phase 10 | Testing & Release | 0 / 5 | Pending |
 
@@ -153,13 +153,13 @@
 
 ## PHASE 08 — ENDING & SAVE SYSTEMS
 
-**Objective:** Melengkapkan sistem penyimpanan dan pengakhiran.
+**Objective:** Melengkapkan sistem penyimpanan berpusat (LocalStorage) serta sistem 4 pengakhiran utama dan 1 pengakhiran rahsia selari prinsip Player Freedom.
 
-- [ ] **MILESTONE 01 — Save Architecture:** Struktur data save, serialization, save validation, version handling.
-- [ ] **MILESTONE 02 — Autosave & Manual Save:** Autosave, manual save, save checkpoints, paparan status save.
-- [ ] **MILESTONE 03 — Load & Continue:** Load Game, Continue, pemilihan save, ujian pemulihan state.
-- [ ] **MILESTONE 04 — Main Ending System:** Together Again, The Forgotten, The Truth & syarat ending.
-- [ ] **MILESTONE 05 — Secret Ending & Save Testing:** Last Night, syarat secret ending, ujian semua ending & save/load selepas tamat permainan.
+- [x] **MILESTONE 01 — Save Architecture:** `js/systems/save-system.js` (`SaveSystem`) — struktur simpanan lengkap (pemain, cerita, hubungan, penerokaan, inventori, bukti, peristiwa seram, ending, tetapan, masa bermain sebenar), pengesahan JSON/versi/chapter/lokasi, `migrateSavePayload()`, pengendalian fail rosak/tidak serasi tanpa memadam data asal, dan sokongan ruang nama ujian terasing.
+- [x] **MILESTONE 02 — Autosave & Manual Save:** Autosave terkawal pada checkpoint sah (`NEW_GAME_STARTED`, `CHAPTER_COMPLETED`, `MAJOR_CHOICE_RECORDED`, `EVIDENCE_DISCOVERED`, `LOCATION_UNLOCKED`, `LOCATION_ENTERED` ber-*cooldown*, `ENDING_UNLOCKED`), 3 slot simpanan manual dengan pengesahan tindih & padam melalui `js/ui/save-ui.js`, serta pengekalan tetapan merentas `Permainan Baharu`.
+- [x] **MILESTONE 03 — Load & Continue:** Pengesanan automatik simpanan sah terkini untuk `Sambung Permainan`, pemulihan penuh semua sistem (StateManager, FearSystem, HorrorAtmosphere, StoryEngine, masa bermain), perlindungan perubahan belum disimpan, dan pengesahan ketekalan merentas `location.reload()` serta pembukaan semula pelayar.
+- [x] **MILESTONE 04 — Main Ending System:** `js/systems/ending-system.js` & `js/data/endings.json` bagi kesemua 4 pengakhiran utama (`Together Again`, `The Forgotten`, `The Truth`, `Last Night`) berasaskan penilaian gabungan berbilang faktor, kesudahan dinamik 4 watak utama, dan paparan penuh dalam `js/ui/ending-ui.js`.
+- [x] **MILESTONE 05 — Secret Ending & Save Testing:** Pengakhiran Rahsia tambahan (tanpa menggantikan 4 pengakhiran utama dan tersembunyi tanpa spoiler dalam UI), `Koleksi Pengakhiran` kekal dalam `LocalStorage`, serta pengesahan menyeluruh 5/5 kumpulan ujian Chrome Headless (kesemua 5 pengakhiran melalui playthrough penuh Ch01–Ch07, reload & restart pelayar, Edge boot, 0 *overflow*, `BM_AUDIT_CLEAN`).
 
 ---
 

@@ -78,6 +78,14 @@
             </span>
           </button>
 
+          <button type="button" id="btn-endings-gallery" class="menu-btn">
+            <span class="menu-btn__marker" aria-hidden="true">&#9671;</span>
+            <span class="menu-btn__content">
+              <span class="menu-btn__label">Koleksi Pengakhiran</span>
+              <span class="menu-btn__hint">Semak pengakhiran yang telah dibuka</span>
+            </span>
+          </button>
+
           <button type="button" id="btn-settings" class="menu-btn">
             <span class="menu-btn__marker" aria-hidden="true">&#9671;</span>
             <span class="menu-btn__content">
@@ -190,6 +198,7 @@
           </div>
 
           <div class="hud-actions">
+            <button type="button" id="btn-gameplay-save" class="hud-action-btn">Simpan</button>
             <button type="button" id="btn-gameplay-chapters" class="hud-action-btn">Babak</button>
             <button type="button" id="btn-gameplay-settings" class="hud-action-btn">Tetapan</button>
             <button type="button" id="btn-gameplay-menu" class="hud-action-btn">Menu</button>
@@ -202,7 +211,10 @@
 
         <div class="gameplay-context">
           <h2 id="gameplay-chapter-title" class="gameplay-chapter-title" tabindex="-1">CHAPTER 01 — THE DISTURBANCE</h2>
-          <span id="gameplay-location-name" class="gameplay-location-name">Dormitori</span>
+          <div class="gameplay-context__right">
+            <span id="hud-autosave-indicator" class="hud-autosave-indicator" role="status" aria-live="polite" hidden>Disimpan automatik</span>
+            <span id="gameplay-location-name" class="gameplay-location-name">Dormitori</span>
+          </div>
         </div>
 
         <!-- JALUR STATUS PEMAIN (PHASE 06 — CONDITION, FEAR, FOCUS) -->
@@ -266,6 +278,9 @@
             </dl>
 
             <div class="panel-actions">
+              <button type="button" id="btn-complete-view-ending" class="btn btn--primary" hidden>
+                Lihat Pengakhiran BLOK C
+              </button>
               <button type="button" id="btn-complete-next-chapter" class="btn btn--primary" hidden>
                 Teruskan ke Chapter Seterusnya
               </button>
@@ -566,13 +581,13 @@
            ================================================================= -->
       <section class="screen screen--panel" data-screen="load-game" aria-labelledby="load-game-heading" hidden>
         <header class="panel-header">
-          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Menu Utama">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
             <span aria-hidden="true">&larr;</span> Kembali
           </button>
           <span class="panel-header__tag">SIMPANAN</span>
         </header>
 
-        <div class="panel-body">
+        <div class="panel-body panel-body--scroll">
           <h2 id="load-game-heading" class="panel-title" tabindex="-1">Muatkan Permainan</h2>
           <p id="load-status-message" class="panel-status" role="status" aria-live="polite">
             Menyemak fail simpanan...
@@ -584,6 +599,108 @@
             <button type="button" id="btn-refresh-saves" class="btn btn--secondary">
               Semak Semula
             </button>
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 4B: SIMPAN PERMAINAN (PHASE 08 — MANUAL SAVE & AUTOSAVE)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="save-game" aria-labelledby="save-game-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali ke Permainan">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">SIMPANAN</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="save-game-heading" class="panel-title" tabindex="-1">Simpan &amp; Urus Permainan</h2>
+          <p id="save-status-message" class="panel-status" role="status" aria-live="polite"></p>
+
+          <div id="save-slots-container" class="save-list"></div>
+
+          <div class="panel-actions panel-actions--split">
+            <button type="button" id="btn-manual-autosave" class="btn btn--secondary">
+              Kemas Kini Autosave
+            </button>
+            <button type="button" class="btn btn--ghost" data-nav-back>
+              Kembali
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 4C: PAPARAN PENGAKHIRAN (PHASE 08 — MAIN & SECRET ENDINGS)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="ending-screen" aria-labelledby="ending-title" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">PENGAKHIRAN</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <div class="ending-hero">
+            <div class="ending-hero__badges">
+              <span id="ending-code-badge" class="ending-code-badge">ENDING</span>
+              <span id="ending-new-badge" class="mini-badge mini-badge--secret" hidden>Baharu Dibuka</span>
+            </div>
+            <h2 id="ending-title" class="ending-title" tabindex="-1">BLOK C</h2>
+            <p id="ending-subtitle" class="ending-subtitle"></p>
+          </div>
+
+          <blockquote id="ending-quote" class="ending-quote"></blockquote>
+
+          <div id="ending-epilogue-body" class="ending-epilogue-body"></div>
+
+          <section id="ending-character-outcomes" class="ending-subblock" hidden>
+            <h3 class="explore-section__title">Nasib Watak Utama</h3>
+            <div id="ending-outcomes-list" class="ending-outcomes-list"></div>
+          </section>
+
+          <section id="ending-stats-section" class="ending-subblock" hidden>
+            <h3 class="explore-section__title">Ringkasan Sesi</h3>
+            <dl id="ending-stats-list" class="dossier-list"></dl>
+          </section>
+
+          <div class="panel-actions panel-actions--split">
+            <button type="button" id="btn-ending-to-gallery" class="btn btn--primary">
+              Koleksi Pengakhiran
+            </button>
+            <button type="button" id="btn-ending-to-load" class="btn btn--secondary">
+              Muatkan Simpanan
+            </button>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="btn-ending-home" class="btn btn--ghost">
+              Menu Utama
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SKRIN 4D: KOLEKSI PENGAKHIRAN (PHASE 08 — ENDING TRACKING)
+           ================================================================= -->
+      <section class="screen screen--panel" data-screen="endings-gallery" aria-labelledby="endings-gallery-heading" hidden>
+        <header class="panel-header">
+          <button type="button" class="btn-back" data-nav-back aria-label="Kembali">
+            <span aria-hidden="true">&larr;</span> Kembali
+          </button>
+          <span class="panel-header__tag">ARKIB</span>
+        </header>
+
+        <div class="panel-body panel-body--scroll">
+          <h2 id="endings-gallery-heading" class="panel-title" tabindex="-1">Koleksi Pengakhiran</h2>
+          <p id="endings-gallery-summary" class="panel-status"></p>
+          <div id="endings-gallery-list" class="chapters-list"></div>
+          <div class="panel-actions">
             <button type="button" class="btn btn--ghost" data-nav-back>
               Kembali
             </button>

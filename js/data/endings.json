@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "project": "BLOK C",
+  "description": "Data rasmi empat pengakhiran utama dan satu pengakhiran rahsia BLOK C dalam Bahasa Melayu Malaysia (Phase 08 — Ending System).",
+  "endings": [
+    {
+      "id": "together_again",
+      "order": 1,
+      "code": "ENDING 01",
+      "name": "TOGETHER AGAIN",
+      "malaySubtitle": "Keluar Bersama",
+      "category": "main",
+      "hiddenUntilUnlocked": false,
+      "lockedHint": "Utamakan nyawa yang masih ada dan bawa sahabat kau keluar dari malam panjang BLOK C.",
+      "description": "Kau dan Farid berjaya meninggalkan BLOK C dengan selamat. Walaupun sebahagian rahsia tahun 2009 masih kekal di belakang pintu berkunci, persahabatan kamu berdua terselamat daripada malam paling gelap di asrama itu.",
+      "epilogueQuote": "“Ada pintu yang tidak sempat kita buka, tetapi sekurang-kurangnya kita tidak keluar seorang diri.”",
+      "epilogueParagraphs": [
+        "Langit subuh mula menerangi pagar besi sekolah ketika kau dan Farid menuruni anak tangga terakhir BLOK C. Angin dingin masih menyapu koridor tingkat dua di belakang, namun tiada lagi bunyi tapak kaki yang mengekori langkah kamu berdua.",
+        "Di hadapan surau, Farid berhenti seketika sambil menarik nafas panjang. Bahunya masih sedikit menggeletar, tetapi matanya akhirnya kelihatan tenang. Dia tahu jika kau berpaling malam itu, dia mungkin tidak akan mampu menghadapinya sendirian.",
+        "Beberapa hari kemudian, permohonan pertukaran dormitori diluluskan. Sebahagian rekod lama 2009 dan bilik belakang stor masih menyimpan persoalan yang belum terjawab sepenuhnya—namun kau memilih melindungi insan yang masih bernyawa di sisi kau, dan untuk itu, BLOK C melepaskan kamu berdua pergi."
+      ]
+    },
+    {
+      "id": "the_forgotten",
+      "order": 2,
+      "code": "ENDING 02",
+      "name": "THE FORGOTTEN",
+      "malaySubtitle": "Yang Dilupakan",
+      "category": "main",
+      "hiddenUntilUnlocked": false,
+      "lockedHint": "Apabila pintu ditutup tanpa jawapan, sejarah lama akan terus menunggu dalam gelap.",
+      "description": "Misteri BLOK C kekal tidak terungkai. Pilihan untuk menjauhkan diri atau meninggalkan penyiasatan membuatkan kisah tahun 2009 terus terkubur, sementara gema gangguan di asrama itu belum benar-benar berakhir.",
+      "epilogueQuote": "“Seseorang pernah menunggu di sebalik pintu itu—dan sekali lagi, tiada sesiapa yang menoleh ke belakang.”",
+      "epilogueParagraphs": [
+        "Sebaik fajar menyingsing, kau melangkah keluar meninggalkan Bumbung Asrama dan mengemas barang tanpa banyak bicara. Di koridor tingkat dua, lampu pendarfluor masih berdengung perlahan seperti biasa, seolah-olah malam tadi hanyalah mimpi buruk yang cuba kau padamkan.",
+        "Tiada laporan rasmi dibuat mengenai rekod 2009. Pintu besi Bilik Stor Lama kekal bermangga, dan nama Hafizuddin bin Salleh kembali tenggelam di dalam fail berhabuk Pejabat Warden tanpa sesiapa menyebutnya lagi.",
+        "Namun pada setiap malam selepas pukul sebelas, setiap kali kipas siling berkeriut atau bunyi titisan air kedengaran dari tandas hujung lorong, kau sedar satu perkara: kau mungkin berjaya melangkah keluar dari situasi itu, tetapi sesuatu di BLOK C masih menunggu penghuni seterusnya yang sudi mendengar."
+      ]
+    },
+    {
+      "id": "the_truth",
+      "order": 3,
+      "code": "ENDING 03",
+      "name": "THE TRUTH",
+      "malaySubtitle": "Kebenaran 2009",
+      "category": "main",
+      "hiddenUntilUnlocked": false,
+      "lockedHint": "Bongkar identiti sebenar pelajar sesi 2009 dan pastikan namanya tidak lagi dipadamkan.",
+      "description": "Identiti dan nasib sebenar Hafizuddin bin Salleh akhirnya terbongkar. Bukti yang kau kumpulkan mematahkan cerita palsu bahawa dia melarikan diri dari asrama, memberikan keadilan dan ketenangan yang sekian lama tertangguh.",
+      "epilogueQuote": "“Kebenaran tidak pernah hilang—ia cuma menunggu seseorang yang berani membuka semula fail lama itu.”",
+      "epilogueParagraphs": [
+        "Pagi itu, sebelum sesi sekolah bermula, kau menyerahkan salinan catatan daftar 2009 bersama bukti yang ditemui kepada pihak pentadbiran tertinggi dan keluarga yang berkenaan. Selepas bertahun-tahun, kes kehilangan pelajar Tingkatan 5 Sains dari Dormitori 2B itu dibuka semula secara rasmi.",
+        "Siasatan lanjut akhirnya mendedahkan hakikat sebenar malam 14 Ogos 2009: Hafizuddin bin Salleh tidak pernah melarikan diri dari asrama. Penutupan tergesa-gesa bilik belakang stor pada 16 Ogos 2009 oleh pengurusan terdahulu tidak lagi mampu disembunyikan.",
+        "Pada malam terakhir kau berada di BLOK C, koridor tingkat dua terasa luar biasa tenang. Lampu pendarfluor di hujung lorong menyala terang tanpa berkelip, dan tiada lagi bisikan memanggil dari celah pintu. Nama Hafizuddin akhirnya dikembalikan dengan bermaruah."
+      ]
+    },
+    {
+      "id": "last_night",
+      "order": 4,
+      "code": "ENDING 04",
+      "name": "LAST NIGHT",
+      "malaySubtitle": "Malam Yang Tidak Pernah Tamat",
+      "category": "main",
+      "hiddenUntilUnlocked": false,
+      "lockedHint": "Mengetahui rahsia gelap BLOK C ialah satu hal; memilih menguncinya semula membawa akibat yang berbeza.",
+      "description": "Kau menemui kebenaran mendalam mengenai tragedi 2009 di sebalik Bilik Lama Terkunci, tetapi memilih menutup dan merahsiakannya demi mengelakkan kemelut lebih besar. BLOK C kembali sunyi di permukaan—namun rahsia itu kini terikat bersama kau.",
+      "epilogueQuote": "“Kau tahu apa yang berlaku di sebalik pintu itu, {playerName}. Dan sekarang, kau memilih menguncinya semula.”",
+      "epilogueParagraphs": [
+        "Tiada sesiapa selain kau yang tahu sepenuhnya tentang surat 13 Ogos 2009, suara di sebalik pintu besi stor, dan sebab sebenar bilik belakang itu ditutup bertahun-tahun dahulu. Kau menyimpan segala catatan itu jauh di dasar beg dan memilih untuk tidak membangkitkannya lagi.",
+        "Cikgu Razak tidak pernah bertanya lanjut apabila melihat kau memilih berdiam diri. Pengurusan sekolah terus berjalan seperti biasa, dan pelajar baharu tetap masuk ke dormitori tingkat dua tanpa mengetahui sejarah yang bersemadi di bawah kaki mereka.",
+        "Tetapi ketenangan itu hanya kekal pada waktu siang. Setiap kali jam dinding melepasi pukul sebelas malam, kerusi belajar di tepi meja kau tetap berpusing perlahan menghadap katil, diikuti tiga ketukan halus pada pintu—peringatan senyap bahawa menyimpan rahsia bersama yang sudah pergi bererti malam di BLOK C tidak akan pernah benar-benar berakhir bagi kau."
+      ]
+    },
+    {
+      "id": "secret_letter_delivered",
+      "order": 5,
+      "code": "SECRET ENDING",
+      "name": "SURAT YANG TIBA",
+      "malaySubtitle": "Pengakhiran Rahsia — 13 Ogos 2009",
+      "category": "secret",
+      "hiddenUntilUnlocked": true,
+      "lockedHint": "???",
+      "description": "Dengan kesemua bukti tersembunyi, kepercayaan utuh bersama Farid, dan keberanian membongkar keseluruhan kisah 2009, surat terakhir Hafizuddin akhirnya sampai ke tangan keluarganya—membebaskan rohnya dan merungkai beban masa lalu BLOK C sepenuhnya.",
+      "epilogueQuote": "“Terima kasih sebab tidak menutup pintu itu, {playerName}. Sekarang mak dan ayah tahu aku tidak pernah lari.”",
+      "epilogueParagraphs": [
+        "Tiga hari selepas malam di Bumbung Asrama, kau dan Farid berdiri di hadapan sebuah rumah teres lama di pinggir bandar. Di atas meja ruang tamu, diletakkan surat bertarikh 13 Ogos 2009, rakaman kaset lama, gambar kelas 5 Sains, dan salinan daftar asrama yang kau berdua kumpulkan bersama.",
+        "Apabila ibu Hafizuddin membaca tulisan tangan anaknya yang sudah tujuh belas tahun dianggap hilang tanpa pesan, air matanya jatuh perlahan—bukan lagi kerana kekeliruan, tetapi kerana akhirnya dia tahu anaknya tidak pernah meninggalkan keluarga dengan sengaja.",
+        "Di sekolah, Cikgu Razak tampil memberi keterangan penuh mengenai arahan penutupan bilik belakang stor oleh pihak pengurusan lama pada 16 Ogos 2009. Bilik Lama Terkunci dibuka semula secara rasmi dan dibersihkan.",
+        "Ketika kau dan Farid melangkah keluar melalui pintu utama BLOK C buat kali terakhir pada waktu senja, angin hangat berhembus perlahan melalui koridor tingkat dua. Lampu hujung lorong tidak lagi berkelip, tiada lagi goresan baharu di dinding, dan untuk pertama kalinya sejak 2009—BLOK C benar-benar sunyi dengan tenang."
+      ]
+    }
+  ]
+}

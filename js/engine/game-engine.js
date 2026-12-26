@@ -24,6 +24,8 @@ import { PlayerStatusSystem } from "../systems/player-status.js";
 import { FearSystem } from "../systems/fear-system.js";
 import { HorrorAtmosphereSystem } from "../systems/horror-atmosphere.js";
 import { EventSystem } from "../systems/event-system.js";
+import { SaveSystem } from "../systems/save-system.js";
+import { EndingSystem } from "../systems/ending-system.js";
 import { LocationFoundation } from "./location-foundation.js";
 import { StoryFoundation } from "./story-foundation.js";
 import { DialogueEngine } from "./dialogue-engine.js";
@@ -240,6 +242,34 @@ export class GameEngine {
         playerFreedom
       });
 
+      const endingSystem = new EndingSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        errorHandler: this._errorHandler,
+        stateManager,
+        storyEngine,
+        evidenceSystem,
+        relationship,
+        playerFreedom
+      });
+
+      const saveSystem = new SaveSystem({
+        config: this._config,
+        eventBus: this._eventBus,
+        errorHandler: this._errorHandler,
+        stateManager,
+        settingsManager,
+        storyFoundation,
+        locationFoundation
+      });
+
+      saveSystem.bindServices({
+        storyEngine,
+        fearSystem,
+        horrorAtmosphere,
+        endingSystem
+      });
+
       this._registry.register("state", stateManager);
       this._registry.register("settings", settingsManager, { dependencies: ["state"] });
       this._registry.register("saves", saveInspector, { dependencies: ["state"] });
@@ -278,6 +308,12 @@ export class GameEngine {
       });
       this._registry.register("interaction", interactionEngine, {
         dependencies: ["state", "locations", "story", "consequences", "inventory", "evidence", "exploration"]
+      });
+      this._registry.register("endingSystem", endingSystem, {
+        dependencies: ["state", "storyEngine", "evidence", "relationship", "freedom"]
+      });
+      this._registry.register("saveSystem", saveSystem, {
+        dependencies: ["state", "settings", "story", "locations", "storyEngine", "fear", "atmosphere", "endingSystem"]
       });
 
       // 3. Mulakan semua modul mengikut urutan kebergantungan

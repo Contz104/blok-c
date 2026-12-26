@@ -42,6 +42,7 @@ export class MenuUI {
     this._eventBus = engine.getEventBus();
     this._stateManager = engine.getModule("state");
     this._saveInspector = engine.getModule("saves");
+    this._saveSystem = engine.getModule("saveSystem");
     this._locations = engine.getModule("locations");
     this._story = engine.getModule("story");
     this._storyEngine = engine.getModule("storyEngine");
@@ -51,19 +52,19 @@ export class MenuUI {
     this._renderIdentity();
     this._bindMenuButtons();
     this._bindNewGameForm();
-    this._bindLoadScreenActions();
     this._bindGlobalBackButtons();
 
     this.refreshContinueState();
-    this.renderLoadGameList();
 
     this._eventBus.on(EVENTS.SCREEN_CHANGED, ({ to }) => {
       if (to === "main-menu") {
         this.refreshContinueState();
-      } else if (to === "load-game") {
-        this.renderLoadGameList();
       }
     });
+
+    this._eventBus.on(EVENTS.SAVE_CREATED, () => this.refreshContinueState());
+    this._eventBus.on(EVENTS.AUTOSAVE_TRIGGERED, () => this.refreshContinueState());
+    this._eventBus.on(EVENTS.SAVE_DELETED, () => this.refreshContinueState());
 
     this._stateManager.setGameState(GAME_STATES.MENU);
   }
@@ -107,7 +108,6 @@ export class MenuUI {
     });
 
     btnLoadGame?.addEventListener("click", () => {
-      this.renderLoadGameList();
       this._navigation.navigateTo("load-game");
     });
 
@@ -132,7 +132,9 @@ export class MenuUI {
     const hintEl = document.getElementById("continue-hint");
     if (!btnContinue) return;
 
-    const report = this._saveInspector.inspectAll();
+    const report = this._saveSystem
+      ? this._saveSystem.getAllSlotsSummary()
+      : this._saveInspector.inspectAll();
     const latest = report.validSaves[0] ?? null;
 
     if (latest) {
@@ -159,6 +161,16 @@ export class MenuUI {
   }
 
   _handleContinueGame() {
+    if (this._saveSystem) {
+      const res = this._saveSystem.continueLatest();
+      if (res.ok) {
+        this._navigation.navigateTo("gameplay");
+      } else {
+        this.refreshContinueState();
+      }
+      return;
+    }
+
     const latest = this._saveInspector.getLatestValidSave();
     if (!latest) {
       this.refreshContinueState();
