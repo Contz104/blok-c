@@ -1,369 +1,341 @@
 /**
- * BLOK C — Sistem Kejadian Rawak (RNG) Semasa Periksa & Siasat Bilik
+ * BLOK C — Sistem Kejadian Paranormal Rawak Terkawal (v1.0.4)
  * Developer: Starless Studio
  * Creator: Contz
  *
- * Menjana kejadian rawak seram, suasana, petunjuk halus, dan salah sangka lucu
- * asrama Malaysia apabila pemain memeriksa atau menyiasat objek di dalam bilik.
- * Tidak pernah menghalang penemuan item/bukti sebenar cerita dan tidak pernah
- * menyebabkan Game Over rawak.
+ * Memuatkan definisi kejadian rawak dari js/data/random-encounters.json dan
+ * menilai kelayakan penuh berdasarkan lokasi, chapter, interaksi, Story Flags
+ * (required/excluded), tahap ketakutan minimum, kebarangkalian, dan peraturan ulangan.
+ *
+ * Sebahagian interaksi kekal normal sepenuhnya (normalOutcomeChance), dan sejarah
+ * kejadian direkodkan dalam StateManager.horror.randomEncounters supaya terpelihara
+ * merentas Save & Load tanpa ulangan tidak munasabah.
  */
 
-const RNG_POOL = Object.freeze([
-  // 1. SALAH SANGKA / KELAKAR ASRAMA (Fun Malaysian hostel false alarms!)
-  {
-    id: "rng_fun_cockroach",
-    tier: "funny",
-    badgeLabel: "Salah Sangka",
-    weight: 10,
-    actions: ["inspect", "investigate", "open"],
-    text: "Tiba-tiba ada benda hitam melompat keluar dari celah kayu—jantung kau hampir terhenti... rupanya cuma lipas terbang sebesar ibu jari. Kau tarik nafas lega.",
-    fearDelta: -4,
-    focusDelta: 3,
-    visualEffect: "fade_dim",
-    audioCue: "paper_rustle"
-  },
-  {
-    id: "rng_fun_gecko",
-    tier: "funny",
-    badgeLabel: "Salah Sangka",
-    weight: 10,
-    actions: ["inspect", "investigate"],
-    text: "Bunyi 'klak!' kuat betul-betul di belakang leher kau! Bila kau toleh dengan panik, rupa-rupanya cuma cicak jatuh dari siling terus menyorok di celah lantai.",
-    fearDelta: -3,
-    focusDelta: 4,
-    visualEffect: null,
-    audioCue: "knocking"
-  },
-  {
-    id: "rng_fun_noodles",
-    tier: "funny",
-    badgeLabel: "Kelakar Asrama",
-    weight: 8,
-    actions: ["inspect", "open", "investigate"],
-    text: "Kau terasa sesuatu yang keras dan lembap di celah barang lama... rupanya bungkusan mi segera tahun lepas yang dah kembung bersama stokin entah milik siapa.",
-    fearDelta: -5,
-    focusDelta: 3,
-    visualEffect: null,
-    audioCue: "paper_rustle"
-  },
-  {
-    id: "rng_fun_medicated_oil",
-    tier: "funny",
-    badgeLabel: "Salah Sangka",
-    weight: 8,
-    actions: ["inspect", "investigate", "open"],
-    text: "Bau kuat yang pelik menusuk hidung—kau dah bersedia nak undur, tapi bila hidu betul-betul... cuma bau minyak angin cap kapak yang tumpah di tepi sudut.",
-    fearDelta: -4,
-    focusDelta: 2,
-    visualEffect: null,
-    audioCue: null
-  },
-  {
-    id: "rng_fun_plastic_wind",
-    tier: "funny",
-    badgeLabel: "Salah Sangka",
-    weight: 8,
-    actions: ["inspect", "investigate"],
-    text: "Bunyi desir halus seolah-olah ada benda merangkak dekat kaki kau! Bila disuluh, rupanya cuma beg plastik kedai runcit yang ditiup angin dari tingkap nako.",
-    fearDelta: -3,
-    focusDelta: 3,
-    visualEffect: null,
-    audioCue: "paper_rustle"
-  },
-
-  // 2. TENANG / NASIB BAIK
-  {
-    id: "rng_calm_steady",
-    tier: "calm",
-    badgeLabel: "Tenang",
-    weight: 9,
-    actions: ["inspect", "investigate", "open"],
-    text: "Tiada gangguan pelik berlaku kali ini. Kau sempat memerhati sekeliling dengan lebih tenang dan fikiran terasa lebih tersusun.",
-    fearDelta: -5,
-    focusDelta: 6,
-    visualEffect: null,
-    audioCue: null
-  },
-  {
-    id: "rng_calm_breeze",
-    tier: "calm",
-    badgeLabel: "Tenang",
-    weight: 8,
-    actions: ["inspect", "investigate"],
-    text: "Angin malam bertiup perlahan melalui celah tingkap nako. Keadaan bilik kekal sunyi tanpa sebarang kelibat.",
-    fearDelta: -4,
-    focusDelta: 5,
-    visualEffect: null,
-    audioCue: null
-  },
-
-  // 3. GANGGUAN HALUS (Spooky Ambience)
-  {
-    id: "rng_spooky_flicker",
-    tier: "spooky",
-    badgeLabel: "Gangguan Halus",
-    weight: 10,
-    actions: ["inspect", "investigate", "open"],
-    text: "Lampu pendarfluor di atas kepala berkelip tiga kali berturut-turut bersama dengungan tajam sebelum kembali malap.",
-    fearDelta: 6,
-    focusDelta: -2,
-    visualEffect: "flicker",
-    audioCue: "knocking"
-  },
-  {
-    id: "rng_spooky_knock",
-    tier: "spooky",
-    badgeLabel: "Gangguan Halus",
-    weight: 10,
-    actions: ["inspect", "investigate", "open"],
-    text: "Sebaik tangan kau menyentuh permukaan itu, bunyi ketukan perlahan 'tok... tok... tok...' kedengaran dari arah pintu yang tertutup rapat.",
-    fearDelta: 8,
-    focusDelta: -2,
-    visualEffect: "fade_dim",
-    audioCue: "knocking"
-  },
-  {
-    id: "rng_spooky_footsteps",
-    tier: "spooky",
-    badgeLabel: "Gangguan Halus",
-    weight: 9,
-    actions: ["inspect", "investigate"],
-    text: "Tapak kaki berat kedengaran melintas perlahan di luar pintu, tetapi apabila kau menjengah—ruang di luar kosong sepenuhnya.",
-    fearDelta: 8,
-    focusDelta: -3,
-    visualEffect: "vignette_pulse",
-    audioCue: "footsteps"
-  },
-  {
-    id: "rng_spooky_door_creak",
-    tier: "spooky",
-    badgeLabel: "Gangguan Halus",
-    weight: 8,
-    actions: ["inspect", "investigate", "open"],
-    text: "Engsel pintu di hujung ruang berkeriut sendiri perlahan-lahan seolah-olah ada seseorang baru melangkah masuk dan berdiri memerhati kau.",
-    fearDelta: 7,
-    focusDelta: -2,
-    visualEffect: "fade_dim",
-    audioCue: "door_creak"
-  },
-
-  // 4. PARANORMAL (Bisikan & Tawa Seram Melayu)
-  {
-    id: "rng_para_whisper_name",
-    tier: "paranormal",
-    badgeLabel: "Paranormal",
-    weight: 8,
-    actions: ["inspect", "investigate", "open"],
-    text: "Udara di sekeliling kau tiba-tiba sejuk menggigit. Sayup-sayup kedengaran bisikan memanggil nama kau—\"{playerName}...\"—betul-betul di tepi telinga.",
-    fearDelta: 11,
-    focusDelta: -4,
-    visualEffect: "distortion",
-    audioCue: "whisper"
-  },
-  {
-    id: "rng_para_malay_laugh",
-    tier: "paranormal",
-    badgeLabel: "Paranormal",
-    weight: 7,
-    actions: ["investigate", "open"],
-    text: "Suara halus ketawa meleret dari sudut gelap bangunan... \"Kenapa tak tidur lagi...\"—bulu roma di tengkuk kau terus meremang!",
-    fearDelta: 13,
-    focusDelta: -5,
-    visualEffect: "vignette_pulse",
-    audioCue: "ghost_laugh_malay"
-  },
-  {
-    id: "rng_para_cold_touch",
-    tier: "paranormal",
-    badgeLabel: "Paranormal",
-    weight: 7,
-    actions: ["inspect", "investigate"],
-    text: "Kau terasa seperti ada hujung jari yang sangat dingin menyentuh bahu kiri kau, tetapi bila berpaling, hanya bayang kipas siling yang berputar.",
-    fearDelta: 10,
-    focusDelta: -3,
-    visualEffect: "shake",
-    audioCue: "stinger"
-  },
-
-  // 5. KEJUTAN SERAM RARE! (Rare Controlled Jumpscare)
-  {
-    id: "rng_rare_jumpscare_face",
-    tier: "jumpscare",
-    badgeLabel: "Kejutan Seram!",
-    weight: 5,
-    actions: ["investigate", "open"],
-    text: "SEKELIP MATA—wajah pucat dengan mata gelap menjenguk tepat dari celah bayang di hadapan kau sebelum lesap ke dalam gelap!",
-    fearDelta: 15,
-    focusDelta: -5,
-    visualEffect: "distortion",
-    audioCue: "jumpscare",
-    isJumpscare: true,
-    jumpscareCaption: "KAU CARI AKU?"
-  },
-  {
-    id: "rng_rare_jumpscare_uniform",
-    tier: "jumpscare",
-    badgeLabel: "Kejutan Seram!",
-    weight: 3,
-    actions: ["inspect", "investigate"],
-    text: "Bayang pelajar berseragam sekolah lama melintas rapat di hadapan mata kau bersama bunyi deringan tajam sebelum lenyap begitu saja!",
-    fearDelta: 14,
-    focusDelta: -4,
-    visualEffect: "shake",
-    audioCue: "jumpscare",
-    isJumpscare: true,
-    jumpscareCaption: "JANGAN TUTUP PINTU ITU."
-  },
-
-  // 6. PETUNJUK SUASANA BONUS
-  {
-    id: "rng_clue_wet_footprints",
-    tier: "clue",
-    badgeLabel: "Pemerhatian Rawak",
-    weight: 6,
-    actions: ["inspect", "investigate"],
-    text: "Di celah debu lantai, kau terperasan kesan tapak kaki basah menuju ke arah pintu—seolah-olah baru saja seseorang lalu di sini beberapa saat tadi.",
-    fearDelta: 5,
-    focusDelta: 5,
-    visualEffect: "fade_dim",
-    audioCue: "footsteps"
-  },
-  {
-    id: "rng_clue_hs_scrap",
-    tier: "clue",
-    badgeLabel: "Pemerhatian Rawak",
-    weight: 5,
-    actions: ["inspect", "investigate", "open"],
-    text: "Kau ternampak cebisan kecil kertas latihan lama berinisial 'H.S.' yang hampir hancur dimakan anai-anai—angin segera menerbangkannya sebelum sempat kau capai.",
-    fearDelta: 4,
-    focusDelta: 6,
-    visualEffect: "flicker",
-    audioCue: "paper_rustle"
-  }
-]);
+import { GAME_CONFIG } from "../core/config.js";
 
 const ELIGIBLE_ACTIONS = new Set(["inspect", "investigate", "open"]);
 
 export class InspectionRngSystem {
   /**
-   * @param {{ stateManager: import("../core/state-manager.js").StateManager, fearSystem?: import("./fear-system.js").FearSystem, playerStatus?: import("./player-status.js").PlayerStatusSystem, atmosphere?: import("./horror-atmosphere.js").HorrorAtmosphereSystem }} options
+   * @param {{
+   *   config?: object,
+   *   stateManager: import("../core/state-manager.js").StateManager,
+   *   storyFoundation?: import("../engine/story-foundation.js").StoryFoundation,
+   *   fearSystem?: import("./fear-system.js").FearSystem,
+   *   playerStatus?: import("./player-status.js").PlayerStatusSystem,
+   *   atmosphere?: import("./horror-atmosphere.js").HorrorAtmosphereSystem,
+   *   evidenceSystem?: import("./evidence.js").EvidenceSystem,
+   *   consequenceSystem?: import("./consequence-system.js").ConsequenceSystem
+   * }} options
    */
-  constructor({ stateManager, fearSystem = null, playerStatus = null, atmosphere = null }) {
+  constructor({
+    config = GAME_CONFIG,
+    stateManager,
+    storyFoundation = null,
+    fearSystem = null,
+    playerStatus = null,
+    atmosphere = null,
+    evidenceSystem = null,
+    consequenceSystem = null
+  }) {
+    this._config = config;
     this._stateManager = stateManager;
+    this._storyFoundation = storyFoundation;
     this._fearSystem = fearSystem;
     this._playerStatus = playerStatus;
     this._atmosphere = atmosphere;
-    this._recentIds = [];
+    this._evidenceSystem = evidenceSystem;
+    this._consequenceSystem = consequenceSystem;
+
+    this._encounters = [];
+    this._normalOutcomeChance = 0.35;
+    this._loaded = false;
   }
 
-  init() {
-    return true;
+  async init() {
+    const path = this._config.environment?.dataPaths?.randomEncounters || "./js/data/random-encounters.json";
+    const res = await fetch(path, { cache: "no-store" });
+    if (!res.ok) {
+      throw new Error(`Gagal memuatkan data kejadian rawak (${path}): HTTP ${res.status}`);
+    }
+    const payload = await res.json();
+    if (!payload || !Array.isArray(payload.encounters)) {
+      throw new Error("Format fail random-encounters.json tidak sah.");
+    }
+
+    this._encounters = payload.encounters.map((e) => Object.freeze({ ...e }));
+    if (Number.isFinite(Number(payload.normalOutcomeChance))) {
+      this._normalOutcomeChance = Math.min(0.85, Math.max(0, Number(payload.normalOutcomeChance)));
+    }
+    this._loaded = true;
+    return this._encounters.length;
   }
 
-  bindServices({ fearSystem = null, playerStatus = null, atmosphere = null } = {}) {
+  isLoaded() {
+    return this._loaded;
+  }
+
+  getAllEncounters() {
+    return [...this._encounters];
+  }
+
+  bindServices({
+    storyFoundation = null,
+    fearSystem = null,
+    playerStatus = null,
+    atmosphere = null,
+    evidenceSystem = null,
+    consequenceSystem = null
+  } = {}) {
+    if (storyFoundation) this._storyFoundation = storyFoundation;
     if (fearSystem) this._fearSystem = fearSystem;
     if (playerStatus) this._playerStatus = playerStatus;
     if (atmosphere) this._atmosphere = atmosphere;
+    if (evidenceSystem) this._evidenceSystem = evidenceSystem;
+    if (consequenceSystem) this._consequenceSystem = consequenceSystem;
+  }
+
+  _getEncounterStore() {
+    const horror = this._stateManager.getSection("horror") || {};
+    const store = horror.randomEncounters || {};
+    return {
+      completedIds: Array.isArray(store.completedIds) ? store.completedIds : [],
+      lastTriggeredAt: store.lastTriggeredAt && typeof store.lastTriggeredAt === "object" ? store.lastTriggeredAt : {},
+      recentIds: Array.isArray(store.recentIds) ? store.recentIds : []
+    };
+  }
+
+  _getCurrentChapterOrder(chapterId) {
+    const ch = this._storyFoundation?.getChapter(chapterId);
+    if (ch && Number.isFinite(ch.order)) return ch.order;
+    const match = String(chapterId || "").match(/(\d+)/);
+    return match ? Number(match[1]) : 1;
   }
 
   /**
-   * Melancarkan kejadian rawak (RNG) selepas tindakan Periksa / Siasat / Buka.
-   * @param {{ actionType: string, locationId?: string, objectId?: string }} options
+   * Menyemak kelayakan satu kejadian rawak berdasarkan konteks cerita semasa.
+   * @param {object} enc
+   * @param {{ locationId: string, objectId: string, actionType: string }} ctx
    */
-  rollForInteraction({ actionType, locationId = "", objectId = "" } = {}) {
+  isEncounterEligible(enc, { locationId, objectId, actionType }) {
+    if (!enc) return false;
+
+    const state = this._stateManager.getState();
+    const flags = state.storyFlags || {};
+    const fearValue = Number(state.playerStatus?.fear ?? 0);
+    const chapterId = state.currentChapter;
+    const chapterOrder = this._getCurrentChapterOrder(chapterId);
+    const store = this._getEncounterStore();
+
+    // 1. Lokasi layak
+    if (Array.isArray(enc.eligibleLocations) && enc.eligibleLocations.length > 0) {
+      if (!enc.eligibleLocations.includes(locationId)) return false;
+    }
+
+    // 2. Interaksi layak
+    if (Array.isArray(enc.eligibleInteractions) && enc.eligibleInteractions.length > 0) {
+      if (!enc.eligibleInteractions.includes(actionType)) return false;
+    }
+
+    // 3. Objek khusus layak (jika ditetapkan)
+    if (Array.isArray(enc.eligibleObjects) && enc.eligibleObjects.length > 0) {
+      if (!enc.eligibleObjects.includes(objectId)) return false;
+    }
+
+    // 4. Chapter layak (julat order atau senarai ID)
+    if (enc.eligibleChapters) {
+      if (Array.isArray(enc.eligibleChapters)) {
+        if (!enc.eligibleChapters.includes(chapterId)) return false;
+      } else if (typeof enc.eligibleChapters === "object") {
+        if (Number.isFinite(enc.eligibleChapters.minOrder) && chapterOrder < enc.eligibleChapters.minOrder) {
+          return false;
+        }
+        if (Number.isFinite(enc.eligibleChapters.maxOrder) && chapterOrder > enc.eligibleChapters.maxOrder) {
+          return false;
+        }
+      }
+    }
+
+    // 5. Required Story Flags
+    if (Array.isArray(enc.requiredFlags)) {
+      for (const flagId of enc.requiredFlags) {
+        if (!flags[flagId]) return false;
+      }
+    }
+
+    // 6. Excluded Story Flags (elak percanggahan cerita/kehadiran watak)
+    if (Array.isArray(enc.excludedFlags)) {
+      for (const flagId of enc.excludedFlags) {
+        if (flags[flagId]) return false;
+      }
+    }
+
+    // 7. Tahap Ketakutan minimum
+    if (Number.isFinite(enc.minFear) && fearValue < enc.minFear) {
+      return false;
+    }
+
+    // 8. Peraturan ulangan & cooldown
+    if (!enc.repeatable && store.completedIds.includes(enc.id)) {
+      return false;
+    }
+
+    if (enc.repeatable && Number.isFinite(enc.cooldownMs) && enc.cooldownMs > 0) {
+      const lastTs = store.lastTriggeredAt[enc.id];
+      if (lastTs && (Date.now() - lastTs) < enc.cooldownMs) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  getEligibleEncounters({ locationId, objectId, actionType }) {
+    return this._encounters.filter((enc) => this.isEncounterEligible(enc, { locationId, objectId, actionType }));
+  }
+
+  /**
+   * Melancarkan kejadian rawak terkawal selepas interaksi sah.
+   * Sebahagian interaksi kekal biasa tanpa kejadian paranormal supaya tidak keterlaluan.
+   * @param {{ actionType: string, locationId?: string, objectId?: string, randomFn?: () => number, forceTrigger?: boolean }} options
+   */
+  rollForInteraction({
+    actionType,
+    locationId = this._stateManager.getSection("currentLocation"),
+    objectId = "",
+    randomFn = Math.random,
+    forceTrigger = false
+  } = {}) {
     if (!ELIGIBLE_ACTIONS.has(actionType)) {
       return null;
     }
 
-    const candidates = RNG_POOL.filter((entry) => {
-      if (!entry.actions.includes(actionType)) return false;
-      if (this._recentIds.includes(entry.id)) return false;
-      return true;
+    const eligible = this.getEligibleEncounters({ locationId, objectId, actionType });
+    if (eligible.length === 0) {
+      return null;
+    }
+
+    // Tidak setiap interaksi wajib mencetuskan kejadian paranormal (normalOutcomeChance ~35%)
+    if (!forceTrigger && randomFn() < this._normalOutcomeChance) {
+      return null;
+    }
+
+    const store = this._getEncounterStore();
+    const nonRecent = eligible.filter((e) => !store.recentIds.includes(e.id));
+    const pool = nonRecent.length > 0 ? nonRecent : eligible;
+
+    const weighted = pool.map((enc) => {
+      let weight = Math.max(0.05, Number(enc.chance) || 0.2);
+      if (actionType === "investigate" && (enc.tier === "paranormal" || enc.tier === "entity")) {
+        weight *= 1.25;
+      }
+      return { enc, weight };
     });
 
-    const pool = candidates.length > 0
-      ? candidates
-      : RNG_POOL.filter((entry) => entry.actions.includes(actionType));
-
-    if (pool.length === 0) return null;
-
-    // Sedikit tingkatkan peluang seram apabila tindakan ialah 'investigate' (Siasat)
-    const weighted = pool.map((item) => {
-      let w = item.weight || 5;
-      if (actionType === "investigate" && (item.tier === "paranormal" || item.tier === "jumpscare")) {
-        w = Math.round(w * 1.35);
-      }
-      if (actionType === "inspect" && (item.tier === "funny" || item.tier === "calm")) {
-        w = Math.round(w * 1.2);
-      }
-      return { item, w };
-    });
-
-    const totalWeight = weighted.reduce((sum, entry) => sum + entry.w, 0);
-    let roll = Math.random() * totalWeight;
-    let chosen = weighted[0].item;
+    const totalWeight = weighted.reduce((sum, entry) => sum + entry.weight, 0);
+    let roll = randomFn() * totalWeight;
+    let chosen = weighted[0].enc;
 
     for (const entry of weighted) {
-      roll -= entry.w;
+      roll -= entry.weight;
       if (roll <= 0) {
-        chosen = entry.item;
+        chosen = entry.enc;
         break;
       }
     }
 
-    this._recentIds.push(chosen.id);
-    if (this._recentIds.length > 4) {
-      this._recentIds.shift();
-    }
+    return this._executeEncounter(chosen, { locationId, objectId });
+  }
 
+  _executeEncounter(enc, { locationId, objectId }) {
     const playerName = this._stateManager?.getSection("player")?.name || "Kau";
-    const resolvedText = chosen.text.replace(/\{playerName\}/g, playerName);
+    const interpolate = (str) => (typeof str === "string" ? str.replace(/\{playerName\}/g, playerName) : "");
 
-    // Terapkan kesan ketakutan, fokus, audio & visual secara terkawal
+    // Rekodkan ke dalam StateManager supaya kekal merentas Save & Load
+    this._stateManager.updateHorror((draft) => {
+      if (!draft.randomEncounters || typeof draft.randomEncounters !== "object") {
+        draft.randomEncounters = { completedIds: [], lastTriggeredAt: {}, recentIds: [] };
+      }
+      if (!Array.isArray(draft.randomEncounters.completedIds)) draft.randomEncounters.completedIds = [];
+      if (!draft.randomEncounters.lastTriggeredAt || typeof draft.randomEncounters.lastTriggeredAt !== "object") {
+        draft.randomEncounters.lastTriggeredAt = {};
+      }
+      if (!Array.isArray(draft.randomEncounters.recentIds)) draft.randomEncounters.recentIds = [];
+
+      if (!enc.repeatable && !draft.randomEncounters.completedIds.includes(enc.id)) {
+        draft.randomEncounters.completedIds.push(enc.id);
+      }
+      draft.randomEncounters.lastTriggeredAt[enc.id] = Date.now();
+      draft.randomEncounters.recentIds.push(enc.id);
+      if (draft.randomEncounters.recentIds.length > 4) {
+        draft.randomEncounters.recentIds.shift();
+      }
+    });
+
+    const cons = enc.consequences || {};
+
     if (this._fearSystem) {
-      if (chosen.fearDelta > 0) {
-        this._fearSystem.increaseFear(chosen.fearDelta, {
-          source: `rng:${chosen.id}`,
-          reason: chosen.badgeLabel
+      if (cons.fearDelta > 0) {
+        this._fearSystem.increaseFear(cons.fearDelta, {
+          source: `random_encounter:${enc.id}`,
+          reason: enc.name
         });
-      } else if (chosen.fearDelta < 0) {
-        this._fearSystem.decreaseFear(Math.abs(chosen.fearDelta), {
-          source: `rng:${chosen.id}`,
-          reason: chosen.badgeLabel
+      } else if (cons.fearDelta < 0) {
+        this._fearSystem.decreaseFear(Math.abs(cons.fearDelta), {
+          source: `random_encounter:${enc.id}`,
+          reason: enc.name
         });
       }
     }
 
-    if (this._playerStatus && Number.isFinite(chosen.focusDelta) && chosen.focusDelta !== 0) {
-      this._playerStatus.adjustFocus(chosen.focusDelta, `Kejadian rawak: ${chosen.badgeLabel}`);
+    if (this._playerStatus && Number.isFinite(cons.focusDelta) && cons.focusDelta !== 0) {
+      this._playerStatus.adjustFocus(cons.focusDelta, enc.name);
+    }
+
+    if (cons.addJournalNote && this._evidenceSystem) {
+      this._evidenceSystem.addNote(cons.addJournalNote);
+    }
+
+    if (cons.setFlags && this._consequenceSystem) {
+      this._consequenceSystem.applyImmediateEffects(`re:${enc.id}`, { setFlags: cons.setFlags });
     }
 
     if (this._atmosphere) {
-      if (chosen.isJumpscare) {
+      if (cons.isJumpscare) {
         this._atmosphere.triggerJumpscare({
-          caption: chosen.jumpscareCaption || "JANGAN PANDANG BELAKANG.",
+          caption: cons.jumpscareCaption || "JANGAN TUTUP PINTU ITU.",
           durationMs: 650,
-          audioCue: chosen.audioCue || "jumpscare"
+          audioCue: cons.audioCue || "jumpscare"
         });
       } else {
-        if (chosen.visualEffect) {
-          this._atmosphere.triggerVisualEffect(chosen.visualEffect);
+        if (cons.visualEffect) {
+          this._atmosphere.triggerVisualEffect(cons.visualEffect);
         }
-        if (chosen.audioCue) {
-          this._atmosphere.playAudioCue(chosen.audioCue);
+        if (cons.audioCue) {
+          this._atmosphere.playAudioCue(cons.audioCue);
         }
       }
     }
 
+    const dialogueResponse = enc.dialogueResponse
+      ? {
+        speakerName: enc.dialogueResponse.speakerName,
+        text: interpolate(enc.dialogueResponse.text)
+      }
+      : null;
+
     return {
-      id: chosen.id,
-      tier: chosen.tier,
-      badgeLabel: chosen.badgeLabel,
-      text: resolvedText,
-      fearDelta: chosen.fearDelta || 0,
-      focusDelta: chosen.focusDelta || 0,
-      isJumpscare: Boolean(chosen.isJumpscare),
+      id: enc.id,
+      name: enc.name,
+      tier: enc.tier,
+      badgeLabel: enc.badgeLabel,
+      text: interpolate(enc.narrativeResponse),
+      dialogueResponse,
+      fearDelta: cons.fearDelta || 0,
+      focusDelta: cons.focusDelta || 0,
+      isJumpscare: Boolean(cons.isJumpscare),
+      repeatable: Boolean(enc.repeatable),
       locationId,
       objectId
     };

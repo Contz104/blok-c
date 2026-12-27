@@ -7,18 +7,18 @@
  * serta tetapan tanpa menempatkan logik monolitik di sini.
  */
 
-import { GAME_CONFIG } from "./core/config.js?v=1.0.3";
-import { GameEngine } from "./engine/game-engine.js?v=1.0.3";
-import { NavigationController } from "./ui/navigation-controller.js?v=1.0.3";
-import { MenuUI } from "./ui/menu-ui.js?v=1.0.3";
-import { SettingsUI } from "./ui/settings-ui.js?v=1.0.3";
-import { DialogueUI } from "./ui/dialogue-ui.js?v=1.0.3";
-import { ExplorationUI } from "./ui/exploration-ui.js?v=1.0.3";
-import { InventoryUI } from "./ui/inventory-ui.js?v=1.0.3";
-import { JournalUI } from "./ui/journal-ui.js?v=1.0.3";
-import { HorrorUI } from "./ui/horror-ui.js?v=1.0.3";
-import { SaveUI } from "./ui/save-ui.js?v=1.0.3";
-import { EndingUI } from "./ui/ending-ui.js?v=1.0.3";
+import { GAME_CONFIG } from "./core/config.js?v=1.0.4";
+import { GameEngine } from "./engine/game-engine.js?v=1.0.4";
+import { NavigationController } from "./ui/navigation-controller.js?v=1.0.4";
+import { MenuUI } from "./ui/menu-ui.js?v=1.0.4";
+import { SettingsUI } from "./ui/settings-ui.js?v=1.0.4";
+import { DialogueUI } from "./ui/dialogue-ui.js?v=1.0.4";
+import { ExplorationUI } from "./ui/exploration-ui.js?v=1.0.4";
+import { InventoryUI } from "./ui/inventory-ui.js?v=1.0.4";
+import { JournalUI } from "./ui/journal-ui.js?v=1.0.4";
+import { HorrorUI } from "./ui/horror-ui.js?v=1.0.4";
+import { SaveUI } from "./ui/save-ui.js?v=1.0.4";
+import { EndingUI } from "./ui/ending-ui.js?v=1.0.4";
 
 function showFatalError(errorRecord) {
   const banner = document.getElementById("app-boot-error");

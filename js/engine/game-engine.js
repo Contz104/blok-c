@@ -223,10 +223,14 @@ export class GameEngine {
       });
 
       const inspectionRng = new InspectionRngSystem({
+        config: this._config,
         stateManager,
+        storyFoundation,
         fearSystem,
         playerStatus: playerStatusSystem,
-        atmosphere: horrorAtmosphere
+        atmosphere: horrorAtmosphere,
+        evidenceSystem,
+        consequenceSystem
       });
       interactionEngine.bindInspectionRng(inspectionRng);
 
@@ -304,7 +308,7 @@ export class GameEngine {
         dependencies: ["state", "settings", "locations", "fear"]
       });
       this._registry.register("inspectionRng", inspectionRng, {
-        dependencies: ["state", "fear", "playerStatus", "atmosphere"]
+        dependencies: ["state", "story", "fear", "playerStatus", "atmosphere", "evidence", "consequences"]
       });
       this._registry.register("paranormalEvents", paranormalEventSystem, {
         dependencies: ["state", "story", "fear", "playerStatus", "atmosphere", "consequences", "evidence", "freedom"]

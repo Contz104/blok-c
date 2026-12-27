@@ -117,7 +117,12 @@ export function createInitialState(config = GAME_CONFIG) {
       ignoredEvents: [],
       activeEventId: null,
       eventHistory: [],
-      lastTriggeredAt: {}
+      lastTriggeredAt: {},
+      randomEncounters: {
+        completedIds: [],
+        lastTriggeredAt: {},
+        recentIds: []
+      }
     },
     storyFlags: createInitialStoryFlags(),
     storyProgress: createInitialStoryProgress(),
@@ -628,6 +633,9 @@ export class StateManager {
     }
 
     if (saveData.horror && typeof saveData.horror === "object") {
+      const savedRe = saveData.horror.randomEncounters && typeof saveData.horror.randomEncounters === "object"
+        ? saveData.horror.randomEncounters
+        : {};
       base.horror = {
         completedEvents: Array.isArray(saveData.horror.completedEvents) ? cloneValue(saveData.horror.completedEvents) : [],
         ignoredEvents: Array.isArray(saveData.horror.ignoredEvents) ? cloneValue(saveData.horror.ignoredEvents) : [],
@@ -635,7 +643,14 @@ export class StateManager {
         eventHistory: Array.isArray(saveData.horror.eventHistory) ? cloneValue(saveData.horror.eventHistory) : [],
         lastTriggeredAt: saveData.horror.lastTriggeredAt && typeof saveData.horror.lastTriggeredAt === "object"
           ? cloneValue(saveData.horror.lastTriggeredAt)
-          : {}
+          : {},
+        randomEncounters: {
+          completedIds: Array.isArray(savedRe.completedIds) ? cloneValue(savedRe.completedIds) : [],
+          lastTriggeredAt: savedRe.lastTriggeredAt && typeof savedRe.lastTriggeredAt === "object"
+            ? cloneValue(savedRe.lastTriggeredAt)
+            : {},
+          recentIds: Array.isArray(savedRe.recentIds) ? cloneValue(savedRe.recentIds) : []
+        }
       };
     }
 

@@ -29,9 +29,9 @@ export const GAME_CONFIG = deepFreeze({
     name: "BLOK C",
     developer: "Starless Studio",
     creator: "Contz",
-    version: "1.0.3",
+    version: "1.0.4",
     tagline: "Some doors should remain closed.",
-    projectStatus: "Release v1.0.3",
+    projectStatus: "Release v1.0.4",
     repositoryUrl: "https://github.com/Contz104/blok-c",
     liveUrl: "https://contz104.github.io/blok-c/"
   },
@@ -127,6 +127,7 @@ export const GAME_CONFIG = deepFreeze({
       items: "./js/data/items.json",
       clues: "./js/data/clues.json",
       events: "./js/data/events.json",
+      randomEncounters: "./js/data/random-encounters.json",
       endings: "./js/data/endings.json"
     }
   }

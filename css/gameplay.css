@@ -1850,7 +1850,8 @@ html[data-screen-effects="off"] .hx-char--drip::after {
   color: var(--color-text-primary);
 }
 
-.rng-card[data-rng-tier="funny"] {
+.rng-card[data-rng-tier="funny"],
+.rng-card[data-rng-tier="false_alarm"] {
   border-color: rgba(186, 146, 62, 0.45);
   border-left-color: #c9a24b;
   background-color: rgba(42, 34, 14, 0.45);
@@ -1869,13 +1870,64 @@ html[data-screen-effects="off"] .hx-char--drip::after {
 }
 
 .rng-card[data-rng-tier="paranormal"],
+.rng-card[data-rng-tier="entity"],
 .rng-card[data-rng-tier="jumpscare"] {
   border-color: rgba(210, 36, 48, 0.68);
   border-left-color: #e0323e;
   background-color: rgba(58, 10, 15, 0.68);
 }
 
+.rng-card[data-rng-tier="entity"] .rng-card__text,
 .rng-card[data-rng-tier="jumpscare"] .rng-card__text {
   color: #ffd5d8;
   font-weight: 600;
+}
+
+.rng-card__dialogue {
+  margin: 0.2rem 0 0;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #ebd5d7;
+}
+
+.gameplay-dock--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.story-room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.62rem 0.8rem;
+  background-color: rgba(120, 22, 30, 0.14);
+}
+
+.story-room-collapse-btn {
+  padding: 0.24rem 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  background-color: rgba(10, 10, 14, 0.7);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.story-room-collapse-btn:hover {
+  border-color: var(--color-border-accent);
+  color: var(--color-text-primary);
+}
+
+.story-room-side-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.story-room-side-nav[hidden] {
+  display: none !important;
 }

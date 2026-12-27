@@ -4,6 +4,16 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [1.0.4] — Story-Based Exploration & Contextual Interaction (2026-12-27)
+
+- **Pembuangan Butang Umum `Teroka` (`index.html`, `js/ui/exploration-ui.js`, `css/gameplay.css`):** Mengeluarkan butang `Teroka` dari bar bawah gameplay (kini 3 butang kemas: `Beg`, `Jurnal`, `Kemajuan`) dan butang `Teroka Asrama` dari panel tamat chapter sambil mengekalkan serta menggunakan semula sepenuhnya `ExplorationEngine`, `LocationFoundation`, `InteractionEngine`, dan skrin `Kemajuan Penerokaan`.
+- **Penerokaan Kontekstual Berasaskan Cerita (`js/data/story/chapter-01..07.json`, `js/engine/dialogue-engine.js`, `js/ui/exploration-ui.js`):** Menambah `explorationContext` pada kesemua 12 adegan merentasi 7 chapter supaya pilihan interaksi hanya muncul pada detik cerita yang sesuai (mengikut bilik, situasi, dan kehadiran watak seperti mengecualikan `dorm_farid` pada `ch01_refused_night` & `ch04_isolated_night`), termasuk lawatan bilik bersebelahan kontekstual (`Tandas Asrama` pada Chapter 02–03 dan `Bilik Lama Terkunci` pada Chapter 06) dengan butang keluar kembali ke bilik cerita utama.
+- **Sekatan Lokasi Belum Dilawati (`js/engine/interaction-engine.js`):** Menambah pengesahan `visitedLocations` supaya pemain tidak boleh berinteraksi dengan objek di lokasi yang belum pernah dimasuki.
+- **Sistem Kejadian Paranormal Rawak Terkawal (`js/data/random-encounters.json`, `js/systems/inspection-rng.js`, `js/core/state-manager.js`):** Menaik taraf sistem RNG kepada seni bina berasaskan data penuh dengan 15 kejadian terkawal yang menyokong `eligibleLocations`, `eligibleChapters`, `eligibleInteractions`, `eligibleObjects`, `requiredFlags`, `excludedFlags`, `minFear`, `chance`, `normalOutcomeChance` (`0.35` supaya tidak setiap interaksi mencetuskan kejadian paranormal), `repeatable`/`cooldownMs`, `consequences`, `narrativeResponse`, dan `dialogueResponse`, serta disimpan dalam `StateManager.horror.randomEncounters` merentas **Save & Load**.
+- **Pengesahan v1.0.4:** `38/38` ujian Chrome Headless lulus (`0` ralat, `0px` *overflow* mudah alih & desktop, pengesahan penuh Save/Load & 7 chapter, `BM_AUDIT_CLEAN`), beserta penambahbaikan *cache-busting* `?v=1.0.4` dan pengemaskinian `README.md`, `docs/MASTER-GDD.md`, serta `docs/CHANGELOG.md`.
+
+---
+
 ## [1.0.3] — Audit Langsung, Anti-Cache GitHub Pages & Kemasan UI (2026-12-27)
 
 - **Perlindungan Cache-Busting (`?v=1.0.3`):** Menambah parameter versi pada pautan CSS dan import modul JS utama (`index.html`, `js/main.js`) supaya pelayar tidak memuatkan JS lama daripada cache 10 minit GitHub Pages (menyelesaikan punca Skrin Selamat Datang terkelip lalu melompat ke Menu Utama selepas penerbitan baharu).

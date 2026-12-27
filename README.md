@@ -7,7 +7,7 @@
 - **Tajuk Rasmi:** BLOK C
 - **Pembangun:** Starless Studio
 - **Pencipta:** Contz
-- **Versi:** `v1.0.0` (Keluaran Rasmi Pertama)
+- **Versi:** `v1.0.4` (Story-Based Exploration & Controlled Random Encounters)
 - **Genre:** Malaysian Supernatural Horror / Story-Driven Horror Exploration
 - **Platform:** Pelayar Web — Desktop & Mudah Alih (susun atur *portrait text-adventure*)
 - **Teknologi:** HTML5, CSS3, Vanilla JavaScript (ES Modules), JSON, LocalStorage *(100% teknologi percuma, tanpa pelayan belakang atau API berbayar)*
@@ -25,11 +25,12 @@ Sama ada kau memilih untuk membantu Farid menyiasat, berwaspada dari jauh, atau 
 
 ---
 
-## Ciri-Ciri Utama (v1.0.0)
+## Ciri-Ciri Utama (v1.0.4)
 
 - **7 Chapter Cerita Penuh:** Dari *Chapter 01: The Disturbance* hingga kemuncak *Chapter 07: BLOK C*, lengkap dengan adegan alternatif yang berubah mengikut pilihan terdahulu.
 - **Prinsip Kebebasan Pemain (*Player Freedom*):** Protagonis tidak dipaksa menjadi hero. Kau bebas membantu, menolak bantuan, mengabaikan gangguan, menipu, menyembunyikan bukti, melangkau objektif pilihan, atau meneroka segala rahsia — setiap keputusan membawa akibat munasabah tanpa *Game Over* rawak.
-- **Penerokaan 7 Lokasi Asrama Malaysia:** Dormitori, Koridor Asrama, Tandas Asrama, Pejabat Warden, Bilik Stor Lama, Bumbung Asrama, dan kawasan tersembunyi dengan interaksi 8 jenis tindakan (*Periksa, Baca, Ambil, Guna, Buka, Buka Kunci, Siasat, Bercakap*).
+- **Penerokaan Berasaskan Cerita & Interaksi Kontekstual:** Tiada menu penerokaan bebas yang terasing — pilihan memeriksa objek, menyiasat petunjuk, membaca dokumen, atau melangkah ke bilik bersebelahan hanya muncul secara semula jadi apabila situasi cerita dan lokasi semasa membenarkannya merentasi 7 lokasi asrama Malaysia (19 objek interaktif, 8 jenis tindakan).
+- **Kejadian Paranormal Rawak Terkawal:** Setiap interaksi yang layak boleh menghasilkan keadaan biasa atau mencetuskan kejadian rawak terkawal (bunyi ganjil, reaksi watak, salah sangka asrama, gangguan paranormal, atau kehadiran entiti) yang mematuhi lokasi, chapter, *Story Flags*, tahap ketakutan, dan peraturan ulangan — serta disimpan merentas *Save & Load*.
 - **Inventori & Jurnal Penyiasatan:** 6 item kontekstual dan 10 bahan bukti merentasi 5 kategori (Dokumen, Gambar, Rakaman Audio, Barang Peribadi, Bukti Paranormal) serta nota penyiasatan yang hanya merekodkan penemuan sebenar.
 - **Sistem Status, Ketakutan & Peristiwa Paranormal:** Pemantauan Keadaan, Ketakutan (*Tenang, Gelisah, Gementar, Cemas*), dan Fokus, serta peristiwa paranormal interaktif yang boleh disiasat atau diabaikan.
 - **Pelbagai Pengakhiran & Koleksi Pengakhiran:** 4 Pengakhiran Utama (*Together Again*, *The Forgotten*, *The Truth*, *Last Night*) serta pengakhiran tersembunyi bagi penyiasat yang benar-benar teliti — semuanya direkodkan dalam *Koleksi Pengakhiran*.
@@ -40,9 +41,9 @@ Sama ada kau memilih untuk membantu Farid menyiasat, berwaspada dari jauh, atau 
 
 ## Gambaran Keseluruhan Permainan
 
-1. **Mulakan Sesi:** Pilih **Permainan Baharu** dan masukkan nama watak pilihan kau.
-2. **Buat Keputusan Bebas:** Baca dialog dan pilih respons protagonis menggunakan tetikus, skrin sentuh, atau papan kekunci (`Anak Panah`, kekunci nombor `1–9`, `Enter`).
-3. **Teroka Kawasan Asrama:** Gunakan bar bawah (**Teroka**, **Beg**, **Jurnal**, **Kemajuan**) untuk berpindah lokasi, memeriksa objek, menggunakan item, dan meneliti dokumen lama.
+1. **Mulakan Sesi:** Klik **Masuk ke BLOK C** pada Skrin Selamat Datang, pilih **Permainan Baharu** dan masukkan nama watak pilihan kau.
+2. **Buat Keputusan Bebas:** Baca naratif serta dialog dan pilih respons protagonis menggunakan tetikus, skrin sentuh, atau papan kekunci (`Anak Panah`, kekunci nombor `1–9`, `Enter`).
+3. **Periksa Persekitaran Dalam Cerita:** Apabila protagonis memasuki sesuatu ruang dan situasi cerita membenarkannya, panel interaksi kontekstual muncul terus di dalam cerita — periksa objek yang kau mahu, hadapi kejadian rawak terkawal, atau abaikan dan teruskan cerita. Gunakan bar bawah (**Beg**, **Jurnal**, **Kemajuan**) untuk menyemak item, bukti, dan kemajuan.
 4. **Urus Ketakutan & Simpanan:** Gunakan butang **Tarik Nafas** apabila tahap ketakutan meningkat, dan klik **Simpan** pada bar atas untuk menyimpan kemajuan ke mana-mana slot manual pada bila-bila masa.
 
 ---
@@ -75,7 +76,7 @@ Projek ini diterbitkan secara statik melalui **GitHub Pages** menggunakan aliran
 
 ---
 
-## Struktur Projek (v1.0.0)
+## Struktur Projek (v1.0.4)
 
 ```text
 blok-c/
@@ -102,9 +103,9 @@ blok-c/
 │   ├── main.js
 │   ├── core/ (config, event-bus, error-handler, module-registry, state-manager, settings-manager, save-inspector)
 │   ├── engine/ (game-engine, location-foundation, story-foundation, condition-evaluator, dialogue-engine, story-engine, exploration-engine, interaction-engine)
-│   ├── systems/ (story-flags, relationship, player-freedom, consequence-system, inventory, evidence, player-status, fear-system, horror-atmosphere, event-system, save-system, ending-system)
+│   ├── systems/ (story-flags, relationship, player-freedom, consequence-system, inventory, evidence, player-status, fear-system, horror-atmosphere, inspection-rng, event-system, save-system, ending-system)
 │   ├── ui/ (navigation-controller, menu-ui, settings-ui, dialogue-ui, exploration-ui, inventory-ui, journal-ui, horror-ui, save-ui, ending-ui)
-│   └── data/ (chapters, characters, clues, dialogues, endings, events, items, locations, test-dialogues, story/chapter-01..07.json)
+│   └── data/ (chapters, characters, clues, dialogues, endings, events, random-encounters, items, locations, test-dialogues, story/chapter-01..07.json)
 └── docs/
     ├── MASTER-GDD.md
     ├── DEVELOPMENT-ROADMAP.md
@@ -137,6 +138,6 @@ blok-c/
 
 ## Maklumat Versi
 
-- **Versi Semasa:** `v1.0.0` (Final Release)
+- **Versi Semasa:** `v1.0.4` (Story-Based Exploration & Controlled Random Encounters)
 - **Tarikh Penerbitan:** 27 Disember 2026
 - **Status:** Stabil & Sedia Dimainkan

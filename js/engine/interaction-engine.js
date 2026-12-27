@@ -130,6 +130,17 @@ export class InteractionEngine {
     }
 
     const state = this._stateManager.getState();
+    const visitedLocations = Array.isArray(state.exploration?.visitedLocations)
+      ? state.exploration.visitedLocations
+      : [];
+    if (!visitedLocations.includes(currentLocId)) {
+      return {
+        ok: false,
+        reason: "location_not_visited",
+        message: "Kau belum memasuki kawasan ini untuk memeriksa objeknya."
+      };
+    }
+
     const currentState = state.exploration?.objectStates?.[obj.id] || obj.initialState || "normal";
     const context = {
       state,

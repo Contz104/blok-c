@@ -449,6 +449,7 @@ export class DialogueEngine {
       textEffect: source.textEffect || null,
       text: interpolateText(source.text, state),
       choices: eligibleChoices,
+      explorationContext: source.explorationContext || null,
       appliedFeedback: [],
       _variant: chosenVariant
     };

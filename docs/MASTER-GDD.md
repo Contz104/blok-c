@@ -1209,3 +1209,24 @@ Bagi mengekalkan konsistensi penuh antara konsep asal Master GDD dan keperluan P
 - **Konfigurasi Produksi:** `js/core/config.js` ditetapkan kepada `version: "1.0.0"`, `projectStatus: "Release v1.0.0"`, `mode: "production"`, `currentPhase: 10`, `debugLogging: false`, dan `exposeDebugInterface: false`.
 - **Pembaikan & Pengoptimuman Utama:** Pembersihan *jumpscare overlay* & *cooldown* semasa `Permainan Baharu`/tukar skrin, pengawal `released` anti-ganda SFX & pelepasan memori media audio, pemeliharaan muzik `climax` Chapter 07 selepas keluar dari menu, pembuangan kod legasi tidak digunakan dalam `menu-ui.js`, pemampatan `main_menu.jpg` (`699.9 KB` → `132.1 KB`), serta sandaran SVG `#jumpscare-image`.
 - **Pengesahan Kualiti (QA):** `93/93` ujian fungsi/cerita/kebebasan pemain/5 pengakhiran/simpanan/muat semula + `4/4` ujian buka semula pelayar dalam Chrome Headless (`0` ralat), `24/24` semakan 4 saiz skrin (`0px` *overflow*), `20/20` imej foto-realistik sah, ujian Microsoft Edge Headless, audit laluan relatif (`0` 404 / `0` ketidakpadanan huruf besar/kecil), dan audit Bahasa Melayu (`BM_AUDIT_CLEAN`).
+
+---
+
+# 23. KEMAS KINI v1.0.4 — PENEROKAAN BERASASKAN CERITA & KEJADIAN RAWAK TERKAWAL
+
+## 23.1 Penerokaan Berasaskan Cerita (Story-Based Contextual Exploration)
+
+Bermula **v1.0.4**, butang umum **`Teroka`** pada bar bawah gameplay dan butang **`Teroka Asrama`** pada panel tamat chapter dikeluarkan supaya permainan mengalir sebagai satu pengalaman cerita seram yang berterusan dan bukannya menu pemeriksaan bebas:
+
+- **Enjin Sedia Ada Digunakan Semula:** `ExplorationEngine`, `LocationFoundation`, `InteractionEngine`, `locations.json`, dan paparan `Kemajuan Penerokaan` dikekalkan dan digunakan semula sepenuhnya.
+- **Interaksi Kontekstual (`explorationContext`):** Kesemua 12 adegan dalam 7 chapter (`js/data/story/chapter-01.json` hingga `chapter-07.json`) menentukan detik tepat bila interaksi persekitaran muncul (`locationId`, `title`, `prompt`, `allowedObjects`, dan `allowSideLocations` seperti `bathroom` dalam Chapter 02–03 serta `locked_room` dalam Chapter 06).
+- **Konsistensi Situasi & Kehadiran Watak:** Apabila baris dialog tidak mempunyai `explorationContext`, panel pemeriksaan disembunyikan secara automatik. Objek watak seperti `dorm_farid` hanya dipaparkan apabila Farid benar-benar hadir dan sudi berbual (dikecualikan pada `ch01_refused_night` dan `ch04_isolated_night`).
+- **Sekatan Lokasi Belum Dilawati:** `InteractionEngine.interact()` menyekat sebarang percubaan memeriksa objek bagi lokasi yang belum pernah dimasuki pemain (`visitedLocations`), dan pemain kekal bebas mengabaikan mana-mana interaksi pilihan tanpa menyekat kemajuan cerita.
+
+## 23.2 Sistem Kejadian Paranormal Rawak Terkawal (`InspectionRngSystem`)
+
+Dilaksanakan secara berasaskan data melalui `js/data/random-encounters.json` (15 kejadian rasmi) dan `js/systems/inspection-rng.js`:
+
+- **Struktur Data Lengkap:** Setiap kejadian menyokong `id`, `name`, `badgeLabel`, `tier`, `eligibleLocations`, `eligibleChapters`, `eligibleInteractions`, `eligibleObjects` (pilihan), `requiredFlags`, `excludedFlags`, `minFear`, `chance`, `repeatable`, `cooldownMs`, `consequences` (`fearDelta`, `focusDelta`, `visualEffect`, `audioCue`, `isJumpscare`, `addJournalNote`, `setFlags`), `narrativeResponse`, dan `dialogueResponse`.
+- **Keseimbangan & Tidak Keterlaluan:** `normalOutcomeChance` (`0.35`) memastikan sebahagian interaksi kekal biasa tanpa gangguan paranormal. Kejadian bukan berulang (`repeatable: false`) tidak diulang dan sejarahnya disimpan dalam `StateManager.horror.randomEncounters` agar kekal merentas **Save & Load**.
+- **Pengesahan v1.0.4:** `38/38` ujian Chrome Headless lulus (`0` ralat konsol/halaman, `0px` *overflow* mudah alih & desktop, pengesahan 7 chapter, kebebasan pemain, Save/Load, dan `BM_AUDIT_CLEAN`).

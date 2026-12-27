@@ -1,405 +1,513 @@
 {
-  "schemaVersion": 2,
-  "project": "BLOK C",
-  "chapterId": "chapter_07",
-  "description": "CHAPTER 07 — BLOK C. Kemuncak cerita utama di Bumbung Asrama, pertemuan terakhir dengan roh Hafizuddin, nasib Farid berdasarkan kepercayaan & keselamatan, serta keputusan akhir penentu Ending (Phase 08).",
-  "scenes": [
-    {
-      "id": "ch07_blok_c_rooftop",
-      "chapterId": "chapter_07",
-      "locationId": "rooftop",
-      "title": "BLOK C — Malam Terakhir di Bumbung",
-      "once": true,
-      "lines": [
-        {
-          "id": "c7_n1",
-          "type": "narrative",
-          "text": "Angin malam bertiup kencang di Bumbung Asrama BLOK C. Langit di atas gelap pekat tanpa bintang, dan lampu kawasan sekolah di bawah kelihatan jauh serta sunyi."
-        },
-        {
-          "id": "c7_farid_state",
-          "variants": [
-            {
-              "conditions": {
-                "friendTrust": { "min": 65 },
-                "friendSafety": { "min": 70 }
-              },
-              "speaker": "friend",
-              "text": "Aku ikut kau sampai ke atas ni, {playerName}. Walau apa pun yang jadi malam ni, kita hadapi sama-sama. Aku percaya keputusan kau."
-            },
-            {
-              "conditions": {
-                "friendSafety": { "max": 69 }
-              },
-              "speaker": "friend",
-              "mood": "tense",
-              "text": "{playerName}... nafas aku sesak. Aku hampir terjatuh dekat tangga tadi sebab bayang tu ikut dari belakang. Tolonglah, kita jangan lama sangat dekat atas ni!"
-            },
-            {
-              "speaker": "friend",
-              "text": "Aku tahu hubungan kita ada turun naik sejak gangguan ni mula, {playerName}. Tapi kita berdua terperangkap dalam hal yang sama sekarang."
-            }
-          ]
-        },
-        {
-          "id": "c7_entity_appears",
-          "type": "narrative",
-          "effects": {
-            "setFlags": { "confrontedEntity": true },
-            "fearDelta": 14,
-            "fearReason": "Kemunculan penuh roh Hafizuddin di Bumbung Asrama.",
-            "visualEffect": "distortion",
-            "audioCue": "stinger"
-          },
-          "text": "Di sisi Tangki Air Utama—tempat inisial 'H.S.' terukir dalam pada besi berkarat—kabus nipis berkumpul perlahan. Susuk pelajar berbaju asrama lama itu muncul dengan jelas, berdiri diam menghadap kau tanpa sebarang langkah agresif."
-        },
-        {
-          "id": "c7_entity_dialogue",
-          "textEffect": "blood",
-          "variants": [
-            {
-              "conditions": {
-                "flags": {
-                  "discoveredEntityPast": true,
-                  "completedMainInvestigation": true
-                }
-              },
-              "speaker": "entity",
-              "text": "\"Kau tahu nama aku... Hafizuddin. Dan kau tahu aku tak pernah lari dari sini. Tujuh belas tahun pintu tu ditutup rapat. Sekarang semua bukti ada dekat tangan kau, {playerName}... apa yang kau pilih?\""
-            },
-            {
-              "conditions": { "flags": { "discoveredStudentIdentity": true } },
-              "speaker": "entity",
-              "text": "\"Kau dah baca nama aku dalam rekod tu, kan? Mereka tulis aku melarikan diri supaya semua orang lupa. Tapi aku masih di sini—menunggu seseorang yang sanggup dengar.\""
-            },
-            {
-              "speaker": "entity",
-              "text": "\"Kenapa semua orang selalu tutup pintu dan berpaling? Kau pun cuma nak tinggalkan tempat ni macam orang lain ke, {playerName}?\""
-            }
-          ]
-        },
-        {
-          "id": "c7_final_choice",
-          "speaker": "protagonist",
-          "text": "Angin di bumbung berhenti seketika, meninggalkan kesunyian mutlak. Di sebelah kiri, Farid memandang kau penuh harap; di hadapan, roh bekas pelajar BLOK C menunggu jawapan terakhir kau.",
-          "choices": [
-            {
-              "id": "c7_help_entity_truth",
-              "decisionId": "ch07_final_help_and_reveal",
-              "conditions": {
-                "anyOf": [
-                  { "flags": { "discoveredEntityPast": true } },
-                  { "flags": { "discoveredStudentIdentity": true } }
-                ]
-              },
-              "text": "\"Hafizuddin, aku dengar kisah kau. Aku janji akan bawa bukti ni keluar supaya keluarga kau tahu kau tak pernah lari—berehatlah dengan tenang.\"",
-              "hint": "Bantu roh Hafizuddin mencari ketenangan dan dedahkan kebenaran 2009",
-              "effects": {
-                "setFlags": {
-                  "choseHelpEntity": true,
-                  "choseRevealTruth": true,
-                  "completedMainInvestigation": true
-                },
-                "trustDelta": 10,
-                "safetyDelta": 10,
-                "fearDelta": -15,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_help_and_reveal",
-                    "category": "ending",
-                    "summary": "Memilih membantu roh Hafizuddin mendapatkan ketenangan dan mendedahkan kebenaran 2009."
-                  },
-                  "unlockBranch": "ending_path_truth_peace",
-                  "traitDelta": { "empathy": 20, "boldness": 10 },
-                  "endingWeight": { "the_truth": 25, "together_again": 12 },
-                  "endingHint": "final_choice_help_entity_and_reveal"
-                }
-              },
-              "nextLineId": "c7_res_help_entity"
-            },
-            {
-              "id": "c7_protect_farid_first",
-              "decisionId": "ch07_final_protect_farid",
-              "text": "\"Maaf, aku tak boleh gadaikan keselamatan kawan aku. Farid, pegang tangan aku—kita turun dari bumbung dan keluar dari BLOK C sekarang!\"",
-              "hint": "Utamakan keselamatan Farid di atas segalanya",
-              "effects": {
-                "setFlags": {
-                  "choseProtectFriend": true,
-                  "stayedWithFriend": true
-                },
-                "trustDelta": 15,
-                "safetyDelta": 15,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_protect_farid",
-                    "category": "ending",
-                    "summary": "Mengutamakan keselamatan Farid dan menariknya keluar dari bahaya BLOK C."
-                  },
-                  "unlockBranch": "ending_path_protect_friend",
-                  "traitDelta": { "empathy": 15, "caution": 10 },
-                  "endingWeight": { "together_again": 25 },
-                  "endingHint": "final_choice_protect_farid"
-                }
-              },
-              "nextLineId": "c7_res_protect_farid"
-            },
-            {
-              "id": "c7_reveal_truth_solo",
-              "decisionId": "ch07_final_expose_truth",
-              "text": "\"Esok pagi aku serahkan semua rekod 2009 ni kepada pihak luar. Apa yang berlaku dekat stor bawah tu tak boleh disembunyikan lagi.\"",
-              "hint": "Tumpukan pada pendedahan kebenaran tanpa berjanji secara emosi",
-              "effects": {
-                "setFlags": {
-                  "choseRevealTruth": true
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_expose_truth",
-                    "category": "ending",
-                    "summary": "Bertekad mendedahkan bukti 2009 kepada pihak luar."
-                  },
-                  "unlockBranch": "ending_path_expose_truth",
-                  "traitDelta": { "boldness": 15 },
-                  "endingWeight": { "the_truth": 20, "last_night": 10 },
-                  "endingHint": "final_choice_expose_truth"
-                }
-              },
-              "nextLineId": "c7_res_reveal"
-            },
-            {
-              "id": "c7_hide_truth_close_door",
-              "decisionId": "ch07_final_hide_truth",
-              "text": "\"Perkara 2009 ni dah terlalu lama. Membongkarnya cuma akan merosakkan lebih ramai orang—aku akan tutup dan rahsiakan semua ini.\"",
-              "hint": "Biarkan rahsia BLOK C kekal terkubur demi menamatkan kemelut segera",
-              "effects": {
-                "setFlags": {
-                  "choseHideTruth": true,
-                  "withheldEvidence": true
-                },
-                "trustDelta": -10,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_hide_truth",
-                    "category": "ending",
-                    "summary": "Memilih merahsiakan kebenaran 2009 dan menutup kembali sejarah BLOK C."
-                  },
-                  "unlockBranch": "ending_path_hide_truth",
-                  "traitDelta": { "caution": 15, "selfInterest": 10 },
-                  "endingWeight": { "last_night": 20, "the_forgotten": 10 },
-                  "endingHint": "final_choice_hide_truth"
-                }
-              },
-              "nextLineId": "c7_res_hide"
-            },
-            {
-              "id": "c7_escape_alone",
-              "decisionId": "ch07_final_escape_alone",
-              "text": "\"Aku dah tak nak masuk campur lagi. Ini bukan urusan aku—aku pergi dari sini sekarang.\"",
-              "hint": "Utamakan keselamatan diri sendiri dan tinggalkan kemelut BLOK C",
-              "effects": {
-                "setFlags": {
-                  "choseEscapeAlone": true,
-                  "abandonedFriend": true,
-                  "avoidedInvestigation": true
-                },
-                "trustDelta": -25,
-                "safetyDelta": -20,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_escape_alone",
-                    "category": "ending",
-                    "summary": "Memilih menyelamatkan diri sendiri dan meninggalkan BLOK C serta Farid."
-                  },
-                  "setRoute": "self_preservation",
-                  "unlockBranch": "ending_path_escape_alone",
-                  "traitDelta": { "selfInterest": 25 },
-                  "endingWeight": { "the_forgotten": 28 },
-                  "endingHint": "final_choice_escape_alone"
-                }
-              },
-              "nextLineId": "c7_res_escape"
-            }
-          ]
-        },
-        {
-          "id": "c7_res_help_entity",
-          "type": "narrative",
-          "effects": { "visualEffect": "fade_dim" },
-          "text": "Susuk Hafizuddin menunduk perlahan, seolah-olah beban bertahun-tahun baru sahaja terangkat dari bahunya. Buat pertama kali sejak malam pertama, udara di BLOK C terasa hangat dan tenang sebelum kelibat itu pudar ditelan angin subuh.",
-          "nextLineId": "c7_climax_end"
-        },
-        {
-          "id": "c7_res_protect_farid",
-          "type": "narrative",
-          "text": "Kau menarik bahu Farid menjauh dari tangki air dan membawanya segera ke arah pintu tangga. Di belakang, susuk itu tidak mengejar—ia hanya berdiri memerhati langkah kamu berdua meninggalkan bumbung dalam sunyi.",
-          "nextLineId": "c7_climax_end"
-        },
-        {
-          "id": "c7_res_reveal",
-          "type": "narrative",
-          "text": "Kelibat di sisi tangki air memandang kau lama, sebelum perlahan-lahan mengangguk dan lenyap sebaik azan subuh sayup-sayup kedengaran dari surau berhampiran. Kebenaran 2009 kini tidak lagi terkurung di tingkat bawah.",
-          "nextLineId": "c7_climax_end"
-        },
-        {
-          "id": "c7_res_hide",
-          "type": "narrative",
-          "effects": { "visualEffect": "vignette_pulse" },
-          "text": "Lampu kecil di tepi pintu bumbung padam serta-merta. Kelibat itu lenyap tanpa sepatah kata, meninggalkan rasa dingin yang berat—seolah-olah pintu lama BLOK C kembali tertutup rapat bersama rahsianya.",
-          "nextLineId": "c7_climax_end"
-        },
-        {
-          "id": "c7_res_escape",
-          "type": "narrative",
-          "effects": { "visualEffect": "vignette_pulse" },
-          "text": "Kau berpaling dan menolak pintu tangga bumbung tanpa menoleh ke belakang lagi. Di belakang kau, suara Farid memanggil nama kau hilang ditelan deruan angin malam BLOK C.",
-          "nextLineId": "c7_climax_end"
-        },
-        {
-          "id": "c7_climax_end",
-          "type": "narrative",
-          "text": "Langit di ufuk timur mula berubah kelabu gelap menandakan fajar hampir tiba. Segala keputusan, bukti, kepercayaan dan pengorbanan kau sepanjang tujuh chapter di BLOK C kini telah dimuktamadkan."
-        }
-      ],
-      "onComplete": {
-        "completesChapter": true
-      }
-    },
-    {
-      "id": "ch07_blok_c_alone",
-      "chapterId": "chapter_07",
-      "locationId": "rooftop",
-      "title": "BLOK C — Sendirian di Bumbung (Laluan Alternatif)",
-      "once": true,
-      "lines": [
-        {
-          "id": "c7a_n1",
-          "type": "narrative",
-          "text": "Kau melangkah keluar ke Bumbung Asrama seorang diri. Angin malam menghempas kuat, dan di belakang kau tiada lagi suara Farid—sejak hubungan kamu renggang dan masing-masing memilih haluan sendiri, kau tidak pasti di mana keadaannya malam ini."
-        },
-        {
-          "id": "c7a_n2",
-          "type": "narrative",
-          "effects": {
-            "setFlags": { "confrontedEntity": true },
-            "fearDelta": 16,
-            "fearReason": "Bersemuka bersendirian dengan roh BLOK C di bumbung.",
-            "visualEffect": "distortion",
-            "audioCue": "stinger"
-          },
-          "text": "Berhampiran Tangki Air Utama, kelibat pelajar berbaju asrama lama itu sudah menunggu. Bayangnya panjang menyentuh lantai simen yang basah oleh embun malam."
-        },
-        {
-          "id": "c7a_entity",
-          "textEffect": "blood_drip",
-          "variants": [
-            {
-              "conditions": { "flags": { "discoveredEntityPast": true } },
-              "speaker": "entity",
-              "text": "\"Kau datang seorang diri, {playerName}. Kau tinggalkan kawan kau di bawah... sama macam orang dulu tinggalkan aku dalam gelap. Tapi kau sudah tahu kisah aku. Apa pilihan terakhir kau sekarang?\""
-            },
-            {
-              "speaker": "entity",
-              "text": "\"Kau masih enggan tahu siapa aku, {playerName}... dan kau tinggalkan kawan kau sendiri. Pintu BLOK C takkan lepaskan sesiapa begitu saja tanpa satu keputusan.\""
-            }
-          ]
-        },
-        {
-          "id": "c7a_final_choice",
-          "speaker": "protagonist",
-          "text": "Tiada sesiapa lain di bumbung ini selain kau dan kenangan yang enggan pergi dari tahun 2009.",
-          "choices": [
-            {
-              "id": "c7a_help_entity",
-              "decisionId": "ch07_final_help_and_reveal",
-              "conditions": {
-                "anyOf": [
-                  { "flags": { "discoveredEntityPast": true } },
-                  { "flags": { "discoveredStudentIdentity": true } }
-                ]
-              },
-              "text": "\"Aku memang gagal jaga kawan aku sebelum ni, tapi aku takkan biarkan kisah kau terus terkubur. Aku akan dedahkan kebenaran 2009.\"",
-              "hint": "Tebus kesilapan dengan membongkar kebenaran Hafizuddin",
-              "effects": {
-                "setFlags": {
-                  "choseHelpEntity": true,
-                  "choseRevealTruth": true
-                },
-                "fearDelta": -10,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_help_and_reveal",
-                    "category": "ending",
-                    "summary": "Memilih mendedahkan kebenaran Hafizuddin walaupun tiba di kemuncak bersendirian."
-                  },
-                  "unlockBranch": "ending_path_solo_truth",
-                  "traitDelta": { "empathy": 12, "boldness": 12 },
-                  "endingWeight": { "the_truth": 20, "last_night": 12 },
-                  "endingHint": "final_choice_solo_truth"
-                }
-              },
-              "nextLineId": "c7a_end"
-            },
-            {
-              "id": "c7a_hide_truth",
-              "decisionId": "ch07_final_hide_truth",
-              "text": "\"Semua ni akan berakhir malam ni. Aku takkan buka mulut pada sesiapa pasal apa yang ada di tingkat bawah.\"",
-              "hint": "Tutup rahsia BLOK C buat selama-lamanya",
-              "effects": {
-                "setFlags": {
-                  "choseHideTruth": true,
-                  "withheldEvidence": true
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_hide_truth",
-                    "category": "ending",
-                    "summary": "Memilih merahsiakan segalanya secara bersendirian."
-                  },
-                  "unlockBranch": "ending_path_hide_truth",
-                  "traitDelta": { "caution": 12, "selfInterest": 12 },
-                  "endingWeight": { "last_night": 18, "the_forgotten": 14 },
-                  "endingHint": "final_choice_hide_truth"
-                }
-              },
-              "nextLineId": "c7a_end"
-            },
-            {
-              "id": "c7a_escape_alone",
-              "decisionId": "ch07_final_escape_alone",
-              "text": "\"Aku tak berhutang apa-apa dengan tempat ni. Aku turun sekarang dan tinggalkan BLOK C.\"",
-              "hint": "Tinggalkan bumbung dan selamatkan diri sendiri",
-              "effects": {
-                "setFlags": {
-                  "choseEscapeAlone": true,
-                  "avoidedInvestigation": true
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch07_final_escape_alone",
-                    "category": "ending",
-                    "summary": "Memilih melarikan diri sendirian tanpa menyelesaikan misteri BLOK C."
-                  },
-                  "setRoute": "self_preservation",
-                  "unlockBranch": "ending_path_escape_alone",
-                  "traitDelta": { "selfInterest": 24 },
-                  "endingWeight": { "the_forgotten": 28 },
-                  "endingHint": "final_choice_escape_alone"
-                }
-              },
-              "nextLineId": "c7a_end"
-            }
-          ]
-        },
-        {
-          "id": "c7a_end",
-          "type": "narrative",
-          "effects": { "visualEffect": "fade_dim" },
-          "text": "Angin pagi yang dingin menyapu seluruh bumbung BLOK C sebaik kelibat itu menghilang perlahan. Malam yang panjang berakhir—dan segala pilihan kau sepanjang tujuh chapter kini sedia menentukan pengakhiran sebenar kau."
-        }
-      ],
-      "onComplete": {
-        "completesChapter": true
-      }
-    }
-  ]
+    "schemaVersion":  2,
+    "project":  "BLOK C",
+    "chapterId":  "chapter_07",
+    "description":  "CHAPTER 07 — BLOK C. Kemuncak cerita utama di Bumbung Asrama, pertemuan terakhir dengan roh Hafizuddin, nasib Farid berdasarkan kepercayaan \u0026 keselamatan, serta keputusan akhir penentu Ending (Phase 08).",
+    "scenes":  [
+                   {
+                       "id":  "ch07_blok_c_rooftop",
+                       "chapterId":  "chapter_07",
+                       "locationId":  "rooftop",
+                       "title":  "BLOK C — Malam Terakhir di Bumbung",
+                       "once":  true,
+                       "lines":  [
+                                     {
+                                         "id":  "c7_n1",
+                                         "type":  "narrative",
+                                         "text":  "Angin malam bertiup kencang di Bumbung Asrama BLOK C. Langit di atas gelap pekat tanpa bintang, dan lampu kawasan sekolah di bawah kelihatan jauh serta sunyi.",
+                                         "explorationContext":  {
+                                                                    "title":  "Bumbung Asrama — Periksa Sekeliling",
+                                                                    "allowedObjects":  [
+                                                                                           "rooftop_water_tank",
+                                                                                           "rooftop_railing"
+                                                                                       ],
+                                                                    "prompt":  "Sebelum bersemuka di bawah cahaya bulan, kau boleh periksa tangki air lama atau pagar bumbung, atau teruskan.",
+                                                                    "allowSideLocations":  [
+
+                                                                                           ],
+                                                                    "locationId":  "rooftop"
+                                                                }
+                                     },
+                                     {
+                                         "id":  "c7_farid_state",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "friendTrust":  {
+                                                                                                     "min":  65
+                                                                                                 },
+                                                                                 "friendSafety":  {
+                                                                                                      "min":  70
+                                                                                                  }
+                                                                             },
+                                                              "speaker":  "friend",
+                                                              "text":  "Aku ikut kau sampai ke atas ni, {playerName}. Walau apa pun yang jadi malam ni, kita hadapi sama-sama. Aku percaya keputusan kau."
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "friendSafety":  {
+                                                                                                      "max":  69
+                                                                                                  }
+                                                                             },
+                                                              "speaker":  "friend",
+                                                              "mood":  "tense",
+                                                              "text":  "{playerName}... nafas aku sesak. Aku hampir terjatuh dekat tangga tadi sebab bayang tu ikut dari belakang. Tolonglah, kita jangan lama sangat dekat atas ni!"
+                                                          },
+                                                          {
+                                                              "speaker":  "friend",
+                                                              "text":  "Aku tahu hubungan kita ada turun naik sejak gangguan ni mula, {playerName}. Tapi kita berdua terperangkap dalam hal yang sama sekarang."
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c7_entity_appears",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "setFlags":  {
+                                                                          "confrontedEntity":  true
+                                                                      },
+                                                         "fearDelta":  14,
+                                                         "fearReason":  "Kemunculan penuh roh Hafizuddin di Bumbung Asrama.",
+                                                         "visualEffect":  "distortion",
+                                                         "audioCue":  "stinger"
+                                                     },
+                                         "text":  "Di sisi Tangki Air Utama—tempat inisial \u0027H.S.\u0027 terukir dalam pada besi berkarat—kabus nipis berkumpul perlahan. Susuk pelajar berbaju asrama lama itu muncul dengan jelas, berdiri diam menghadap kau tanpa sebarang langkah agresif."
+                                     },
+                                     {
+                                         "id":  "c7_entity_dialogue",
+                                         "textEffect":  "blood",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "flags":  {
+                                                                                               "discoveredEntityPast":  true,
+                                                                                               "completedMainInvestigation":  true
+                                                                                           }
+                                                                             },
+                                                              "speaker":  "entity",
+                                                              "text":  "\"Kau tahu nama aku... Hafizuddin. Dan kau tahu aku tak pernah lari dari sini. Tujuh belas tahun pintu tu ditutup rapat. Sekarang semua bukti ada dekat tangan kau, {playerName}... apa yang kau pilih?\""
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "flags":  {
+                                                                                               "discoveredStudentIdentity":  true
+                                                                                           }
+                                                                             },
+                                                              "speaker":  "entity",
+                                                              "text":  "\"Kau dah baca nama aku dalam rekod tu, kan? Mereka tulis aku melarikan diri supaya semua orang lupa. Tapi aku masih di sini—menunggu seseorang yang sanggup dengar.\""
+                                                          },
+                                                          {
+                                                              "speaker":  "entity",
+                                                              "text":  "\"Kenapa semua orang selalu tutup pintu dan berpaling? Kau pun cuma nak tinggalkan tempat ni macam orang lain ke, {playerName}?\""
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c7_final_choice",
+                                         "speaker":  "protagonist",
+                                         "text":  "Angin di bumbung berhenti seketika, meninggalkan kesunyian mutlak. Di sebelah kiri, Farid memandang kau penuh harap; di hadapan, roh bekas pelajar BLOK C menunggu jawapan terakhir kau.",
+                                         "choices":  [
+                                                         {
+                                                             "id":  "c7_help_entity_truth",
+                                                             "decisionId":  "ch07_final_help_and_reveal",
+                                                             "conditions":  {
+                                                                                "anyOf":  [
+                                                                                              {
+                                                                                                  "flags":  {
+                                                                                                                "discoveredEntityPast":  true
+                                                                                                            }
+                                                                                              },
+                                                                                              {
+                                                                                                  "flags":  {
+                                                                                                                "discoveredStudentIdentity":  true
+                                                                                                            }
+                                                                                              }
+                                                                                          ]
+                                                                            },
+                                                             "text":  "\"Hafizuddin, aku dengar kisah kau. Aku janji akan bawa bukti ni keluar supaya keluarga kau tahu kau tak pernah lari—berehatlah dengan tenang.\"",
+                                                             "hint":  "Bantu roh Hafizuddin mencari ketenangan dan dedahkan kebenaran 2009",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseHelpEntity":  true,
+                                                                                              "choseRevealTruth":  true,
+                                                                                              "completedMainInvestigation":  true
+                                                                                          },
+                                                                             "trustDelta":  10,
+                                                                             "safetyDelta":  10,
+                                                                             "fearDelta":  -15,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_help_and_reveal",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Memilih membantu roh Hafizuddin mendapatkan ketenangan dan mendedahkan kebenaran 2009."
+                                                                                                             },
+                                                                                             "unlockBranch":  "ending_path_truth_peace",
+                                                                                             "traitDelta":  {
+                                                                                                                "empathy":  20,
+                                                                                                                "boldness":  10
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  25,
+                                                                                                                  "together_again":  12
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_help_entity_and_reveal"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7_res_help_entity"
+                                                         },
+                                                         {
+                                                             "id":  "c7_protect_farid_first",
+                                                             "decisionId":  "ch07_final_protect_farid",
+                                                             "text":  "\"Maaf, aku tak boleh gadaikan keselamatan kawan aku. Farid, pegang tangan aku—kita turun dari bumbung dan keluar dari BLOK C sekarang!\"",
+                                                             "hint":  "Utamakan keselamatan Farid di atas segalanya",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseProtectFriend":  true,
+                                                                                              "stayedWithFriend":  true
+                                                                                          },
+                                                                             "trustDelta":  15,
+                                                                             "safetyDelta":  15,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_protect_farid",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Mengutamakan keselamatan Farid dan menariknya keluar dari bahaya BLOK C."
+                                                                                                             },
+                                                                                             "unlockBranch":  "ending_path_protect_friend",
+                                                                                             "traitDelta":  {
+                                                                                                                "empathy":  15,
+                                                                                                                "caution":  10
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "together_again":  25
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_protect_farid"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7_res_protect_farid"
+                                                         },
+                                                         {
+                                                             "id":  "c7_reveal_truth_solo",
+                                                             "decisionId":  "ch07_final_expose_truth",
+                                                             "text":  "\"Esok pagi aku serahkan semua rekod 2009 ni kepada pihak luar. Apa yang berlaku dekat stor bawah tu tak boleh disembunyikan lagi.\"",
+                                                             "hint":  "Tumpukan pada pendedahan kebenaran tanpa berjanji secara emosi",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseRevealTruth":  true
+                                                                                          },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_expose_truth",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Bertekad mendedahkan bukti 2009 kepada pihak luar."
+                                                                                                             },
+                                                                                             "unlockBranch":  "ending_path_expose_truth",
+                                                                                             "traitDelta":  {
+                                                                                                                "boldness":  15
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  20,
+                                                                                                                  "last_night":  10
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_expose_truth"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7_res_reveal"
+                                                         },
+                                                         {
+                                                             "id":  "c7_hide_truth_close_door",
+                                                             "decisionId":  "ch07_final_hide_truth",
+                                                             "text":  "\"Perkara 2009 ni dah terlalu lama. Membongkarnya cuma akan merosakkan lebih ramai orang—aku akan tutup dan rahsiakan semua ini.\"",
+                                                             "hint":  "Biarkan rahsia BLOK C kekal terkubur demi menamatkan kemelut segera",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseHideTruth":  true,
+                                                                                              "withheldEvidence":  true
+                                                                                          },
+                                                                             "trustDelta":  -10,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_hide_truth",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Memilih merahsiakan kebenaran 2009 dan menutup kembali sejarah BLOK C."
+                                                                                                             },
+                                                                                             "unlockBranch":  "ending_path_hide_truth",
+                                                                                             "traitDelta":  {
+                                                                                                                "caution":  15,
+                                                                                                                "selfInterest":  10
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "last_night":  20,
+                                                                                                                  "the_forgotten":  10
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_hide_truth"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7_res_hide"
+                                                         },
+                                                         {
+                                                             "id":  "c7_escape_alone",
+                                                             "decisionId":  "ch07_final_escape_alone",
+                                                             "text":  "\"Aku dah tak nak masuk campur lagi. Ini bukan urusan aku—aku pergi dari sini sekarang.\"",
+                                                             "hint":  "Utamakan keselamatan diri sendiri dan tinggalkan kemelut BLOK C",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseEscapeAlone":  true,
+                                                                                              "abandonedFriend":  true,
+                                                                                              "avoidedInvestigation":  true
+                                                                                          },
+                                                                             "trustDelta":  -25,
+                                                                             "safetyDelta":  -20,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_escape_alone",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Memilih menyelamatkan diri sendiri dan meninggalkan BLOK C serta Farid."
+                                                                                                             },
+                                                                                             "setRoute":  "self_preservation",
+                                                                                             "unlockBranch":  "ending_path_escape_alone",
+                                                                                             "traitDelta":  {
+                                                                                                                "selfInterest":  25
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_forgotten":  28
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_escape_alone"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7_res_escape"
+                                                         }
+                                                     ]
+                                     },
+                                     {
+                                         "id":  "c7_res_help_entity",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "visualEffect":  "fade_dim"
+                                                     },
+                                         "text":  "Susuk Hafizuddin menunduk perlahan, seolah-olah beban bertahun-tahun baru sahaja terangkat dari bahunya. Buat pertama kali sejak malam pertama, udara di BLOK C terasa hangat dan tenang sebelum kelibat itu pudar ditelan angin subuh.",
+                                         "nextLineId":  "c7_climax_end"
+                                     },
+                                     {
+                                         "id":  "c7_res_protect_farid",
+                                         "type":  "narrative",
+                                         "text":  "Kau menarik bahu Farid menjauh dari tangki air dan membawanya segera ke arah pintu tangga. Di belakang, susuk itu tidak mengejar—ia hanya berdiri memerhati langkah kamu berdua meninggalkan bumbung dalam sunyi.",
+                                         "nextLineId":  "c7_climax_end"
+                                     },
+                                     {
+                                         "id":  "c7_res_reveal",
+                                         "type":  "narrative",
+                                         "text":  "Kelibat di sisi tangki air memandang kau lama, sebelum perlahan-lahan mengangguk dan lenyap sebaik azan subuh sayup-sayup kedengaran dari surau berhampiran. Kebenaran 2009 kini tidak lagi terkurung di tingkat bawah.",
+                                         "nextLineId":  "c7_climax_end"
+                                     },
+                                     {
+                                         "id":  "c7_res_hide",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "visualEffect":  "vignette_pulse"
+                                                     },
+                                         "text":  "Lampu kecil di tepi pintu bumbung padam serta-merta. Kelibat itu lenyap tanpa sepatah kata, meninggalkan rasa dingin yang berat—seolah-olah pintu lama BLOK C kembali tertutup rapat bersama rahsianya.",
+                                         "nextLineId":  "c7_climax_end"
+                                     },
+                                     {
+                                         "id":  "c7_res_escape",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "visualEffect":  "vignette_pulse"
+                                                     },
+                                         "text":  "Kau berpaling dan menolak pintu tangga bumbung tanpa menoleh ke belakang lagi. Di belakang kau, suara Farid memanggil nama kau hilang ditelan deruan angin malam BLOK C.",
+                                         "nextLineId":  "c7_climax_end"
+                                     },
+                                     {
+                                         "id":  "c7_climax_end",
+                                         "type":  "narrative",
+                                         "text":  "Langit di ufuk timur mula berubah kelabu gelap menandakan fajar hampir tiba. Segala keputusan, bukti, kepercayaan dan pengorbanan kau sepanjang tujuh chapter di BLOK C kini telah dimuktamadkan."
+                                     }
+                                 ],
+                       "onComplete":  {
+                                          "completesChapter":  true
+                                      }
+                   },
+                   {
+                       "id":  "ch07_blok_c_alone",
+                       "chapterId":  "chapter_07",
+                       "locationId":  "rooftop",
+                       "title":  "BLOK C — Sendirian di Bumbung (Laluan Alternatif)",
+                       "once":  true,
+                       "lines":  [
+                                     {
+                                         "id":  "c7a_n1",
+                                         "type":  "narrative",
+                                         "text":  "Kau melangkah keluar ke Bumbung Asrama seorang diri. Angin malam menghempas kuat, dan di belakang kau tiada lagi suara Farid—sejak hubungan kamu renggang dan masing-masing memilih haluan sendiri, kau tidak pasti di mana keadaannya malam ini.",
+                                         "explorationContext":  {
+                                                                    "title":  "Bumbung Asrama — Sendirian",
+                                                                    "allowedObjects":  [
+                                                                                           "rooftop_water_tank",
+                                                                                           "rooftop_railing"
+                                                                                       ],
+                                                                    "prompt":  "Angin malam bertiup kencang. Kau boleh periksa tangki air dan pagar bumbung sebelum meneruskan.",
+                                                                    "allowSideLocations":  [
+
+                                                                                           ],
+                                                                    "locationId":  "rooftop"
+                                                                }
+                                     },
+                                     {
+                                         "id":  "c7a_n2",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "setFlags":  {
+                                                                          "confrontedEntity":  true
+                                                                      },
+                                                         "fearDelta":  16,
+                                                         "fearReason":  "Bersemuka bersendirian dengan roh BLOK C di bumbung.",
+                                                         "visualEffect":  "distortion",
+                                                         "audioCue":  "stinger"
+                                                     },
+                                         "text":  "Berhampiran Tangki Air Utama, kelibat pelajar berbaju asrama lama itu sudah menunggu. Bayangnya panjang menyentuh lantai simen yang basah oleh embun malam."
+                                     },
+                                     {
+                                         "id":  "c7a_entity",
+                                         "textEffect":  "blood_drip",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "flags":  {
+                                                                                               "discoveredEntityPast":  true
+                                                                                           }
+                                                                             },
+                                                              "speaker":  "entity",
+                                                              "text":  "\"Kau datang seorang diri, {playerName}. Kau tinggalkan kawan kau di bawah... sama macam orang dulu tinggalkan aku dalam gelap. Tapi kau sudah tahu kisah aku. Apa pilihan terakhir kau sekarang?\""
+                                                          },
+                                                          {
+                                                              "speaker":  "entity",
+                                                              "text":  "\"Kau masih enggan tahu siapa aku, {playerName}... dan kau tinggalkan kawan kau sendiri. Pintu BLOK C takkan lepaskan sesiapa begitu saja tanpa satu keputusan.\""
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c7a_final_choice",
+                                         "speaker":  "protagonist",
+                                         "text":  "Tiada sesiapa lain di bumbung ini selain kau dan kenangan yang enggan pergi dari tahun 2009.",
+                                         "choices":  [
+                                                         {
+                                                             "id":  "c7a_help_entity",
+                                                             "decisionId":  "ch07_final_help_and_reveal",
+                                                             "conditions":  {
+                                                                                "anyOf":  [
+                                                                                              {
+                                                                                                  "flags":  {
+                                                                                                                "discoveredEntityPast":  true
+                                                                                                            }
+                                                                                              },
+                                                                                              {
+                                                                                                  "flags":  {
+                                                                                                                "discoveredStudentIdentity":  true
+                                                                                                            }
+                                                                                              }
+                                                                                          ]
+                                                                            },
+                                                             "text":  "\"Aku memang gagal jaga kawan aku sebelum ni, tapi aku takkan biarkan kisah kau terus terkubur. Aku akan dedahkan kebenaran 2009.\"",
+                                                             "hint":  "Tebus kesilapan dengan membongkar kebenaran Hafizuddin",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseHelpEntity":  true,
+                                                                                              "choseRevealTruth":  true
+                                                                                          },
+                                                                             "fearDelta":  -10,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_help_and_reveal",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Memilih mendedahkan kebenaran Hafizuddin walaupun tiba di kemuncak bersendirian."
+                                                                                                             },
+                                                                                             "unlockBranch":  "ending_path_solo_truth",
+                                                                                             "traitDelta":  {
+                                                                                                                "empathy":  12,
+                                                                                                                "boldness":  12
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  20,
+                                                                                                                  "last_night":  12
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_solo_truth"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7a_end"
+                                                         },
+                                                         {
+                                                             "id":  "c7a_hide_truth",
+                                                             "decisionId":  "ch07_final_hide_truth",
+                                                             "text":  "\"Semua ni akan berakhir malam ni. Aku takkan buka mulut pada sesiapa pasal apa yang ada di tingkat bawah.\"",
+                                                             "hint":  "Tutup rahsia BLOK C buat selama-lamanya",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseHideTruth":  true,
+                                                                                              "withheldEvidence":  true
+                                                                                          },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_hide_truth",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Memilih merahsiakan segalanya secara bersendirian."
+                                                                                                             },
+                                                                                             "unlockBranch":  "ending_path_hide_truth",
+                                                                                             "traitDelta":  {
+                                                                                                                "caution":  12,
+                                                                                                                "selfInterest":  12
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "last_night":  18,
+                                                                                                                  "the_forgotten":  14
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_hide_truth"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7a_end"
+                                                         },
+                                                         {
+                                                             "id":  "c7a_escape_alone",
+                                                             "decisionId":  "ch07_final_escape_alone",
+                                                             "text":  "\"Aku tak berhutang apa-apa dengan tempat ni. Aku turun sekarang dan tinggalkan BLOK C.\"",
+                                                             "hint":  "Tinggalkan bumbung dan selamatkan diri sendiri",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "choseEscapeAlone":  true,
+                                                                                              "avoidedInvestigation":  true
+                                                                                          },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch07_final_escape_alone",
+                                                                                                                 "category":  "ending",
+                                                                                                                 "summary":  "Memilih melarikan diri sendirian tanpa menyelesaikan misteri BLOK C."
+                                                                                                             },
+                                                                                             "setRoute":  "self_preservation",
+                                                                                             "unlockBranch":  "ending_path_escape_alone",
+                                                                                             "traitDelta":  {
+                                                                                                                "selfInterest":  24
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_forgotten":  28
+                                                                                                              },
+                                                                                             "endingHint":  "final_choice_escape_alone"
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c7a_end"
+                                                         }
+                                                     ]
+                                     },
+                                     {
+                                         "id":  "c7a_end",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "visualEffect":  "fade_dim"
+                                                     },
+                                         "text":  "Angin pagi yang dingin menyapu seluruh bumbung BLOK C sebaik kelibat itu menghilang perlahan. Malam yang panjang berakhir—dan segala pilihan kau sepanjang tujuh chapter kini sedia menentukan pengakhiran sebenar kau."
+                                     }
+                                 ],
+                       "onComplete":  {
+                                          "completesChapter":  true
+                                      }
+                   }
+               ]
 }

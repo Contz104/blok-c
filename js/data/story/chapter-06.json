@@ -1,232 +1,296 @@
 {
-  "schemaVersion": 2,
-  "project": "BLOK C",
-  "chapterId": "chapter_06",
-  "description": "CHAPTER 06 — THE UNFINISHED PAST. Pendedahan sejarah sebenar Hafizuddin bin Salleh di Bilik Stor Lama dan Bilik Lama Terkunci, motif roh yang manusiawi, serta pilihan haluan menjelang kemuncak.",
-  "scenes": [
-    {
-      "id": "ch06_storeroom_truth",
-      "chapterId": "chapter_06",
-      "locationId": "old_storeroom",
-      "title": "Masa Lalu Yang Belum Selesai",
-      "once": true,
-      "lines": [
-        {
-          "id": "c6_n1",
-          "type": "narrative",
-          "text": "Bilik Stor Lama di tingkat bawah berbau habuk lembap dan kayu reput. Di sebalik timbunan kerusi sekolah yang patah, tersembunyi satu pintu kayu kecil menghala ke Bilik Lama Terkunci—pintu yang telah ditutup sejak Ogos 2009."
-        },
-        {
-          "id": "c6_n2",
-          "type": "narrative",
-          "effects": {
-            "setLocation": "locked_room",
-            "locationAccess": { "locked_room": true },
-            "fearDelta": 10,
-            "fearReason": "Udara dingin dan kehadiran kuat di dalam Bilik Lama Terkunci.",
-            "visualEffect": "fade_dim",
-            "audioCue": "whisper"
-          },
-          "text": "Sebaik daun pintu kayu itu ditolak terbuka, kesunyian yang ganjil menyambut langkah kau. Di tengah bilik kecil tanpa tingkap itu berdiri sebuah meja belajar lama, kesan calar kuku pada bahagian dalam pintu besi, dan debu tebal yang tidak terusik bertahun-tahun."
-        },
-        {
-          "id": "c6_truth_depth",
-          "variants": [
-            {
-              "conditions": { "evidence": ["ev_hidden_letter", "ev_cassette_voice"] },
-              "type": "narrative",
-              "text": "Surat bertarikh 13 Ogos 2009 dan suara tercungap-cungap daripada pita kaset lama kini menyusun keseluruhan kisah. Hafizuddin tidak pernah melarikan diri dari BLOK C—dia dikunci dari luar ketika cuba mengambil semula rekod yang cuba disorokkan, mengetuk pintu dalam gelap tanpa sesiapa membuka."
-            },
-            {
-              "conditions": { "evidence": ["ev_hidden_letter"] },
-              "type": "narrative",
-              "text": "Kau teringat surat yang ditemui di bawah kaca meja ini. Hafizuddin menulisnya pada 13 Ogos 2009—memohon sesiapa memberitahu keluarganya bahawa dia bukan pelajar yang lari dari asrama, tetapi dikunci di sini dari luar."
-            },
-            {
-              "conditions": { "evidence": ["ev_cassette_voice"] },
-              "type": "narrative",
-              "text": "Suara pada pita kaset lama yang kau dengar sebelum ini kini terasa begitu dekat dengan dinding bilik ini. Di ruang sempit inilah Hafizuddin mengetuk pintu besi sambil merayu orang di luar agar tidak meninggalkannya dalam gelap."
-            },
-            {
-              "type": "narrative",
-              "effects": {
-                "collectEvidence": "ev_hidden_letter"
-              },
-              "text": "Di bawah kaca meja belajar yang retak, terselit sepucuk surat kekuningan bertarikh 13 Ogos 2009. Tulisan tangan Hafizuddin jelas menyatakan dia tidak melarikan diri—ada seseorang mengunci pintu stor dari luar ketika dia cuba mendapatkan semula buku rekod yang hilang."
-            }
-          ]
-        },
-        {
-          "id": "c6_entity_voice",
-          "speaker": "entity",
-          "mood": "tense",
-          "textEffect": "blood_drip",
-          "effects": {
-            "fearDelta": 12,
-            "visualEffect": "flicker",
-            "audioCue": "distant_voice"
-          },
-          "text": "\"...mereka cakap aku lari. Mak ayah aku pun percaya aku tinggalkan mereka begitu saja... aku ketuk pintu ni sampai tak ada suara, tapi semua orang jalan lalu saja...\""
-        },
-        {
-          "id": "c6_n3",
-          "type": "narrative",
-          "text": "Tidak ada jeritan ganas atau ancaman dalam suara itu. Yang tinggal hanyalah kepedihan seorang pelajar berumur lapan belas tahun—sebaya kau sendiri—yang ditinggalkan, ditutup kisahnya, dan tidak pernah diberi keadilan agar keluarganya tahu kebenaran."
-        },
-        {
-          "id": "c6_farid_comment",
-          "variants": [
-            {
-              "conditions": {
-                "allOf": [
-                  { "flags": { "sharedTruthWithFriend": true } },
-                  { "friendTrust": { "min": 50 } }
-                ]
-              },
-              "speaker": "friend",
-              "text": "{playerName}... dia bukan mahu cederakan kita sejak awal. Dia cuma nak ada orang ingat apa yang betul-betul jadi dekat dia. Tapi kita kena putuskan sekarang—apa yang kita nak buat dengan kebenaran ni?"
-            },
-            {
-              "conditions": { "flags": { "abandonedFriend": true } },
-              "type": "narrative",
-              "text": "Kau berdiri seorang diri di dalam bilik sempit itu. Tiada Farid di sisi untuk berbincang—keputusan tentang apa yang hendak dilakukan dengan kebenaran 2009 ini terletak sepenuhnya di bahu kau."
-            },
-            {
-              "speaker": "friend",
-              "text": "Aku rasa seluruh BLOK C ni makin berat, {playerName}. Kau dah tahu punca dia masih dekat sini... sekarang terpulang pada kau macam mana kita nak hadapi malam ni."
-            }
-          ]
-        },
-        {
-          "id": "c6_choice_1",
-          "speaker": "protagonist",
-          "text": "Cahaya dari pintu stor bergetar perlahan. Seluruh sejarah lama BLOK C kini terbentang di depan mata kau.",
-          "choices": [
-            {
-              "id": "c6_empathize_resolve",
-              "decisionId": "ch06_accepted_truth_help",
-              "text": "\"Dia tak patut dilupakan macam tu saja. Kita kena cari jalan untuk tenangkan dia dan dedahkan perkara sebenar.\"",
-              "hint": "Fahami nasib Hafizuddin dan lengkapkan penyiasatan utama",
-              "effects": {
-                "setFlags": {
-                  "discoveredEntityPast": true,
-                  "discoveredStudentIdentity": true,
-                  "completedMainInvestigation": true
-                },
-                "trustDelta": 8,
-                "fearDelta": -6,
-                "addJournalNote": {
-                  "id": "note_ch06_unfinished_past",
-                  "title": "Punca Roh Terikat di BLOK C",
-                  "text": "Roh Hafizuddin masih terikat di BLOK C kerana kematiannya ditutup sebagai kes lari dari asrama. Dia hanya mahukan kebenaran diketahui agar namanya dibersihkan."
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch06_accepted_truth_help",
-                    "category": "story",
-                    "summary": "Bertekad membantu Hafizuddin dan membongkar kebenaran kes 2009."
-                  },
-                  "unlockBranch": "truth_resolution_path",
-                  "traitDelta": { "empathy": 15, "boldness": 8 },
-                  "endingWeight": { "the_truth": 16, "together_again": 8 }
-                }
-              },
-              "nextLineId": "c6_closing"
-            },
-            {
-              "id": "c6_suspect_warden_coverup",
-              "decisionId": "ch06_blamed_warden_coverup",
-              "text": "\"Cikgu Razak dan pengurusan lama sengaja tutup benda ni. Aku nak bukti penuh supaya mereka tak boleh sorok lagi.\"",
-              "hint": "Curigai peranan pihak asrama dan tuntut pertanggungjawaban",
-              "effects": {
-                "setFlags": {
-                  "discoveredEntityPast": true,
-                  "discoveredStudentIdentity": true,
-                  "completedMainInvestigation": true,
-                  "doubtedWarden": true
-                },
-                "addJournalNote": {
-                  "id": "note_ch06_coverup",
-                  "title": "Penutupan Kes 2009",
-                  "text": "Pengurusan asrama terdahulu memilih menutup bilik stor dan memalsukan naratif kehilangan Hafizuddin demi nama baik sekolah."
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch06_blamed_warden_coverup",
-                    "category": "investigation",
-                    "summary": "Menumpukan perhatian untuk membongkar penutupan kes oleh pihak asrama."
-                  },
-                  "unlockBranch": "expose_coverup_path",
-                  "traitDelta": { "boldness": 14, "skepticism": 10 },
-                  "endingWeight": { "the_truth": 18 }
-                }
-              },
-              "nextLineId": "c6_closing"
-            },
-            {
-              "id": "c6_keep_private_caution",
-              "decisionId": "ch06_kept_truth_private",
-              "text": "\"Kebenaran ni terlalu berbahaya untuk dihebohkan. Aku simpan semua bukti ni sendiri dulu.\"",
-              "hint": "Pegang rahsia ini secara peribadi tanpa menyerahkannya kepada sesiapa",
-              "effects": {
-                "setFlags": {
-                  "discoveredEntityPast": true,
-                  "withheldEvidence": true,
-                  "hidTruthFromFriend": true
-                },
-                "trustDelta": -8,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch06_kept_truth_private",
-                    "category": "story",
-                    "summary": "Memilih menyimpan kebenaran 2009 secara rahsia."
-                  },
-                  "unlockBranch": "secret_keeper_path",
-                  "traitDelta": { "caution": 12, "selfInterest": 10 },
-                  "endingWeight": { "last_night": 14 }
-                }
-              },
-              "nextLineId": "c6_closing"
-            },
-            {
-              "id": "c6_refuse_go_deeper",
-              "decisionId": "ch06_refused_deeper_involvement",
-              "text": "\"Cukup sampai sini saja. Ini bukan salah aku dan bukan tanggungjawab aku—aku cuma nak keluar dari BLOK C dengan selamat.\"",
-              "hint": "Tolak untuk terlibat lebih jauh dan fokus menyelamatkan diri",
-              "effects": {
-                "setFlags": { "avoidedInvestigation": true },
-                "trustDelta": -12,
-                "safetyDelta": -8,
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch06_refused_deeper_involvement",
-                    "category": "route",
-                    "summary": "Enggan terus terlibat dengan sejarah 2009 dan mengutamakan keselamatan diri."
-                  },
-                  "setRoute": "self_preservation",
-                  "unlockBranch": "desperate_escape_path",
-                  "traitDelta": { "selfInterest": 18 },
-                  "endingWeight": { "the_forgotten": 18 }
-                }
-              },
-              "nextLineId": "c6_closing"
-            }
-          ]
-        },
-        {
-          "id": "c6_closing",
-          "type": "narrative",
-          "effects": {
-            "locationAccess": { "rooftop": true },
-            "visualEffect": "vignette_pulse",
-            "audioCue": "wind_gust"
-          },
-          "text": "Hembusan angin malam tiba-tiba menerpa kuat dari arah tangga tingkat atas. Pintu besi menuju ke Bumbung Asrama berdentum perlahan—seakan-akan menarik semua benang cerita malam ini ke satu tempat terakhir."
-        }
-      ],
-      "onComplete": {
-        "completesChapter": true
-      }
-    }
-  ]
+    "schemaVersion":  2,
+    "project":  "BLOK C",
+    "chapterId":  "chapter_06",
+    "description":  "CHAPTER 06 — THE UNFINISHED PAST. Pendedahan sejarah sebenar Hafizuddin bin Salleh di Bilik Stor Lama dan Bilik Lama Terkunci, motif roh yang manusiawi, serta pilihan haluan menjelang kemuncak.",
+    "scenes":  [
+                   {
+                       "id":  "ch06_storeroom_truth",
+                       "chapterId":  "chapter_06",
+                       "locationId":  "old_storeroom",
+                       "title":  "Masa Lalu Yang Belum Selesai",
+                       "once":  true,
+                       "lines":  [
+                                     {
+                                         "id":  "c6_n1",
+                                         "type":  "narrative",
+                                         "text":  "Bilik Stor Lama di tingkat bawah berbau habuk lembap dan kayu reput. Di sebalik timbunan kerusi sekolah yang patah, tersembunyi satu pintu kayu kecil menghala ke Bilik Lama Terkunci—pintu yang telah ditutup sejak Ogos 2009.",
+                                         "explorationContext":  {
+                                                                    "title":  "Bilik Stor Lama — Siasat Barang 2009",
+                                                                    "allowedObjects":  [
+                                                                                           "storeroom_boxes",
+                                                                                           "storeroom_cassette",
+                                                                                           "storeroom_furniture"
+                                                                                       ],
+                                                                    "prompt":  "Kau berdiri di dalam Bilik Stor Lama yang berhabuk. Siasat kotak lama, kaset, perabot, atau bilik belakang jika terbuka—atau teruskan cerita.",
+                                                                    "allowSideLocations":  [
+                                                                                               "locked_room"
+                                                                                           ],
+                                                                    "locationId":  "old_storeroom"
+                                                                }
+                                     },
+                                     {
+                                         "id":  "c6_n2",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "setLocation":  "locked_room",
+                                                         "locationAccess":  {
+                                                                                "locked_room":  true
+                                                                            },
+                                                         "fearDelta":  10,
+                                                         "fearReason":  "Udara dingin dan kehadiran kuat di dalam Bilik Lama Terkunci.",
+                                                         "visualEffect":  "fade_dim",
+                                                         "audioCue":  "whisper"
+                                                     },
+                                         "text":  "Sebaik daun pintu kayu itu ditolak terbuka, kesunyian yang ganjil menyambut langkah kau. Di tengah bilik kecil tanpa tingkap itu berdiri sebuah meja belajar lama, kesan calar kuku pada bahagian dalam pintu besi, dan debu tebal yang tidak terusik bertahun-tahun."
+                                     },
+                                     {
+                                         "id":  "c6_truth_depth",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "evidence":  [
+                                                                                                  "ev_hidden_letter",
+                                                                                                  "ev_cassette_voice"
+                                                                                              ]
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "text":  "Surat bertarikh 13 Ogos 2009 dan suara tercungap-cungap daripada pita kaset lama kini menyusun keseluruhan kisah. Hafizuddin tidak pernah melarikan diri dari BLOK C—dia dikunci dari luar ketika cuba mengambil semula rekod yang cuba disorokkan, mengetuk pintu dalam gelap tanpa sesiapa membuka."
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "evidence":  [
+                                                                                                  "ev_hidden_letter"
+                                                                                              ]
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "text":  "Kau teringat surat yang ditemui di bawah kaca meja ini. Hafizuddin menulisnya pada 13 Ogos 2009—memohon sesiapa memberitahu keluarganya bahawa dia bukan pelajar yang lari dari asrama, tetapi dikunci di sini dari luar."
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "evidence":  [
+                                                                                                  "ev_cassette_voice"
+                                                                                              ]
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "text":  "Suara pada pita kaset lama yang kau dengar sebelum ini kini terasa begitu dekat dengan dinding bilik ini. Di ruang sempit inilah Hafizuddin mengetuk pintu besi sambil merayu orang di luar agar tidak meninggalkannya dalam gelap."
+                                                          },
+                                                          {
+                                                              "type":  "narrative",
+                                                              "effects":  {
+                                                                              "collectEvidence":  "ev_hidden_letter"
+                                                                          },
+                                                              "text":  "Di bawah kaca meja belajar yang retak, terselit sepucuk surat kekuningan bertarikh 13 Ogos 2009. Tulisan tangan Hafizuddin jelas menyatakan dia tidak melarikan diri—ada seseorang mengunci pintu stor dari luar ketika dia cuba mendapatkan semula buku rekod yang hilang."
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c6_entity_voice",
+                                         "speaker":  "entity",
+                                         "mood":  "tense",
+                                         "textEffect":  "blood_drip",
+                                         "effects":  {
+                                                         "fearDelta":  12,
+                                                         "visualEffect":  "flicker",
+                                                         "audioCue":  "distant_voice"
+                                                     },
+                                         "text":  "\"...mereka cakap aku lari. Mak ayah aku pun percaya aku tinggalkan mereka begitu saja... aku ketuk pintu ni sampai tak ada suara, tapi semua orang jalan lalu saja...\""
+                                     },
+                                     {
+                                         "id":  "c6_n3",
+                                         "type":  "narrative",
+                                         "text":  "Tidak ada jeritan ganas atau ancaman dalam suara itu. Yang tinggal hanyalah kepedihan seorang pelajar berumur lapan belas tahun—sebaya kau sendiri—yang ditinggalkan, ditutup kisahnya, dan tidak pernah diberi keadilan agar keluarganya tahu kebenaran."
+                                     },
+                                     {
+                                         "id":  "c6_farid_comment",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "allOf":  [
+                                                                                               {
+                                                                                                   "flags":  {
+                                                                                                                 "sharedTruthWithFriend":  true
+                                                                                                             }
+                                                                                               },
+                                                                                               {
+                                                                                                   "friendTrust":  {
+                                                                                                                       "min":  50
+                                                                                                                   }
+                                                                                               }
+                                                                                           ]
+                                                                             },
+                                                              "speaker":  "friend",
+                                                              "text":  "{playerName}... dia bukan mahu cederakan kita sejak awal. Dia cuma nak ada orang ingat apa yang betul-betul jadi dekat dia. Tapi kita kena putuskan sekarang—apa yang kita nak buat dengan kebenaran ni?"
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "flags":  {
+                                                                                               "abandonedFriend":  true
+                                                                                           }
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "text":  "Kau berdiri seorang diri di dalam bilik sempit itu. Tiada Farid di sisi untuk berbincang—keputusan tentang apa yang hendak dilakukan dengan kebenaran 2009 ini terletak sepenuhnya di bahu kau."
+                                                          },
+                                                          {
+                                                              "speaker":  "friend",
+                                                              "text":  "Aku rasa seluruh BLOK C ni makin berat, {playerName}. Kau dah tahu punca dia masih dekat sini... sekarang terpulang pada kau macam mana kita nak hadapi malam ni."
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c6_choice_1",
+                                         "speaker":  "protagonist",
+                                         "text":  "Cahaya dari pintu stor bergetar perlahan. Seluruh sejarah lama BLOK C kini terbentang di depan mata kau.",
+                                         "choices":  [
+                                                         {
+                                                             "id":  "c6_empathize_resolve",
+                                                             "decisionId":  "ch06_accepted_truth_help",
+                                                             "text":  "\"Dia tak patut dilupakan macam tu saja. Kita kena cari jalan untuk tenangkan dia dan dedahkan perkara sebenar.\"",
+                                                             "hint":  "Fahami nasib Hafizuddin dan lengkapkan penyiasatan utama",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "discoveredEntityPast":  true,
+                                                                                              "discoveredStudentIdentity":  true,
+                                                                                              "completedMainInvestigation":  true
+                                                                                          },
+                                                                             "trustDelta":  8,
+                                                                             "fearDelta":  -6,
+                                                                             "addJournalNote":  {
+                                                                                                    "id":  "note_ch06_unfinished_past",
+                                                                                                    "title":  "Punca Roh Terikat di BLOK C",
+                                                                                                    "text":  "Roh Hafizuddin masih terikat di BLOK C kerana kematiannya ditutup sebagai kes lari dari asrama. Dia hanya mahukan kebenaran diketahui agar namanya dibersihkan."
+                                                                                                },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch06_accepted_truth_help",
+                                                                                                                 "category":  "story",
+                                                                                                                 "summary":  "Bertekad membantu Hafizuddin dan membongkar kebenaran kes 2009."
+                                                                                                             },
+                                                                                             "unlockBranch":  "truth_resolution_path",
+                                                                                             "traitDelta":  {
+                                                                                                                "empathy":  15,
+                                                                                                                "boldness":  8
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  16,
+                                                                                                                  "together_again":  8
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c6_closing"
+                                                         },
+                                                         {
+                                                             "id":  "c6_suspect_warden_coverup",
+                                                             "decisionId":  "ch06_blamed_warden_coverup",
+                                                             "text":  "\"Cikgu Razak dan pengurusan lama sengaja tutup benda ni. Aku nak bukti penuh supaya mereka tak boleh sorok lagi.\"",
+                                                             "hint":  "Curigai peranan pihak asrama dan tuntut pertanggungjawaban",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "discoveredEntityPast":  true,
+                                                                                              "discoveredStudentIdentity":  true,
+                                                                                              "completedMainInvestigation":  true,
+                                                                                              "doubtedWarden":  true
+                                                                                          },
+                                                                             "addJournalNote":  {
+                                                                                                    "id":  "note_ch06_coverup",
+                                                                                                    "title":  "Penutupan Kes 2009",
+                                                                                                    "text":  "Pengurusan asrama terdahulu memilih menutup bilik stor dan memalsukan naratif kehilangan Hafizuddin demi nama baik sekolah."
+                                                                                                },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch06_blamed_warden_coverup",
+                                                                                                                 "category":  "investigation",
+                                                                                                                 "summary":  "Menumpukan perhatian untuk membongkar penutupan kes oleh pihak asrama."
+                                                                                                             },
+                                                                                             "unlockBranch":  "expose_coverup_path",
+                                                                                             "traitDelta":  {
+                                                                                                                "boldness":  14,
+                                                                                                                "skepticism":  10
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  18
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c6_closing"
+                                                         },
+                                                         {
+                                                             "id":  "c6_keep_private_caution",
+                                                             "decisionId":  "ch06_kept_truth_private",
+                                                             "text":  "\"Kebenaran ni terlalu berbahaya untuk dihebohkan. Aku simpan semua bukti ni sendiri dulu.\"",
+                                                             "hint":  "Pegang rahsia ini secara peribadi tanpa menyerahkannya kepada sesiapa",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "discoveredEntityPast":  true,
+                                                                                              "withheldEvidence":  true,
+                                                                                              "hidTruthFromFriend":  true
+                                                                                          },
+                                                                             "trustDelta":  -8,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch06_kept_truth_private",
+                                                                                                                 "category":  "story",
+                                                                                                                 "summary":  "Memilih menyimpan kebenaran 2009 secara rahsia."
+                                                                                                             },
+                                                                                             "unlockBranch":  "secret_keeper_path",
+                                                                                             "traitDelta":  {
+                                                                                                                "caution":  12,
+                                                                                                                "selfInterest":  10
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "last_night":  14
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c6_closing"
+                                                         },
+                                                         {
+                                                             "id":  "c6_refuse_go_deeper",
+                                                             "decisionId":  "ch06_refused_deeper_involvement",
+                                                             "text":  "\"Cukup sampai sini saja. Ini bukan salah aku dan bukan tanggungjawab aku—aku cuma nak keluar dari BLOK C dengan selamat.\"",
+                                                             "hint":  "Tolak untuk terlibat lebih jauh dan fokus menyelamatkan diri",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "avoidedInvestigation":  true
+                                                                                          },
+                                                                             "trustDelta":  -12,
+                                                                             "safetyDelta":  -8,
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch06_refused_deeper_involvement",
+                                                                                                                 "category":  "route",
+                                                                                                                 "summary":  "Enggan terus terlibat dengan sejarah 2009 dan mengutamakan keselamatan diri."
+                                                                                                             },
+                                                                                             "setRoute":  "self_preservation",
+                                                                                             "unlockBranch":  "desperate_escape_path",
+                                                                                             "traitDelta":  {
+                                                                                                                "selfInterest":  18
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_forgotten":  18
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c6_closing"
+                                                         }
+                                                     ]
+                                     },
+                                     {
+                                         "id":  "c6_closing",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "locationAccess":  {
+                                                                                "rooftop":  true
+                                                                            },
+                                                         "visualEffect":  "vignette_pulse",
+                                                         "audioCue":  "wind_gust"
+                                                     },
+                                         "text":  "Hembusan angin malam tiba-tiba menerpa kuat dari arah tangga tingkat atas. Pintu besi menuju ke Bumbung Asrama berdentum perlahan—seakan-akan menarik semua benang cerita malam ini ke satu tempat terakhir."
+                                     }
+                                 ],
+                       "onComplete":  {
+                                          "completesChapter":  true
+                                      }
+                   }
+               ]
 }

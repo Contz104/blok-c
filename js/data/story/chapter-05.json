@@ -1,344 +1,426 @@
 {
-  "schemaVersion": 2,
-  "project": "BLOK C",
-  "chapterId": "chapter_05",
-  "description": "CHAPTER 05 — THE FORGOTTEN STUDENT. Penemuan rekod 2009 di Pejabat Warden, pertemuan tegang dengan Cikgu Razak, dan pendedahan awal nama Hafizuddin bin Salleh.",
-  "scenes": [
-    {
-      "id": "ch05_warden_office",
-      "chapterId": "chapter_05",
-      "locationId": "warden_office",
-      "title": "Pelajar Yang Dilupakan",
-      "once": true,
-      "lines": [
-        {
-          "id": "c5_n1",
-          "type": "narrative",
-          "text": "Pintu Pejabat Warden di tingkat satu tidak berkunci rapat seperti biasa—hanya dirapatkan sedikit dengan lampu meja yang dibiarkan terpadam. Bau kertas lama dan dakwat lembap segera menusuk hidung sebaik kau melangkah masuk."
-        },
-        {
-          "id": "c5_evidence_check",
-          "variants": [
-            {
-              "conditions": { "evidence": ["ev_student_records", "ev_old_photo"] },
-              "type": "narrative",
-              "effects": {
-                "setFlags": {
-                  "discoveredOldRecords": true,
-                  "discoveredStudentIdentity": true
-                }
-              },
-              "text": "Dengan buku rekod 2009 dan gambar kelas lama yang sudah kau semak sebelum ini, semuanya kini bertaut. Wajah pelajar yang dibulatkan dengan dakwat hitam itu ialah Hafizuddin bin Salleh—pelajar Tingkatan 5 Sains dari Dormitori 2B yang hilang pada 14 Ogos 2009."
-            },
-            {
-              "conditions": { "evidence": ["ev_student_records"] },
-              "type": "narrative",
-              "effects": {
-                "setFlags": {
-                  "discoveredOldRecords": true,
-                  "discoveredStudentIdentity": true
-                }
-              },
-              "text": "Buku daftar sesi 2009 yang kau baca sebelum ini masih terbuka di atas meja: Hafizuddin bin Salleh, Tingkatan 5 Sains, Dormitori 2B—dilaporkan hilang pada 14 Ogos 2009 sebelum kes ditutup secara senyap."
-            },
-            {
-              "conditions": { "evidence": ["ev_student_id"] },
-              "type": "narrative",
-              "effects": {
-                "collectEvidence": "ev_student_records",
-                "setFlags": {
-                  "discoveredOldRecords": true,
-                  "discoveredStudentIdentity": true
-                }
-              },
-              "text": "Di atas meja warden, terbuka buku daftar penghuni tahun 2009. Kau memadankannya dengan kad pelajar lama dari tandas tadi: 'Hafiz...' ialah Hafizuddin bin Salleh, Tingkatan 5 Sains, Dormitori 2B—dilaporkan hilang pada 14 Ogos 2009."
-            },
-            {
-              "type": "narrative",
-              "effects": {
-                "collectEvidence": "ev_student_records",
-                "setFlags": { "discoveredOldRecords": true }
-              },
-              "text": "Di atas meja warden, satu buku daftar lama tahun 2009 dibiarkan terbuka pada halaman yang digariskan merah. Satu nama tercatat di situ: Hafizuddin bin Salleh, 5 Sains—dilaporkan hilang pada 14 Ogos 2009, dan siasatan dalaman ditutup atas arahan pengurusan terdahulu."
-            }
-          ]
-        },
-        {
-          "id": "c5_n2",
-          "type": "narrative",
-          "effects": {
-            "fearDelta": 8,
-            "audioCue": "door_creak"
-          },
-          "text": "Belum sempat kau menutup buku daftar itu, tombol pintu pejabat berpusing dari luar. Cikgu Razak melangkah masuk dan berhenti kaku sebaik melihat kau berdiri di belakang mejanya."
-        },
-        {
-          "id": "c5_w1",
-          "speaker": "warden",
-          "text": "{playerName}... apa yang kamu buat dalam pejabat saya waktu begini? Dan siapa benarkan kamu sentuh buku daftar lama tu?"
-        },
-        {
-          "id": "c5_choice_1",
-          "speaker": "protagonist",
-          "text": "Mata Cikgu Razak jatuh pada halaman 14 Ogos 2009 yang terbuka luas. Wajahnya yang tegas kelihatan sedikit gugup buat pertama kali.",
-          "choices": [
-            {
-              "id": "c5_confront_evidence",
-              "decisionId": "ch05_confronted_warden",
-              "conditions": {
-                "anyOf": [
-                  { "evidence": ["ev_disciplinary_memo"] },
-                  { "evidence": ["ev_student_id"] },
-                  { "evidence": ["ev_old_photo"] }
-                ]
-              },
-              "text": "\"Cikgu cakap dia lari dari asrama. Tapi kenapa stor tingkat bawah ditutup dua hari lepas Hafizuddin hilang?\"",
-              "hint": "Gunakan bukti yang ditemui untuk mempersoalkan cerita rasmi Cikgu Razak",
-              "effects": {
-                "setFlags": {
-                  "questionedWarden": true,
-                  "doubtedWarden": true,
-                  "discoveredStudentIdentity": true
-                },
-                "addJournalNote": {
-                  "id": "note_ch05_warden_contradiction",
-                  "title": "Percanggahan Kenyataan Warden",
-                  "text": "Cikgu Razak gagal menafikan kaitan antara kehilangan Hafizuddin pada 14 Ogos 2009 dengan penutupan bilik belakang stor pada 16 Ogos 2009."
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch05_confronted_warden",
-                    "category": "investigation",
-                    "summary": "Bersemuka dengan Cikgu Razak menggunakan bukti 2009."
-                  },
-                  "unlockBranch": "warden_pressured_ch05",
-                  "traitDelta": { "boldness": 14 },
-                  "endingWeight": { "the_truth": 14 }
-                }
-              },
-              "nextLineId": "c5_warden_cracks"
-            },
-            {
-              "id": "c5_question_calmly",
-              "decisionId": "ch05_asked_about_hafizuddin",
-              "text": "\"Siapa Hafizuddin bin Salleh, cikgu? Kenapa nama dia masih macam menghantui BLOK C sampai sekarang?\"",
-              "hint": "Soal Cikgu Razak secara tenang tetapi berterus terang",
-              "effects": {
-                "setFlags": {
-                  "questionedWarden": true,
-                  "discoveredStudentIdentity": true
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch05_asked_about_hafizuddin",
-                    "category": "investigation",
-                    "summary": "Menanyakan identiti Hafizuddin secara terus kepada Cikgu Razak."
-                  },
-                  "traitDelta": { "boldness": 6, "empathy": 6 },
-                  "endingWeight": { "the_truth": 8 }
-                }
-              },
-              "nextLineId": "c5_warden_guarded"
-            },
-            {
-              "id": "c5_accept_warden_story",
-              "decisionId": "ch05_trusted_warden_story",
-              "text": "\"Maaf cikgu, pintu tadi tak berkunci. Kalau cikgu kata ini kes lama yang dah selesai, saya takkan panjangkan.\"",
-              "hint": "Terima amaran Cikgu Razak dan elak konflik",
-              "effects": {
-                "setFlags": { "trustedWarden": true },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch05_trusted_warden_story",
-                    "category": "relationship",
-                    "summary": "Menerima penjelasan Cikgu Razak tanpa menyoal lebih lanjut."
-                  },
-                  "unlockBranch": "incomplete_truth_path",
-                  "traitDelta": { "caution": 12 },
-                  "endingWeight": { "the_forgotten": 8 }
-                }
-              },
-              "nextLineId": "c5_warden_warning"
-            },
-            {
-              "id": "c5_slip_out_secretive",
-              "decisionId": "ch05_kept_record_secret",
-              "text": "Tutup buku daftar perlahan-lahan tanpa menjawab banyak, dan simpan catatan tarikh itu untuk diri sendiri.",
-              "hint": "Rahsiakan apa yang kau temui daripada Cikgu Razak",
-              "effects": {
-                "setFlags": {
-                  "withheldEvidence": true,
-                  "doubtedWarden": true,
-                  "discoveredStudentIdentity": true
-                },
-                "freedom": {
-                  "majorChoice": {
-                    "id": "ch05_kept_record_secret",
-                    "category": "investigation",
-                    "summary": "Menyimpan penemuan rekod 2009 secara senyap tanpa mendedahkannya."
-                  },
-                  "unlockBranch": "incomplete_truth_path",
-                  "traitDelta": { "caution": 8, "selfInterest": 8 },
-                  "endingWeight": { "last_night": 8 }
-                }
-              },
-              "nextLineId": "c5_warden_warning"
-            }
-          ]
-        },
-        {
-          "id": "c5_warden_cracks",
-          "speaker": "warden",
-          "mood": "tense",
-          "text": "...Cukup, {playerName}. Masa tahun 2009 tu saya baru jadi penolong warden di sini. Hafizuddin budak yang pendiam—dia jumpa sesuatu yang tak kena dalam rekod lama asrama. Malam 14 Ogos tu dia turun ke stor tingkat bawah... dan tak pernah naik semula. Pihak atasan lama arahkan bilik belakang stor ditutup terus dan failkan sebagai kes lari dari asrama.",
-          "nextLineId": "c5_after_warden"
-        },
-        {
-          "id": "c5_warden_guarded",
-          "speaker": "warden",
-          "text": "Hafizuddin... dia pelajar 5 Sains yang tinggal di Dormitori 2B dulu. Laporan rasmi kata dia melarikan diri dari asrama pada Ogos 2009. Tapi jujur saya cakap, sejak bilik stor tingkat bawah ditutup minggu yang sama, BLOK C ni tak pernah betul-betul tenang.",
-          "nextLineId": "c5_after_warden"
-        },
-        {
-          "id": "c5_warden_warning",
-          "speaker": "warden",
-          "text": "Eloklah kalau kamu faham. Saya dah jaga BLOK C ni belasan tahun. Ada perkara lama yang lebih selamat dibiarkan terkunci di tingkat bawah—jangan ikut perasaan ingin tahu sampai memudaratkan diri sendiri.",
-          "nextLineId": "c5_after_warden"
-        },
-        {
-          "id": "c5_after_warden",
-          "type": "narrative",
-          "text": "Sebaik keluar dari Pejabat Warden, lampu koridor tingkat bawah berkelip perlahan ke arah pintu besi Bilik Stor Lama. Kau terserempak dengan Farid di kaki tangga, wajahnya cemas menunggu."
-        },
-        {
-          "id": "c5_choice_2",
-          "variants": [
-            {
-              "conditions": { "flags": { "abandonedFriend": true } },
-              "speaker": "friend",
-              "text": "Aku nampak kau keluar dari Pejabat Warden tadi. Kau jumpa nama pelajar tahun 2009 tu ke? Aku tahu kau tak suka aku ikut campur, tapi aku pun kena ganggu juga, {playerName}.",
-              "choices": [
-                {
-                  "id": "c5_share_farid_late",
-                  "decisionId": "ch05_shared_identity_farid",
-                  "text": "\"Nama dia Hafizuddin bin Salleh. Dia hilang Ogos 2009, dan ada kaitan dengan stor bawah.\"",
-                  "hint": "Kongsikan identiti bekas pelajar walaupun hubungan renggang",
-                  "effects": {
-                    "setFlags": {
-                      "sharedTruthWithFriend": true,
-                      "discoveredStudentIdentity": true
-                    },
-                    "trustDelta": 12,
-                    "safetyDelta": 6,
-                    "freedom": {
-                      "majorChoice": {
-                        "id": "ch05_shared_identity_farid",
-                        "category": "relationship",
-                        "summary": "Berkongsi identiti Hafizuddin dengan Farid."
-                      },
-                      "traitDelta": { "empathy": 8 },
-                      "endingWeight": { "together_again": 10 }
-                    }
-                  },
-                  "nextLineId": "c5_close_scene"
-                },
-                {
-                  "id": "c5_keep_from_farid",
-                  "decisionId": "ch05_hid_identity_farid",
-                  "text": "\"Tak ada apa-apa yang berguna dalam tu. Lebih baik kau balik dorm saja.\"",
-                  "hint": "Simpan maklumat untuk diri sendiri",
-                  "effects": {
-                    "setFlags": {
-                      "hidTruthFromFriend": true,
-                      "liedToFriend": true,
-                      "withheldEvidence": true
-                    },
-                    "trustDelta": -8,
-                    "freedom": {
-                      "majorChoice": {
-                        "id": "ch05_hid_identity_farid",
-                        "category": "relationship",
-                        "summary": "Merahsiakan identiti Hafizuddin daripada Farid."
-                      },
-                      "unlockBranch": "incomplete_truth_path",
-                      "traitDelta": { "selfInterest": 10 },
-                      "endingWeight": { "the_forgotten": 8 }
-                    }
-                  },
-                  "nextLineId": "c5_close_scene"
-                }
-              ]
-            },
-            {
-              "speaker": "friend",
-              "text": "{playerName}, kau dapat tengok rekod 2009 tu? Cikgu Razak cakap apa tadi?",
-              "choices": [
-                {
-                  "id": "c5_share_farid_ally",
-                  "decisionId": "ch05_shared_identity_farid",
-                  "text": "\"Nama dia Hafizuddin bin Salleh, 5 Sains, hilang 14 Ogos 2009. Semua petunjuk mengarah ke Bilik Stor Lama.\"",
-                  "hint": "Kongsikan semua penemuan dengan Farid",
-                  "effects": {
-                    "setFlags": {
-                      "sharedTruthWithFriend": true,
-                      "discoveredStudentIdentity": true
-                    },
-                    "trustDelta": 10,
-                    "safetyDelta": 5,
-                    "freedom": {
-                      "majorChoice": {
-                        "id": "ch05_shared_identity_farid",
-                        "category": "relationship",
-                        "summary": "Berkongsi identiti Hafizuddin dengan Farid."
-                      },
-                      "traitDelta": { "empathy": 8 },
-                      "endingWeight": { "together_again": 10, "the_truth": 6 }
-                    }
-                  },
-                  "nextLineId": "c5_close_scene"
-                },
-                {
-                  "id": "c5_hide_farid_ally",
-                  "decisionId": "ch05_hid_identity_farid",
-                  "text": "\"Biar aku semak stor bawah dulu. Aku tak nak kau makin takut kalau tahu semuanya sekarang.\"",
-                  "hint": "Rahsiakan butiran penuh daripada Farid buat masa ini",
-                  "effects": {
-                    "setFlags": {
-                      "hidTruthFromFriend": true,
-                      "withheldEvidence": true
-                    },
-                    "trustDelta": -8,
-                    "freedom": {
-                      "majorChoice": {
-                        "id": "ch05_hid_identity_farid",
-                        "category": "relationship",
-                        "summary": "Menyimpan penemuan tentang Hafizuddin daripada Farid."
-                      },
-                      "unlockBranch": "incomplete_truth_path",
-                      "traitDelta": { "caution": 8 },
-                      "endingWeight": { "last_night": 8 }
-                    }
-                  },
-                  "nextLineId": "c5_close_scene"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "c5_close_scene",
-          "type": "narrative",
-          "effects": {
-            "locationAccess": { "old_storeroom": true },
-            "fearDelta": 6,
-            "audioCue": "knocking"
-          },
-          "text": "Dari arah hujung tingkat bawah, tiga ketukan perlahan bergema dari sebalik pintu besi Bilik Stor Lama—seolah-olah seseorang di dalamnya baru sahaja mendengar namanya disebut semula selepas bertahun-tahun dilupakan."
-        }
-      ],
-      "onComplete": {
-        "completesChapter": true
-      }
-    }
-  ]
+    "schemaVersion":  2,
+    "project":  "BLOK C",
+    "chapterId":  "chapter_05",
+    "description":  "CHAPTER 05 — THE FORGOTTEN STUDENT. Penemuan rekod 2009 di Pejabat Warden, pertemuan tegang dengan Cikgu Razak, dan pendedahan awal nama Hafizuddin bin Salleh.",
+    "scenes":  [
+                   {
+                       "id":  "ch05_warden_office",
+                       "chapterId":  "chapter_05",
+                       "locationId":  "warden_office",
+                       "title":  "Pelajar Yang Dilupakan",
+                       "once":  true,
+                       "lines":  [
+                                     {
+                                         "id":  "c5_n1",
+                                         "type":  "narrative",
+                                         "text":  "Pintu Pejabat Warden di tingkat satu tidak berkunci rapat seperti biasa—hanya dirapatkan sedikit dengan lampu meja yang dibiarkan terpadam. Bau kertas lama dan dakwat lembap segera menusuk hidung sebaik kau melangkah masuk.",
+                                         "explorationContext":  {
+                                                                    "title":  "Pejabat Warden — Periksa Rekod \u0026 Kabinet",
+                                                                    "allowedObjects":  [
+                                                                                           "warden_student_records",
+                                                                                           "warden_locked_cabinet"
+                                                                                       ],
+                                                                    "prompt":  "Pejabat masih sunyi sebelum Cikgu Razak kembali. Kau boleh periksa buku rekod pelajar, buka kabinet berkunci, atau teruskan.",
+                                                                    "allowSideLocations":  [
+
+                                                                                           ],
+                                                                    "locationId":  "warden_office"
+                                                                }
+                                     },
+                                     {
+                                         "id":  "c5_evidence_check",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "evidence":  [
+                                                                                                  "ev_student_records",
+                                                                                                  "ev_old_photo"
+                                                                                              ]
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "effects":  {
+                                                                              "setFlags":  {
+                                                                                               "discoveredOldRecords":  true,
+                                                                                               "discoveredStudentIdentity":  true
+                                                                                           }
+                                                                          },
+                                                              "text":  "Dengan buku rekod 2009 dan gambar kelas lama yang sudah kau semak sebelum ini, semuanya kini bertaut. Wajah pelajar yang dibulatkan dengan dakwat hitam itu ialah Hafizuddin bin Salleh—pelajar Tingkatan 5 Sains dari Dormitori 2B yang hilang pada 14 Ogos 2009."
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "evidence":  [
+                                                                                                  "ev_student_records"
+                                                                                              ]
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "effects":  {
+                                                                              "setFlags":  {
+                                                                                               "discoveredOldRecords":  true,
+                                                                                               "discoveredStudentIdentity":  true
+                                                                                           }
+                                                                          },
+                                                              "text":  "Buku daftar sesi 2009 yang kau baca sebelum ini masih terbuka di atas meja: Hafizuddin bin Salleh, Tingkatan 5 Sains, Dormitori 2B—dilaporkan hilang pada 14 Ogos 2009 sebelum kes ditutup secara senyap."
+                                                          },
+                                                          {
+                                                              "conditions":  {
+                                                                                 "evidence":  [
+                                                                                                  "ev_student_id"
+                                                                                              ]
+                                                                             },
+                                                              "type":  "narrative",
+                                                              "effects":  {
+                                                                              "collectEvidence":  "ev_student_records",
+                                                                              "setFlags":  {
+                                                                                               "discoveredOldRecords":  true,
+                                                                                               "discoveredStudentIdentity":  true
+                                                                                           }
+                                                                          },
+                                                              "text":  "Di atas meja warden, terbuka buku daftar penghuni tahun 2009. Kau memadankannya dengan kad pelajar lama dari tandas tadi: \u0027Hafiz...\u0027 ialah Hafizuddin bin Salleh, Tingkatan 5 Sains, Dormitori 2B—dilaporkan hilang pada 14 Ogos 2009."
+                                                          },
+                                                          {
+                                                              "type":  "narrative",
+                                                              "effects":  {
+                                                                              "collectEvidence":  "ev_student_records",
+                                                                              "setFlags":  {
+                                                                                               "discoveredOldRecords":  true
+                                                                                           }
+                                                                          },
+                                                              "text":  "Di atas meja warden, satu buku daftar lama tahun 2009 dibiarkan terbuka pada halaman yang digariskan merah. Satu nama tercatat di situ: Hafizuddin bin Salleh, 5 Sains—dilaporkan hilang pada 14 Ogos 2009, dan siasatan dalaman ditutup atas arahan pengurusan terdahulu."
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c5_n2",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "fearDelta":  8,
+                                                         "audioCue":  "door_creak"
+                                                     },
+                                         "text":  "Belum sempat kau menutup buku daftar itu, tombol pintu pejabat berpusing dari luar. Cikgu Razak melangkah masuk dan berhenti kaku sebaik melihat kau berdiri di belakang mejanya."
+                                     },
+                                     {
+                                         "id":  "c5_w1",
+                                         "speaker":  "warden",
+                                         "text":  "{playerName}... apa yang kamu buat dalam pejabat saya waktu begini? Dan siapa benarkan kamu sentuh buku daftar lama tu?"
+                                     },
+                                     {
+                                         "id":  "c5_choice_1",
+                                         "speaker":  "protagonist",
+                                         "text":  "Mata Cikgu Razak jatuh pada halaman 14 Ogos 2009 yang terbuka luas. Wajahnya yang tegas kelihatan sedikit gugup buat pertama kali.",
+                                         "choices":  [
+                                                         {
+                                                             "id":  "c5_confront_evidence",
+                                                             "decisionId":  "ch05_confronted_warden",
+                                                             "conditions":  {
+                                                                                "anyOf":  [
+                                                                                              {
+                                                                                                  "evidence":  [
+                                                                                                                   "ev_disciplinary_memo"
+                                                                                                               ]
+                                                                                              },
+                                                                                              {
+                                                                                                  "evidence":  [
+                                                                                                                   "ev_student_id"
+                                                                                                               ]
+                                                                                              },
+                                                                                              {
+                                                                                                  "evidence":  [
+                                                                                                                   "ev_old_photo"
+                                                                                                               ]
+                                                                                              }
+                                                                                          ]
+                                                                            },
+                                                             "text":  "\"Cikgu cakap dia lari dari asrama. Tapi kenapa stor tingkat bawah ditutup dua hari lepas Hafizuddin hilang?\"",
+                                                             "hint":  "Gunakan bukti yang ditemui untuk mempersoalkan cerita rasmi Cikgu Razak",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "questionedWarden":  true,
+                                                                                              "doubtedWarden":  true,
+                                                                                              "discoveredStudentIdentity":  true
+                                                                                          },
+                                                                             "addJournalNote":  {
+                                                                                                    "id":  "note_ch05_warden_contradiction",
+                                                                                                    "title":  "Percanggahan Kenyataan Warden",
+                                                                                                    "text":  "Cikgu Razak gagal menafikan kaitan antara kehilangan Hafizuddin pada 14 Ogos 2009 dengan penutupan bilik belakang stor pada 16 Ogos 2009."
+                                                                                                },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch05_confronted_warden",
+                                                                                                                 "category":  "investigation",
+                                                                                                                 "summary":  "Bersemuka dengan Cikgu Razak menggunakan bukti 2009."
+                                                                                                             },
+                                                                                             "unlockBranch":  "warden_pressured_ch05",
+                                                                                             "traitDelta":  {
+                                                                                                                "boldness":  14
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  14
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c5_warden_cracks"
+                                                         },
+                                                         {
+                                                             "id":  "c5_question_calmly",
+                                                             "decisionId":  "ch05_asked_about_hafizuddin",
+                                                             "text":  "\"Siapa Hafizuddin bin Salleh, cikgu? Kenapa nama dia masih macam menghantui BLOK C sampai sekarang?\"",
+                                                             "hint":  "Soal Cikgu Razak secara tenang tetapi berterus terang",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "questionedWarden":  true,
+                                                                                              "discoveredStudentIdentity":  true
+                                                                                          },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch05_asked_about_hafizuddin",
+                                                                                                                 "category":  "investigation",
+                                                                                                                 "summary":  "Menanyakan identiti Hafizuddin secara terus kepada Cikgu Razak."
+                                                                                                             },
+                                                                                             "traitDelta":  {
+                                                                                                                "boldness":  6,
+                                                                                                                "empathy":  6
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_truth":  8
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c5_warden_guarded"
+                                                         },
+                                                         {
+                                                             "id":  "c5_accept_warden_story",
+                                                             "decisionId":  "ch05_trusted_warden_story",
+                                                             "text":  "\"Maaf cikgu, pintu tadi tak berkunci. Kalau cikgu kata ini kes lama yang dah selesai, saya takkan panjangkan.\"",
+                                                             "hint":  "Terima amaran Cikgu Razak dan elak konflik",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "trustedWarden":  true
+                                                                                          },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch05_trusted_warden_story",
+                                                                                                                 "category":  "relationship",
+                                                                                                                 "summary":  "Menerima penjelasan Cikgu Razak tanpa menyoal lebih lanjut."
+                                                                                                             },
+                                                                                             "unlockBranch":  "incomplete_truth_path",
+                                                                                             "traitDelta":  {
+                                                                                                                "caution":  12
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "the_forgotten":  8
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c5_warden_warning"
+                                                         },
+                                                         {
+                                                             "id":  "c5_slip_out_secretive",
+                                                             "decisionId":  "ch05_kept_record_secret",
+                                                             "text":  "Tutup buku daftar perlahan-lahan tanpa menjawab banyak, dan simpan catatan tarikh itu untuk diri sendiri.",
+                                                             "hint":  "Rahsiakan apa yang kau temui daripada Cikgu Razak",
+                                                             "effects":  {
+                                                                             "setFlags":  {
+                                                                                              "withheldEvidence":  true,
+                                                                                              "doubtedWarden":  true,
+                                                                                              "discoveredStudentIdentity":  true
+                                                                                          },
+                                                                             "freedom":  {
+                                                                                             "majorChoice":  {
+                                                                                                                 "id":  "ch05_kept_record_secret",
+                                                                                                                 "category":  "investigation",
+                                                                                                                 "summary":  "Menyimpan penemuan rekod 2009 secara senyap tanpa mendedahkannya."
+                                                                                                             },
+                                                                                             "unlockBranch":  "incomplete_truth_path",
+                                                                                             "traitDelta":  {
+                                                                                                                "caution":  8,
+                                                                                                                "selfInterest":  8
+                                                                                                            },
+                                                                                             "endingWeight":  {
+                                                                                                                  "last_night":  8
+                                                                                                              }
+                                                                                         }
+                                                                         },
+                                                             "nextLineId":  "c5_warden_warning"
+                                                         }
+                                                     ]
+                                     },
+                                     {
+                                         "id":  "c5_warden_cracks",
+                                         "speaker":  "warden",
+                                         "mood":  "tense",
+                                         "text":  "...Cukup, {playerName}. Masa tahun 2009 tu saya baru jadi penolong warden di sini. Hafizuddin budak yang pendiam—dia jumpa sesuatu yang tak kena dalam rekod lama asrama. Malam 14 Ogos tu dia turun ke stor tingkat bawah... dan tak pernah naik semula. Pihak atasan lama arahkan bilik belakang stor ditutup terus dan failkan sebagai kes lari dari asrama.",
+                                         "nextLineId":  "c5_after_warden"
+                                     },
+                                     {
+                                         "id":  "c5_warden_guarded",
+                                         "speaker":  "warden",
+                                         "text":  "Hafizuddin... dia pelajar 5 Sains yang tinggal di Dormitori 2B dulu. Laporan rasmi kata dia melarikan diri dari asrama pada Ogos 2009. Tapi jujur saya cakap, sejak bilik stor tingkat bawah ditutup minggu yang sama, BLOK C ni tak pernah betul-betul tenang.",
+                                         "nextLineId":  "c5_after_warden"
+                                     },
+                                     {
+                                         "id":  "c5_warden_warning",
+                                         "speaker":  "warden",
+                                         "text":  "Eloklah kalau kamu faham. Saya dah jaga BLOK C ni belasan tahun. Ada perkara lama yang lebih selamat dibiarkan terkunci di tingkat bawah—jangan ikut perasaan ingin tahu sampai memudaratkan diri sendiri.",
+                                         "nextLineId":  "c5_after_warden"
+                                     },
+                                     {
+                                         "id":  "c5_after_warden",
+                                         "type":  "narrative",
+                                         "text":  "Sebaik keluar dari Pejabat Warden, lampu koridor tingkat bawah berkelip perlahan ke arah pintu besi Bilik Stor Lama. Kau terserempak dengan Farid di kaki tangga, wajahnya cemas menunggu."
+                                     },
+                                     {
+                                         "id":  "c5_choice_2",
+                                         "variants":  [
+                                                          {
+                                                              "conditions":  {
+                                                                                 "flags":  {
+                                                                                               "abandonedFriend":  true
+                                                                                           }
+                                                                             },
+                                                              "speaker":  "friend",
+                                                              "text":  "Aku nampak kau keluar dari Pejabat Warden tadi. Kau jumpa nama pelajar tahun 2009 tu ke? Aku tahu kau tak suka aku ikut campur, tapi aku pun kena ganggu juga, {playerName}.",
+                                                              "choices":  [
+                                                                              {
+                                                                                  "id":  "c5_share_farid_late",
+                                                                                  "decisionId":  "ch05_shared_identity_farid",
+                                                                                  "text":  "\"Nama dia Hafizuddin bin Salleh. Dia hilang Ogos 2009, dan ada kaitan dengan stor bawah.\"",
+                                                                                  "hint":  "Kongsikan identiti bekas pelajar walaupun hubungan renggang",
+                                                                                  "effects":  {
+                                                                                                  "setFlags":  {
+                                                                                                                   "sharedTruthWithFriend":  true,
+                                                                                                                   "discoveredStudentIdentity":  true
+                                                                                                               },
+                                                                                                  "trustDelta":  12,
+                                                                                                  "safetyDelta":  6,
+                                                                                                  "freedom":  {
+                                                                                                                  "majorChoice":  {
+                                                                                                                                      "id":  "ch05_shared_identity_farid",
+                                                                                                                                      "category":  "relationship",
+                                                                                                                                      "summary":  "Berkongsi identiti Hafizuddin dengan Farid."
+                                                                                                                                  },
+                                                                                                                  "traitDelta":  {
+                                                                                                                                     "empathy":  8
+                                                                                                                                 },
+                                                                                                                  "endingWeight":  {
+                                                                                                                                       "together_again":  10
+                                                                                                                                   }
+                                                                                                              }
+                                                                                              },
+                                                                                  "nextLineId":  "c5_close_scene"
+                                                                              },
+                                                                              {
+                                                                                  "id":  "c5_keep_from_farid",
+                                                                                  "decisionId":  "ch05_hid_identity_farid",
+                                                                                  "text":  "\"Tak ada apa-apa yang berguna dalam tu. Lebih baik kau balik dorm saja.\"",
+                                                                                  "hint":  "Simpan maklumat untuk diri sendiri",
+                                                                                  "effects":  {
+                                                                                                  "setFlags":  {
+                                                                                                                   "hidTruthFromFriend":  true,
+                                                                                                                   "liedToFriend":  true,
+                                                                                                                   "withheldEvidence":  true
+                                                                                                               },
+                                                                                                  "trustDelta":  -8,
+                                                                                                  "freedom":  {
+                                                                                                                  "majorChoice":  {
+                                                                                                                                      "id":  "ch05_hid_identity_farid",
+                                                                                                                                      "category":  "relationship",
+                                                                                                                                      "summary":  "Merahsiakan identiti Hafizuddin daripada Farid."
+                                                                                                                                  },
+                                                                                                                  "unlockBranch":  "incomplete_truth_path",
+                                                                                                                  "traitDelta":  {
+                                                                                                                                     "selfInterest":  10
+                                                                                                                                 },
+                                                                                                                  "endingWeight":  {
+                                                                                                                                       "the_forgotten":  8
+                                                                                                                                   }
+                                                                                                              }
+                                                                                              },
+                                                                                  "nextLineId":  "c5_close_scene"
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "speaker":  "friend",
+                                                              "text":  "{playerName}, kau dapat tengok rekod 2009 tu? Cikgu Razak cakap apa tadi?",
+                                                              "choices":  [
+                                                                              {
+                                                                                  "id":  "c5_share_farid_ally",
+                                                                                  "decisionId":  "ch05_shared_identity_farid",
+                                                                                  "text":  "\"Nama dia Hafizuddin bin Salleh, 5 Sains, hilang 14 Ogos 2009. Semua petunjuk mengarah ke Bilik Stor Lama.\"",
+                                                                                  "hint":  "Kongsikan semua penemuan dengan Farid",
+                                                                                  "effects":  {
+                                                                                                  "setFlags":  {
+                                                                                                                   "sharedTruthWithFriend":  true,
+                                                                                                                   "discoveredStudentIdentity":  true
+                                                                                                               },
+                                                                                                  "trustDelta":  10,
+                                                                                                  "safetyDelta":  5,
+                                                                                                  "freedom":  {
+                                                                                                                  "majorChoice":  {
+                                                                                                                                      "id":  "ch05_shared_identity_farid",
+                                                                                                                                      "category":  "relationship",
+                                                                                                                                      "summary":  "Berkongsi identiti Hafizuddin dengan Farid."
+                                                                                                                                  },
+                                                                                                                  "traitDelta":  {
+                                                                                                                                     "empathy":  8
+                                                                                                                                 },
+                                                                                                                  "endingWeight":  {
+                                                                                                                                       "together_again":  10,
+                                                                                                                                       "the_truth":  6
+                                                                                                                                   }
+                                                                                                              }
+                                                                                              },
+                                                                                  "nextLineId":  "c5_close_scene"
+                                                                              },
+                                                                              {
+                                                                                  "id":  "c5_hide_farid_ally",
+                                                                                  "decisionId":  "ch05_hid_identity_farid",
+                                                                                  "text":  "\"Biar aku semak stor bawah dulu. Aku tak nak kau makin takut kalau tahu semuanya sekarang.\"",
+                                                                                  "hint":  "Rahsiakan butiran penuh daripada Farid buat masa ini",
+                                                                                  "effects":  {
+                                                                                                  "setFlags":  {
+                                                                                                                   "hidTruthFromFriend":  true,
+                                                                                                                   "withheldEvidence":  true
+                                                                                                               },
+                                                                                                  "trustDelta":  -8,
+                                                                                                  "freedom":  {
+                                                                                                                  "majorChoice":  {
+                                                                                                                                      "id":  "ch05_hid_identity_farid",
+                                                                                                                                      "category":  "relationship",
+                                                                                                                                      "summary":  "Menyimpan penemuan tentang Hafizuddin daripada Farid."
+                                                                                                                                  },
+                                                                                                                  "unlockBranch":  "incomplete_truth_path",
+                                                                                                                  "traitDelta":  {
+                                                                                                                                     "caution":  8
+                                                                                                                                 },
+                                                                                                                  "endingWeight":  {
+                                                                                                                                       "last_night":  8
+                                                                                                                                   }
+                                                                                                              }
+                                                                                              },
+                                                                                  "nextLineId":  "c5_close_scene"
+                                                                              }
+                                                                          ]
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "c5_close_scene",
+                                         "type":  "narrative",
+                                         "effects":  {
+                                                         "locationAccess":  {
+                                                                                "old_storeroom":  true
+                                                                            },
+                                                         "fearDelta":  6,
+                                                         "audioCue":  "knocking"
+                                                     },
+                                         "text":  "Dari arah hujung tingkat bawah, tiga ketukan perlahan bergema dari sebalik pintu besi Bilik Stor Lama—seolah-olah seseorang di dalamnya baru sahaja mendengar namanya disebut semula selepas bertahun-tahun dilupakan."
+                                     }
+                                 ],
+                       "onComplete":  {
+                                          "completesChapter":  true
+                                      }
+                   }
+               ]
 }
