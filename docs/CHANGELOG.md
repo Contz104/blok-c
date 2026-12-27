@@ -4,6 +4,13 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [1.0.3] — Audit Langsung, Anti-Cache GitHub Pages & Kemasan UI (2026-12-27)
+
+- **Perlindungan Cache-Busting (`?v=1.0.3`):** Menambah parameter versi pada pautan CSS dan import modul JS utama (`index.html`, `js/main.js`) supaya pelayar tidak memuatkan JS lama daripada cache 10 minit GitHub Pages (menyelesaikan punca Skrin Selamat Datang terkelip lalu melompat ke Menu Utama selepas penerbitan baharu).
+- **Kemasan Susun Atur Menu Utama & Kredit:** Merapatkan jarak menegak Menu Utama supaya kesemua 7 butang muat kemas di skrin komputer riba tanpa perlu skrol, menyusun baris panjang `Kredit Visual & Audio` secara menegak (`.dossier-list--stacked`), mengemas kini nota bahasa dalam `Tetapan`, dan membetulkan `aria-label` butang `Kembali` pada skrin `Tetapan`.
+
+---
+
 ## [1.0.2] — Skrin Selamat Datang & Aliran Keluar (2026-12-27)
 
 - **Skrin Selamat Datang (`welcome-screen`):** Menambah skrin pintu masuk khusus sebelum Menu Utama dengan ucapan selamat datang ke **BLOK C** serta butang utama **`Masuk ke BLOK C`** yang membuka audio pelayar secara semula jadi (bunyi engsel pintu & muzik latar Menu Utama) dan membawa pemain ke Menu Utama.
