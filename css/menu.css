@@ -781,3 +781,57 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
 }
+
+/* ==========================================================================
+   Skrin Selamat Datang (Sebelum Menu Utama)
+   ========================================================================== */
+
+.screen--welcome {
+  min-height: 540px;
+  justify-content: space-between;
+}
+
+.welcome-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 1.6rem 0.5rem 1.25rem;
+}
+
+.game-title--welcome {
+  font-size: clamp(2.9rem, 11vw, 4.5rem);
+}
+
+.welcome-message {
+  margin: 0.2rem 0 0;
+  max-width: 38ch;
+  font-family: var(--font-story);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.welcome-audio-tip {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.welcome-cta {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 0.6rem;
+}
+
+.btn-enter-blok-c {
+  width: 100%;
+  min-height: 54px;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(120, 23, 29, 0.42);
+}

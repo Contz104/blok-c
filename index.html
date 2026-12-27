@@ -37,12 +37,54 @@
       </noscript>
 
       <!-- =================================================================
+           SKRIN 0: SKRIN SELAMAT DATANG (SEBELUM MENU UTAMA)
+           ================================================================= -->
+      <section class="screen screen--menu screen--welcome screen--active" data-screen="welcome-screen" aria-labelledby="welcome-game-title">
+        <div class="menu-top-bar">
+          <span id="welcome-studio-label" class="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</span>
+          <span id="welcome-version-badge" class="version-pill">v1.0.2</span>
+        </div>
+
+        <div class="welcome-body">
+          <div class="doorway-arch" aria-hidden="true">
+            <span class="doorway-arch__plaque">SELAMAT DATANG</span>
+          </div>
+          <h1 id="welcome-game-title" class="game-title game-title--welcome" tabindex="-1">BLOK C</h1>
+          <p id="welcome-game-tagline" class="game-tagline">&ldquo;Some doors should remain closed.&rdquo;</p>
+
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-divider__line"></span>
+            <span class="ornament-divider__diamond"></span>
+            <span class="ornament-divider__line"></span>
+          </div>
+
+          <p class="welcome-message">
+            Selamat datang ke asrama sekolah lama <strong>BLOK C</strong>. Sebaik melangkah masuk, setiap pilihan dan langkah kau akan menentukan bagaimana malam ini berakhir.
+          </p>
+
+          <p class="welcome-audio-tip">
+            Disarankan menggunakan fon kepala untuk suasana audio seram yang lebih menyeluruh.
+          </p>
+
+          <div class="welcome-cta">
+            <button type="button" id="btn-enter-blok-c" class="btn btn--primary btn-enter-blok-c" data-autofocus>
+              Masuk ke BLOK C
+            </button>
+          </div>
+        </div>
+
+        <footer class="menu-footer">
+          <p id="welcome-footer-text">BLOK C &bull; Starless Studio &bull; Dicipta oleh Contz</p>
+        </footer>
+      </section>
+
+      <!-- =================================================================
            SKRIN 1: MENU UTAMA
            ================================================================= -->
-      <section class="screen screen--menu screen--active" data-screen="main-menu" aria-labelledby="menu-game-title">
+      <section class="screen screen--menu" data-screen="main-menu" aria-labelledby="menu-game-title" hidden>
         <div class="menu-top-bar">
           <span id="menu-studio-label" class="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</span>
-          <span id="menu-version-badge" class="version-pill">v1.0.1</span>
+          <span id="menu-version-badge" class="version-pill">v1.0.2</span>
         </div>
 
         <header class="menu-hero">
@@ -955,7 +997,7 @@
             </div>
             <div class="dossier-list__row">
               <dt>Versi</dt>
-              <dd id="credits-version">v1.0.1</dd>
+              <dd id="credits-version">v1.0.2</dd>
             </div>
             <div class="dossier-list__row">
               <dt>Bahasa Utama</dt>

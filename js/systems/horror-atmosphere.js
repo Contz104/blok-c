@@ -97,7 +97,7 @@ export class HorrorAtmosphereSystem {
     this._audioUnlocked = false;
     this._activeSfxCount = 0;
     this._activeAmbientProfile = null;
-    this._activeMusicContext = "menu";
+    this._activeMusicContext = "none";
     this._isClimaxChapter = false;
     this._fxTimers = new Map();
     this._lastVisualEffect = null;
@@ -198,7 +198,10 @@ export class HorrorAtmosphereSystem {
     });
 
     this._eventBus.on(EVENTS.SCREEN_CHANGED, ({ to } = {}) => {
-      if (to === "main-menu") {
+      if (to === "welcome-screen") {
+        this.setMusicContext("none");
+        this._stopAmbientLoop();
+      } else if (to === "main-menu") {
         this.setMusicContext("menu");
         this._stopAmbientLoop();
       } else if (to === "ending-screen") {

@@ -4,6 +4,13 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [1.0.2] — Skrin Selamat Datang & Aliran Keluar (2026-12-27)
+
+- **Skrin Selamat Datang (`welcome-screen`):** Menambah skrin pintu masuk khusus sebelum Menu Utama dengan ucapan selamat datang ke **BLOK C** serta butang utama **`Masuk ke BLOK C`** yang membuka audio pelayar secara semula jadi (bunyi engsel pintu & muzik latar Menu Utama) dan membawa pemain ke Menu Utama.
+- **Aliran Butang `Keluar`:** Menekan butang `Keluar` pada Menu Utama kini mengembalikan pemain secara lancar ke Skrin Selamat Datang (sambil menghentikan muzik menu) dan bukannya kembali ke Menu Utama semula.
+
+---
+
 ## [1.0.1] — In-Story Room Inspection & Fun Paranormal RNG (2026-12-27)
 
 - **Periksa & Siasat Terus Dalam Cerita (`#story-room-panel`):** Pilihan *Periksa / Siasat / Baca / Ambil / Buka* bagi bilik yang sedang dimasuki protagonis kini muncul terus di dalam aliran cerita (`#dialogue-stage`) tanpa menghentikan dialog semasa. Menekan butang `Teroka` di bar bawah semasa cerita aktif kini membuka laci bilik terus di dalam cerita, manakala mod penerokaan bebas penuh tetap tersedia antara babak.

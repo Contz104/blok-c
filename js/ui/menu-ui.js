@@ -28,6 +28,7 @@ export class MenuUI {
     this._saveSystem = engine.getModule("saveSystem");
     this._story = engine.getModule("story");
     this._storyEngine = engine.getModule("storyEngine");
+    this._atmosphere = engine.getModule("atmosphere");
   }
 
   init() {
@@ -55,6 +56,15 @@ export class MenuUI {
     const { identity, language } = this._config;
     document.title = `${identity.name} — ${identity.developer}`;
 
+    this._setText("welcome-studio-label", `${identity.developer.toUpperCase()} MEMPERSEMBAHKAN`);
+    this._setText("welcome-game-title", identity.name);
+    this._setText("welcome-game-tagline", `\u201C${identity.tagline}\u201D`);
+    this._setText("welcome-version-badge", `v${identity.version}`);
+    this._setText(
+      "welcome-footer-text",
+      `${identity.name} \u2022 ${identity.developer} \u2022 Dicipta oleh ${identity.creator}`
+    );
+
     this._setText("menu-studio-label", `${identity.developer.toUpperCase()} MEMPERSEMBAHKAN`);
     this._setText("menu-game-title", identity.name);
     this._setText("menu-game-tagline", `\u201C${identity.tagline}\u201D`);
@@ -73,12 +83,19 @@ export class MenuUI {
   }
 
   _bindMenuButtons() {
+    const btnEnterBlokC = document.getElementById("btn-enter-blok-c");
     const btnNewGame = document.getElementById("btn-new-game");
     const btnContinue = document.getElementById("btn-continue");
     const btnLoadGame = document.getElementById("btn-load-game");
     const btnSettings = document.getElementById("btn-settings");
     const btnCredits = document.getElementById("btn-credits");
     const btnExit = document.getElementById("btn-exit");
+
+    btnEnterBlokC?.addEventListener("click", () => {
+      this._atmosphere?.unlockAudioFromUserGesture();
+      this._atmosphere?.playAudioCue("door_creak");
+      this._navigation.returnToMainMenu();
+    });
 
     btnNewGame?.addEventListener("click", () => {
       this._clearNewGameError();
@@ -102,7 +119,8 @@ export class MenuUI {
     });
 
     btnExit?.addEventListener("click", () => {
-      this._navigation.navigateTo("exit-screen");
+      this._stateManager.setGameState(GAME_STATES.MENU);
+      this._navigation.returnToWelcome();
     });
   }
 

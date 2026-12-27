@@ -14,11 +14,12 @@ export class NavigationController {
   /**
    * @param {{ eventBus: import("../core/event-bus.js").EventBus, errorHandler: import("../core/error-handler.js").ErrorHandler, rootEl?: HTMLElement, defaultScreen?: string }} options
    */
-  constructor({ eventBus, errorHandler, rootEl = document, defaultScreen = "main-menu" }) {
+  constructor({ eventBus, errorHandler, rootEl = document, defaultScreen = "main-menu", initialScreen = null }) {
     this._eventBus = eventBus;
     this._errorHandler = errorHandler;
     this._rootEl = rootEl;
     this._defaultScreen = defaultScreen;
+    this._initialScreen = initialScreen || defaultScreen;
     this._screens = new Map();
     this._history = [];
     this._currentScreen = null;
@@ -33,19 +34,19 @@ export class NavigationController {
       const screenId = node.dataset.screen;
       if (screenId) {
         this._screens.set(screenId, node);
-        const isDefault = screenId === this._defaultScreen;
-        node.hidden = !isDefault;
-        node.setAttribute("aria-hidden", isDefault ? "false" : "true");
-        node.classList.toggle("screen--active", isDefault);
+        const isInitial = screenId === this._initialScreen;
+        node.hidden = !isInitial;
+        node.setAttribute("aria-hidden", isInitial ? "false" : "true");
+        node.classList.toggle("screen--active", isInitial);
       }
     }
 
-    if (!this._screens.has(this._defaultScreen)) {
-      throw new Error(`Skrin utama '${this._defaultScreen}' tidak ditemui dalam DOM.`);
+    if (!this._screens.has(this._initialScreen)) {
+      throw new Error(`Skrin permulaan '${this._initialScreen}' tidak ditemui dalam DOM.`);
     }
 
-    this._currentScreen = this._defaultScreen;
-    this._history = [this._defaultScreen];
+    this._currentScreen = this._initialScreen;
+    this._history = [this._initialScreen];
     this._bindKeyboardNavigation();
     return this._currentScreen;
   }
@@ -152,6 +153,15 @@ export class NavigationController {
     return this.navigateTo(this._defaultScreen, { replace: false });
   }
 
+  /**
+   * Keluar ke skrin Selamat Datang dan bersihkan sejarah navigasi.
+   * @returns {boolean}
+   */
+  returnToWelcome() {
+    this._history = [];
+    return this.navigateTo(this._initialScreen, { replace: false });
+  }
+
   _focusScreenTarget(screenEl, focusSelector) {
     let target = null;
     if (focusSelector) {
@@ -176,7 +186,12 @@ export class NavigationController {
     }
 
     this._boundKeydown = (event) => {
-      if (event.key === "Escape" && this._currentScreen && this._currentScreen !== this._defaultScreen) {
+      if (
+        event.key === "Escape"
+        && this._currentScreen
+        && this._currentScreen !== this._defaultScreen
+        && this._currentScreen !== this._initialScreen
+      ) {
         event.preventDefault();
         this.goBack();
       }

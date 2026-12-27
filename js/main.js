@@ -40,7 +40,8 @@ async function bootstrap() {
   const navigation = new NavigationController({
     eventBus: engine.getEventBus(),
     errorHandler: engine.getErrorHandler(),
-    defaultScreen: "main-menu"
+    defaultScreen: "main-menu",
+    initialScreen: "welcome-screen"
   });
   navigation.init();
 
