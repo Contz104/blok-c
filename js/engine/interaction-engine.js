@@ -34,7 +34,8 @@ export class InteractionEngine {
     explorationEngine,
     consequenceSystem,
     inventorySystem = null,
-    evidenceSystem = null
+    evidenceSystem = null,
+    inspectionRng = null
   }) {
     this._eventBus = eventBus;
     this._stateManager = stateManager;
@@ -44,6 +45,11 @@ export class InteractionEngine {
     this._consequenceSystem = consequenceSystem;
     this._inventorySystem = inventorySystem;
     this._evidenceSystem = evidenceSystem;
+    this._inspectionRng = inspectionRng;
+  }
+
+  bindInspectionRng(inspectionRng) {
+    this._inspectionRng = inspectionRng;
   }
 
   init() {
@@ -267,6 +273,15 @@ export class InteractionEngine {
 
     this._explorationEngine.syncExplorationProgress();
 
+    // Lancarkan kejadian rawak (RNG) menyeronokkan/seram untuk tindakan Periksa / Siasat / Buka
+    const rngOutcome = this._inspectionRng
+      ? this._inspectionRng.rollForInteraction({
+        actionType,
+        locationId: currentLocId,
+        objectId: obj.id
+      })
+      : null;
+
     const result = {
       ok: true,
       objectId: obj.id,
@@ -280,7 +295,8 @@ export class InteractionEngine {
       documentContent: resolvedAction.documentContent || null,
       itemAdded,
       evidenceAdded,
-      feedback
+      feedback,
+      rngOutcome
     };
 
     this._eventBus.emit(EVENTS.OBJECT_INTERACTED, result);

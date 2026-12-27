@@ -1723,3 +1723,159 @@ html[data-screen-effects="off"] .hx-char--drip::after {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Periksa & Siasat Bilik Semasa Dalam Cerita + Kad Kejadian Rawak (RNG)
+   ========================================================================== */
+
+.story-room-panel {
+  margin-top: 0.75rem;
+  border: 1px solid rgba(138, 30, 38, 0.42);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(20, 12, 15, 0.88) 0%, rgba(11, 10, 14, 0.94) 100%);
+  overflow: hidden;
+}
+
+.story-room-panel[hidden] {
+  display: none !important;
+}
+
+.story-room-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.68rem 0.85rem;
+  background: transparent;
+  border: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.story-room-toggle:hover,
+.story-room-toggle:focus-visible {
+  background-color: rgba(120, 22, 30, 0.22);
+}
+
+.story-room-toggle__left,
+.story-room-toggle__right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.story-room-toggle__icon {
+  color: #c8424b;
+  font-size: 0.9rem;
+}
+
+.story-room-toggle__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.story-room-toggle__chev {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.story-room-drawer {
+  padding: 0.2rem 0.75rem 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.story-room-drawer[hidden] {
+  display: none !important;
+}
+
+.story-room-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.explore-card--compact {
+  padding: 0.72rem 0.8rem;
+}
+
+/* Kad Kejadian Rawak (RNG) */
+.rng-card {
+  margin-top: 0.55rem;
+  padding: 0.68rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(168, 42, 52, 0.48);
+  border-left: 3px solid #a82a34;
+  background-color: rgba(34, 12, 16, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rng-card[hidden] {
+  display: none !important;
+}
+
+.rng-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.rng-card__delta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+.rng-card__text {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--color-text-primary);
+}
+
+.rng-card[data-rng-tier="funny"] {
+  border-color: rgba(186, 146, 62, 0.45);
+  border-left-color: #c9a24b;
+  background-color: rgba(42, 34, 14, 0.45);
+}
+
+.rng-card[data-rng-tier="calm"] {
+  border-color: rgba(74, 146, 122, 0.45);
+  border-left-color: #5ca88e;
+  background-color: rgba(16, 36, 30, 0.45);
+}
+
+.rng-card[data-rng-tier="clue"] {
+  border-color: rgba(110, 142, 190, 0.45);
+  border-left-color: #7b9fd4;
+  background-color: rgba(16, 26, 42, 0.48);
+}
+
+.rng-card[data-rng-tier="paranormal"],
+.rng-card[data-rng-tier="jumpscare"] {
+  border-color: rgba(210, 36, 48, 0.68);
+  border-left-color: #e0323e;
+  background-color: rgba(58, 10, 15, 0.68);
+}
+
+.rng-card[data-rng-tier="jumpscare"] .rng-card__text {
+  color: #ffd5d8;
+  font-weight: 600;
+}

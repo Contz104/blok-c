@@ -23,6 +23,7 @@ import { EvidenceSystem } from "../systems/evidence.js";
 import { PlayerStatusSystem } from "../systems/player-status.js";
 import { FearSystem } from "../systems/fear-system.js";
 import { HorrorAtmosphereSystem } from "../systems/horror-atmosphere.js";
+import { InspectionRngSystem } from "../systems/inspection-rng.js";
 import { EventSystem } from "../systems/event-system.js";
 import { SaveSystem } from "../systems/save-system.js";
 import { EndingSystem } from "../systems/ending-system.js";
@@ -221,6 +222,14 @@ export class GameEngine {
         locationFoundation
       });
 
+      const inspectionRng = new InspectionRngSystem({
+        stateManager,
+        fearSystem,
+        playerStatus: playerStatusSystem,
+        atmosphere: horrorAtmosphere
+      });
+      interactionEngine.bindInspectionRng(inspectionRng);
+
       consequenceSystem.bindStoryServices({
         fearSystem,
         playerStatus: playerStatusSystem,
@@ -293,6 +302,9 @@ export class GameEngine {
       });
       this._registry.register("atmosphere", horrorAtmosphere, {
         dependencies: ["state", "settings", "locations", "fear"]
+      });
+      this._registry.register("inspectionRng", inspectionRng, {
+        dependencies: ["state", "fear", "playerStatus", "atmosphere"]
       });
       this._registry.register("paranormalEvents", paranormalEventSystem, {
         dependencies: ["state", "story", "fear", "playerStatus", "atmosphere", "consequences", "evidence", "freedom"]

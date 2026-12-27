@@ -4,6 +4,13 @@ Semua perubahan penting bagi projek **BLOK C** oleh **Starless Studio (Contz)** 
 
 ---
 
+## [1.0.1] — In-Story Room Inspection & Fun Paranormal RNG (2026-12-27)
+
+- **Periksa & Siasat Terus Dalam Cerita (`#story-room-panel`):** Pilihan *Periksa / Siasat / Baca / Ambil / Buka* bagi bilik yang sedang dimasuki protagonis kini muncul terus di dalam aliran cerita (`#dialogue-stage`) tanpa menghentikan dialog semasa. Menekan butang `Teroka` di bar bawah semasa cerita aktif kini membuka laci bilik terus di dalam cerita, manakala mod penerokaan bebas penuh tetap tersedia antara babak.
+- **Sistem Kejadian Rawak / RNG (`js/systems/inspection-rng.js`):** Setiap tindakan `Periksa`, `Siasat`, atau `Buka` kini melancarkan kejadian rawak asrama Malaysia merentasi 6 kategori (18 kejadian unik dengan anti-ulangan): *Salah Sangka / Kelakar Asrama* (lipas terbang, cicak jatuh dari siling, mi segera lama, minyak angin cap kapak, plastik ditiup angin), *Tenang*, *Gangguan Halus*, *Paranormal* (bisikan nama & tawa seram Melayu), *Pemerhatian Rawak*, dan *Kejutan Seram!* jarang berlaku (mematuhi sepenuhnya *Tahap Seram: Dikurangkan* dan tidak pernah menyekat item/bukti sebenar cerita).
+
+---
+
 ## [1.0.0] — Final Release (2026-12-27)
 
 Keluaran rasmi pertama **BLOK C** oleh **Starless Studio (Contz)** — menandakan penyiapan penuh kesemua **10 Fasa / 50 Milestone** bagi permainan seram supernatural Malaysia untuk pelayar web desktop dan mudah alih.

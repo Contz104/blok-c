@@ -42,7 +42,7 @@
       <section class="screen screen--menu screen--active" data-screen="main-menu" aria-labelledby="menu-game-title">
         <div class="menu-top-bar">
           <span id="menu-studio-label" class="studio-label">STARLESS STUDIO MEMPERSEMBAHKAN</span>
-          <span id="menu-version-badge" class="version-pill">v1.0.0</span>
+          <span id="menu-version-badge" class="version-pill">v1.0.1</span>
         </div>
 
         <header class="menu-hero">
@@ -265,6 +265,50 @@
             </button>
           </div>
 
+          <!-- PERIKSA & SIASAT BILIK SEMASA DALAM CERITA (INLINE + RNG) -->
+          <section id="story-room-panel" class="story-room-panel" aria-label="Periksa Sekeliling Bilik Semasa" hidden>
+            <button type="button" id="btn-story-room-toggle" class="story-room-toggle" aria-expanded="false" aria-controls="story-room-drawer">
+              <span class="story-room-toggle__left">
+                <span class="story-room-toggle__icon" aria-hidden="true">&#9672;</span>
+                <span id="story-room-toggle-label" class="story-room-toggle__label">Periksa Bilik Ini</span>
+              </span>
+              <span class="story-room-toggle__right">
+                <span id="story-room-count-badge" class="mini-badge">0 objek</span>
+                <span id="story-room-chevron" class="story-room-toggle__chev" aria-hidden="true">&#9662;</span>
+              </span>
+            </button>
+
+            <div id="story-room-drawer" class="story-room-drawer" hidden>
+              <p id="story-room-hint" class="story-room-hint">
+                Kau boleh memeriksa atau menyiasat objek di dalam bilik ini sambil meneruskan cerita. Apa yang berlaku seterusnya tidak selalu dapat dijangka...
+              </p>
+
+              <section id="story-room-result" class="explore-result" aria-live="polite" hidden>
+                <h4 id="story-room-result-title" class="explore-result__title"></h4>
+                <p id="story-room-result-text" class="explore-result__text"></p>
+                <p id="story-room-result-feedback" class="dialogue-feedback" hidden></p>
+
+                <div id="story-room-rng" class="rng-card" hidden>
+                  <div class="rng-card__head">
+                    <span id="story-room-rng-badge" class="mini-badge rng-badge">Kejadian Rawak</span>
+                    <span id="story-room-rng-delta" class="rng-card__delta"></span>
+                  </div>
+                  <p id="story-room-rng-text" class="rng-card__text"></p>
+                </div>
+
+                <article id="story-room-doc-viewer" class="document-viewer" hidden>
+                  <div class="document-viewer__head">
+                    <span id="story-room-doc-title" class="document-viewer__title"></span>
+                    <button type="button" id="btn-close-story-doc" class="btn-doc-close">Tutup</button>
+                  </div>
+                  <pre id="story-room-doc-body" class="document-viewer__body"></pre>
+                </article>
+              </section>
+
+              <div id="story-room-objects" class="explore-list"></div>
+            </div>
+          </section>
+
           <section id="chapter-complete-panel" class="chapter-complete-panel" aria-labelledby="complete-panel-title" hidden>
             <h3 id="complete-panel-title" class="chapter-complete-panel__title">CHAPTER 01 Selesai</h3>
             <p id="complete-panel-desc" class="chapter-complete-panel__desc"></p>
@@ -354,6 +398,14 @@
             <h4 id="explore-result-title" class="explore-result__title"></h4>
             <p id="explore-result-text" class="explore-result__text"></p>
             <p id="explore-result-feedback" class="dialogue-feedback" hidden></p>
+
+            <div id="explore-result-rng" class="rng-card" hidden>
+              <div class="rng-card__head">
+                <span id="explore-result-rng-badge" class="mini-badge rng-badge">Kejadian Rawak</span>
+                <span id="explore-result-rng-delta" class="rng-card__delta"></span>
+              </div>
+              <p id="explore-result-rng-text" class="rng-card__text"></p>
+            </div>
 
             <article id="exploration-document-viewer" class="document-viewer" hidden>
               <div class="document-viewer__head">
@@ -903,7 +955,7 @@
             </div>
             <div class="dossier-list__row">
               <dt>Versi</dt>
-              <dd id="credits-version">v1.0.0</dd>
+              <dd id="credits-version">v1.0.1</dd>
             </div>
             <div class="dossier-list__row">
               <dt>Bahasa Utama</dt>
